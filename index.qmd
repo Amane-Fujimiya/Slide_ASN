@@ -1,0 +1,1656 @@
+---
+# Authoring notes
+#  "# Heading" = part divider, "## Heading" = slide. {data-minutes=25} on a part sets its time budget.
+#  {data-kicker="§1.2"} puts a small label above a slide title.
+#  ::: {.gloss} blocks are English glosses for the author: press u (or open the page with ?gloss).
+#  Never put a "#" heading inside a ::: div: Quarto turns it into a slide. Use [Label]{.ct} in cards.
+#  The Vietnamese is taken from main.pdf. The manuscript writes "bản thức luận" in many places;
+#  it reads as a typo for "bản thể luận" (ontology), which is what is used here.
+title: "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?"
+subtitle: "Chúng ta liệu thực sự có hiểu và biết AI là gì không, và tại sao lại sợ chúng."
+description: Từ AI, đến con người. Rồi lại máy móc, và AI. 
+author: "Bùi Gia Khánh - RINALAB"
+affiliation:
+  - name: RINALAB Private Research Laboratory
+  - name: RHINELAB Foundational Open Research Laboratory
+date: 20/12/2026
+date-format: "DD/MM/YYYY"
+#lang: vi
+format: rhinelab-slides-revealjs
+bibliography: refs.bib
+link-citations: true
+rl:
+  kicker: "Bài diễn thuyết"
+  code: "BGK-AI-PRESENTATION"      # placeholder: fill in from the document registry
+  duration: 150          # minutes; drives the clock in the status bar
+spec:                    # list, so the order is kept\
+  - {k: "Chủ đề", v: "Triết học, khoa học AI và đời sống"}
+  - {k: "Thời lượng", v: "150′"}
+  - {k: "Cấu trúc", v: "110′ trình bày · 25′ thảo luận"}
+  - {k: "Đối tượng", v: "Liên ngành, đại chúng (?)"}
+  - {k: "Hỗ trợ tinh thần", v: "My wife, Khuê Anh"}
+---
+
+## Lời chào
+
+Xin chào mọi người đến dự buổi diễn thuyết ngày hôm nay tại không gian chung của CLB **Ánh Sáng Nhỏ**. Buổi diễn thuyết lần này sẽ là một buổi diễn thuyết nói về một chủ đề ai cũng đang bàn luận - về *con người và AI*. Nhưng hôm nay chúng ta sẽ đi theo một kiểu khác. Chúng ta sẽ tự hỏi bản thân mình về chính những gì AI đang có. AI chưa bao giờ đơn giản và gần chúng ta đến thế. AI đã có ở đây từ trước khi chúng ta nhận ra. Chỉ là bây giờ, chúng ta mới nhìn thấy nó. 
+
+![Bức tranh được tạo ra bởi mô hình AI nghệ thuật đầu tiên trong lịch sử, AARON (1960s). Bức tranh nằm trong phiên bản AARON của những năm 2000s, trình bày năm 2007.](image/1970art.png){width="1300px"}
+
+## So lược về buổi thuyết trình {data-kicker="Tổng quan"}
+
+::: {.gloss}
+Map of the talk: five parts, 150 minutes in three blocks (presentation, break, discussion).
+:::
+
+::: {.grid .g2}
+::: {.span-1}
+::: {.agenda}
+1. Khủng hoảng nhận thức và bản thể luận tiền-AI [25']{.min}
+2. AI là gì, liệu chúng ta có biết? [30']{.min}
+3. Giải mã AI [30']{.min}
+4. Con người và lịch sử [30']{.min}
+5. Phần kết, thảo luận và các câu hỏi mở [Any time]{.min}
+:::
+:::
+
+::: {.card .accent}
+[Phân bố thời gian]{.ct}
+
+Trong buổi thuyết trình, dự tính thời lượng sẽ dành ra như sau:
+
+**110′** trình bày phân tích cấu trúc, kèm các khoảng tương tác và chất vấn.
+
+**15′** nghỉ giải lao giữa giờ, trao đổi tự do.
+
+**25′** thảo luận, Q&A, tranh luận có điều phối.
+:::
+:::
+
+### Về người diễn thuyết {data-kicker="Tổng quan"}
+
+Xin chào mọi người, mình là **Bùi Gia Khánh**. Hiện tại mình đang là: 
+
+- Founder của RHINELAB Advanced Research Laboratory, một phòng nghiên cứu độc lập chuyên đi sâu về các vấn đề khoa học nền tảng và mô hình nghiên cứu mở, phi tập trung kiểu mới. 
+- Nhà nghiên cứu độc lập về triết học, lý thuyết AI và lý thuyết khoa học máy tính, lý thuyết học máy thống kê, và lý thuyết mô hình. 
+
+Perspective mới của mình, hoặc không mới cho lắm, sẽ là cho mọi người thấy **thực chất, AI** mà chúng ta đang nói đến là gì. 
+
+
+## Luận điểm trung tâm {data-kicker="§1 · Claim"}
+
+::: {.gloss}
+Claim: the existential panic about AI does not come from machines having consciousness, thought or autonomy. It follows from three unresolved crises meeting conceptual vagueness around "artificial" and "intelligence".
+:::
+
+::: {.claim}
+Nỗi hoảng loạn hiện sinh của thời đại hiện nay, khi chúng ta đang có AI **không** bắt nguồn chỉ từ việc chúng ta tin rằng, hoặc có thể, máy móc thực sự sở hữu ý thức, tư duy hay khả năng tự chủ. 
+:::
+
+::: {.lede .fragment}
+Thay vào đó, nó là hệ quả của ba cuộc khủng hoảng bản thể luận chưa từng được giải quyết, về **bản thân con người**, về **kiến thức** của chúng ta về thế giới, và về bản thân những gì chúng ta nhìn nhận về AI hơn là về bản thân chúng là những gì chúng ta nghĩ đến. Hay, **xã hội**. 
+:::
+
+
+::: {.gloss}
+Khoa học định lượng, hay KHTN của thời đại 'mới' (từ thế kỉ XVIII), đã dần khiến cho con người tách rời ra khỏi tư duy triết học, kiến thức triết học, định hình triết học của bản thân về *ý nghĩa, giá trị, trải nghiệm* của cuộc sống và thế giới hơn là chỉ vật chất và 'productivity'. 
+
+:::
+
+::: {.grid .g3}
+::: {.card .accent .fragment}
+[Từ đầu thế kỷ XIX]{.ct}
+
+**Sự phát triển của khoa học**
+
+Trước kia, khoa học là nghiên cứu tổng thể. Kiến thức, ít nhất còn liên kết đến nhau. Bức tranh toàn cảnh *có tồn tại*. 
+
+Chuyên môn hóa quá sâu làm mất sợi dây liên kết đến bức tranh toàn vẹn của thực tại.
+:::
+
+::: {.card .teal .fragment}
+[Hệ quả trực tiếp của CMCN 4.0]{.ct}
+
+**Sự sụp đổ ranh giới giao tiếp và không gian xã hội**
+
+Internet, nền tảng số và kết nối thường trực xóa nhòa ranh giới vật lý, không gian riêng tư và cộng đồng trước đây.
+
+Sự rẻ mạt của thông tin, sự dễ dàng trong tương tác, sự xâm phạm của quyền riêng tư, và *sự gần gũi xâm lấn* ranh giới giữa riêng tư và xã hội của mỗi người. 
+
+Cả FOMO nữa. Nhưng tại sao? 
+:::
+
+::: {.card .warn .fragment}
+[Từ khoảng thế kỷ XVII]{.ct}
+
+**Khủng hoảng hiện sinh và sự tách rời của triết học khỏi đời sống con người**
+
+Các cuộc cách mạng công nghiệp, các biến chuyển xã hội và các thức nhìn nhận của con người là nguyên nhân **lớn nhất** dẫn đến sự khủng hoảng hiện có.
+
+:::
+:::
+
+::: {.card .accent .fragment}
+[Khởi ngưồn?]{.ct}
+
+Vậy, khủng hoảng AI hiện tại có một lịch sử **rất dài** đi theo sau, không chỉ là một vấn đề ở thời kì hiện đại. 
+
+:::
+
+## Mối quan tâm chính {data-kicker="§1 · Concern"}
+
+::: {.gloss}
+Core concerns, four goals (Outline 2.3), and audience takeaway condensed verbatim into one 16:9 slide.
+:::
+
+Mối quan tâm chính của bài thuyết trình là ở các vấn đề như sau:
+
+::: {.grid .g2 style="gap: 0.9em;"}
+::: {.card .accent}
+[1 · Nhận thức & nỗi sợ]{.ct}
+
+Chất vấn thái độ, nhận thức về **định kiến, nỗi sợ, phản xạ nhận thức vô thức** khi nhắc đến AI — khi *đại đa số dân chúng không biết rõ AI là gì*.
+:::
+
+::: {.card .teal}
+[2 · Định nghĩa & thiên vị nhân loại]{.ct}
+
+Hầu hết định nghĩa về AI **không có sự nhất quán**; hiểu biết về trí tuệ **phân mảnh**, thiên *survivorship bias*. Chất vấn bản thể luận, nhận thức luận, *anthropocentrism* và *tại sao họ sẽ từ chối nó khi nó đạt được thứ họ bảo nó phải có*.
+:::
+
+::: {.card .warn}
+[3 · Học thuật, nhân hóa & “lậm toán học”]{.ct}
+
+Bóc tách **đảo lộn nhận thức**, **nhân hóa ngôn từ**, đánh tráo khái niệm kèm ngụy xưng, *benchmark* chắp vá, định giá sai bản chất và lối nghiên cứu **“lậm toán học”** — nêu cơ chế thực chất của quá trình tối ưu hóa.
+:::
+
+::: {.card .ok}
+[4 · Định vị AI & bản thân]{.ct}
+
+Mở ra câu hỏi nền tảng chính: **con người nên định vị AI là gì, định vị bản thân mình là ai**, và cần làm gì để tái định hình bản thân mà *không đánh mất đi logic thực tại và phẩm giá*.
+:::
+:::
+
+::: {.muted .dense style="margin-top: 0.8em;"}
+Mình không muốn đây chỉ là một phiên *“Ted-Talk”*: chúng ta phải bỏ qua *hype*, đem đến hệ thống lịch sử và kiến thức chuyên ngành ngoài *marketing* — để *nắm giữ lấy công nghệ* thay vì tin dùng thụ động.
+:::
+
+
+
+
+# Phần 1 - Trí thông minh, và nhân tạo {data-minutes=25}
+
+::: {.gloss}
+Part 1: the epistemic and ontological crises that exist before AI.
+:::
+
+Trước cả AI, trí thông minh và bàn tay con người làm nên nó
+
+
+## Các câu hỏi cho người tham dự {data-kicker="§1 · Tương tác"}
+
+::: {.gloss}
+Ask the audience to write two short answers on paper or in an interactive tool: (1) define "intelligence" in exactly one sentence; (2) does a large language model really "learn" new knowledge while chatting with you? Reuse the answers to drive the claims of this part.
+:::
+
+Trước khi đến với phần lớn buổi thuyết trình, chúng ta có vài câu hỏi sau. 
+
+::: {.poll}
+1. Định nghĩa “Trí thông minh” trong đúng một câu.
+2. Theo bạn, trí tuệ của bạn và 'trí tuệ' của AI khác nhau ở đâu? 
+3. Theo bạn, AI là gì? 
+4. Theo bạn, một mô hình ngôn ngữ lớn (LLM) có thực sự “học” thêm kiến thức mới trong lúc đang trò chuyện với bạn hay không?
+:::
+
+Những câu hỏi trên sẽ làm rõ được phần nào một số các chủ đề sẽ nói ở phần sau.  
+
+::: {.card .accent .fragment}
+[Marshmallow]{.ct}
+
+Câu trả lời sẽ có thể được gửi trực tiếp, ẩn danh, qua [Marshmallow](https://marshmallow-qa.com/ajzle5awzqoe4iv?t=obl1rB&utm_medium=url_text&utm_source=promotion). 
+
+:::
+
+::: notes
+Ghi ra giấy hoặc gửi qua công cụ tương tác. Hỏi nhanh thêm chi tiết, rồi dùng các câu trả lời này để đẩy các luận điểm của phần này.
+:::
+
+## Nhân tạo là gì? {data-kicker="§1 · Đặt vấn đề"}
+
+Nếu chúng ta search ngẫu nhiên trên mạng, chúng ta nhìn thấy khá là nhiều các kết quả về artificial, nhưng đều bị dính lại vào từ artificial intelligence. 
+
+:::: {.grid .g3}
+
+::: {.card .center}
+![Typewriter](image/printer-artificial.png){height="500px" style="object-fit: contain; width: 120%;"}
+:::
+
+::: {.card .center}
+![The mechanical machines](image/mechanical-artificial.png){height="500px" style="object-fit: contain; width: 100%;"}
+:::
+
+::: {.card .center}
+![What?](image/machine-artificial.png){height="500px" style="object-fit: contain; width: 100%;"}
+:::
+
+::::
+
+Tất cả những thứ trên đều có thể được coi là **nhân tạo**. 
+
+## {.center}
+
+![Một câu hỏi gây tranh cãi. Tự nhiên (*naturalia*) và Nhân tạo (*artificialia*) là gì của nhau? Bức tranh lấy từ Domenico Remps — Cabinet of Curiosities, Opificio delle Pietre Dure, Florence, 1960.](image/Cabinet_of_Curiosities_1690s_Domenico_Remps.jpg){height="1200px"}
+
+## Các cách đặt tên của nhân tạo {data-kicker="§1 · Đặt vấn đề"}
+
+Có bao nhiêu cách định nghĩa lên được nhân tạo? 
+
+::: {.card .accent .fragment}
+[Cách 1]{.ct}
+
+Là bất cứ thứ gì do bàn tay hoặc công cụ con người tạo ra, đối lập với tự nhiên.
+
+:::
+
+Đây là định nghĩa giữa *naturalia* và *artificialia*.
+
+::: {.card .accent .fragment}
+[Cách 2]{.ct}
+
+Là bất cứ thứ gì, những gì xảy ra khi **không có sự can thiệp của con người**. 
+
+:::
+
+Định nghĩa này nhấn mạnh về sự có mặt của con người. Nếu con người không can thiệp thì kể cả một vật do con người tạo ra, vẫn sẽ bị coi là tự nhiên, khi con người không còn can thiệp nữa. 
+
+::: {.card .accent .fragment}
+[Cách 3]{.ct}
+
+Biết đâu, một vật thể $o$ chỉ là tạo vật nhân tạo do tác giả $A$ tạo ra khi sự tồn tại và các thuộc tính cốt lõi của $o$ phụ thuộc vào ý định của $A$ muốn tạo nên một vật thuộc loại $K$ nhất định --- Risto Hilpinen (1992, 1993, 2011) và Amie Thomasson.
+
+Đây cũng là khái niệm của *techne* và *ars* trong Latin, gắn với chủ đích và mục tiêu, đối ngược với *episteme* (tri thức lý thuyết). 
+:::
+
+Về mặt lịch sử, từ **artificial** xuất phát từ *artificium*. Từ này được dùng để chỉ cho **bất cứ thứ gì được chết tác, kiến tạo, hoặc thể hiện thông qua kĩ thuật** của con người. 
+
+## {.center}
+
+![Nhân tạo, như một điểm nhìn được xây dựng lên, không phải tự nhiên. Bản thân góc nhìn 3D này thực chất nằm phẳng lì trên tờ giấy. Có lẽ chỉ chúng ta mới thấy nó, trong bức tranh kia --- Andrea Pozzo — Perspectiva Pictorum et Architectorum (1693-1700)](image/architectorum.png){height="1200px"}
+
+## Vấn đề 
+
+Tuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì. 
+
+### Tự nhiên? 
+
+Tự nhiên, trái như những gì chúng ta đã nghĩ, trong định nghĩa trên, lại được sử dụng một cách lộn xộn, theo hai nghĩa trái nhau. 
+
+> Nếu theo khoa học, thì chính ra sản phẩm của con người vẫn là **tự nhiên** như bất cứ thứ gì khác, vì vốn dĩ nó tuân thủ điều luật tự nhiên. 
+
+Tương tự như vậy, nếu ta coi nó chỉ là không có sự can thiệp, nhúng tay của con người, thì ta phải nhận thấy rằng, thực tế lại khác đi rất khác. Ví dụ. 
+
+- Cánh đồng đã được cày xới. 
+- Giống ngô, lúa, gia súc để chặt giết thịt ăn. 
+- bể nước bằng đá. 
+- Tổ ong được bảo vệ và cho chúng phát triển tự do. 
+
+Tất cả chúng đều, dưới góc độ nào đấy, hoạt động và phát triển, tồn tại 'không có can thiệp con người'. Ngày nay, để mà nói, thì thế giới đang ngày càng mang dấu ấn 'nhân tạo' sâu đậm hơn là tự nhiên, nếu cứ giữ định nghĩa kiểu vậy. 
+
+Hơn nữa, các công trình của động vật mà không do con người, như tổ kiến, đập hải ly, tổ mối, cũng do công sức mà đổ ra của các giống loài đấy, không phải mặc nhiên chỉ do chúng 'cứ ở đấy'. Nói cách khác, việc chia ra như thế mang đậm tính **giống loài** hơn là bản thể. 
+
+## Vấn đề 
+
+Tuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì. 
+
+### Từ ai mà ra? 
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Bài báo của Wybo Houkes và Pieter Vermaas (2009)](image/wybohoukes.png){width="100%"}
+:::
+
+::: {.column width="62%"}
+Nếu chúng ta nói rằng nó cần phải có một tác giả và nó được tạo ra chủ đích từ tác giả đó, thì mới gọi là nhân tạo, thì tại sao chúng ta phải làm thế? Tác giả "là ai"? Như **Wybo Houkes và Pieter Vermaas (2009)** đã chỉ ra, trong rất nhiều tạo vật của thời hiện đại, ý định không chỉ từ một tác giả. Trái lại, một dự án, lấy ví dụ, có thể đến từ:
+
+- Người thiết kế.
+- Người chế tạo.
+- Người vận hành dây chuyền sản xuất.
+- Người **chế tạo ra** dây chuyền sản xuất.
+- Người kiểm định và đánh giá.
+- Người thử nghiệm và chỉnh sửa.
+- Người sử dụng cuối.
+- Người sử dụng đồ second-hand.
+
+Đâu mới là "tác giả" của ý định? Cho đến những nút thắt phía sau, chúng ta không có được mối liên hệ rạch ròi nào giữa ý định của một cá nhân cụ thể, và thuộc tính của sản phẩm đấy.
+:::
+
+::::
+
+## Vấn đề 
+
+Tuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì. 
+
+### Ai tạo ra ai?
+
+:::: {.columns}
+
+::: {.column width="38%"}
+Nếu chúng ta coi như là, lại một lần nữa, nó phải tạo ra từ bàn tay con người, vậy thì đến ngưỡng nào ta còn có thể tạo ra trực tiếp từ chính chúng ta? Định nghĩa đó vô tình trở nên lạc hậu, vì chính nó lại *gắn chặt với con người* hơn là không. Hay, nó đánh giá thấp khả năng cúả thứ "nhân tạo" đó bỗng trở thành một thứ có thể tạo ra một thứ "nhân tạo" khác. 
+
+Lấy ví dụ. Vật $A$ có thể tạo ra được do con người. Vật $B$ có thể được tạo ra con người tiếp. 
+
+Nhưng bây giờ: 
+
+- $A$ được tạo ra. 
+- $A$ tạo ra $B$. 
+
+Vậy $B$ có còn là nhân tạo không? Không, nếu theo định nghĩa đó. Gián tiếp cũng là không.
+:::
+
+::: {.column width="62%"}
+![Oh dear!](image/mmm.png){height="900px"}
+:::
+
+::::
+
+
+## Trí thông minh là gì? {data-kicker="§1 · Đặt vấn đề"}
+
+Có thể nói, chúng ta cũng không thực sự biết rõ nhân tạo là gì. Vấn đề là, thế còn *trí thông minh* (intelligence) thì sao? 
+
+### Các khái niệm trước đó
+
+Trong lịch sử, cũng đã có khá nhiều cách để định nghĩa trí thông minh là gì, mặc dù mỗi người lại một khác. 
+
+::: {.grid .g2}
+::: {.card .accent}
+[R. J. Sternberg]{.ct}
+I prefer to refer to it as *'successful intelligence.'* And the reason is that the emphasis is on the use of your intelligence to *achieve success* in your life. So I define it as your skill in **achieving** whatever it is you want to attain in your life within your sociocultural context — meaning that people have different goals for themselves, and for some it's to get very good grades in school and to do well on tests, and for others it might be to become a very good basketball player or actress or musician.
+:::
+::: {.card .teal}
+[D. K. Simonton]{.ct}
+
+... certain set of **cognitive capacities** that enable an individual to *adapt* and *thrive* in any given environment they find themselves in, and those cognitive capacities include things like **memory** and **retrieval**, and **problem-solving** and so forth. There's a cluster of cognitive abilities that lead to successful adaptation to a wide range of environments.
+
+:::
+:::
+
+::: {.grid .g2}
+::: {.card .accent}
+[H. Nakashima]{.ct}
+Intelligence is the ability to **process** information properly in a *complex* environment. The criteria of properness are *not predefined* and hence not available beforehand. They are acquired as a *result* of the **information processing**.
+:::
+::: {.card .teal}
+[Jensen, Huarte, Dearborn]{.ct}
+
+... the ability to **learn**, the ability to **understand**, either principles, truths, facts, or common sense, to profit from experiences; the ability to **comprehend**, or the capacity to **reason**.
+
+:::
+:::
+::: {.card .ok}
+[Jensen, Huarte, Dearborn]{.ct}
+
+... the **resultant** of the process of *acquiring, storing in memory, retrieving, combining, comparing*, and **using** in new contexts information and conceptual skills.
+
+:::
+
+## Trí thông minh là gì? {data-kicker="§1 · Đặt vấn đề"}
+
+::: {style="float: left; width: 34%; margin: 0 1.4em .6em 0;"}
+
+![Đi từ trên xuống, hay đi từ dưới lên?](image/ground-up-top-down.png){width="100%"}
+
+:::
+
+Đặc điểm chung của những định nghĩa khái niệm kia, có thể được tách ra từ hai hướng: *từ trên xuống* (top-down) hoặc từ *dưới lên* (ground-up). Hay nói cách khác, chúng ta có thể định nghĩa chúng tùy vào việc: 
+
+1. Chúng ta **nhìn thấy gì trước**, và *suy diễn* ra cấu trúc hoặc vật thể sâu xa hơn sinh ra các hành vi đó (top-down). 
+2. Chúng ta *nhìn thấy gì trước*, bỏ qua đã, biết nó tồn tại, rồi **bắt đầu từ dưới đáy**, những thứ đơn giản nhất, để tìm xem cái gì có thể đạt được đến thứ chúng ta đã nhìn thấy (ground-up). 
+
+Hầu hết các định nghĩa, và cách làm để xác định trí thông minh là gì đều đang thực hiện cả hai hướng. Tuy nhiên, có thể thấy, *không hề có định nghĩa nào nhất quán cả*. 
+
+### Lý do một phần
+
+Một lý do có thể kể đến là bởi vì hiện tại, đang có xuất hiện một sự *phân mảnh nhóm ngành* của từng các nhóm ngành nghiên cứu về AI. 
+
+- Khoa học thần kinh (neuroscience) một kiểu. 
+- Khoa học máy tính (computer science & computationalism) một kiểu. 
+- Triết học một kiểu. 
+
+Và nhiều hơn thế nữa. Thực tế, *không một ai biết* chính bản thân mình, trí thông minh là gì. 
+
+
+## Trí thông minh trong quan điểm top-down {data-kicker="§1 · Đặt vấn đề"}
+
+Theo quan điểm top-down, hay từ trên xuống, trí thông thông minh thường được định nghĩa theo một cách khá rườm rà. 
+
+![Quy trình bình thường khi ai đó đi tìm trí thông minh từ trên xuống.](image/Intelligence-top-down.png){width="65%"}
+
+## Một ví dụ cho top-down approach - Cattell-Horn-Carroll (CHC) {data-kicker="§1 · Đặt vấn đề"}
+
+:::: {.columns}
+
+::: {.column width="35%"}
+
+Trong mô hình của Carroll (1993), trí thông minh được chia theo các tầng: 
+
+1. **Tầng đáy** (Stratum I — Narrow): Các năng lực và điểm chỉ nhỏ hẹp rút ra trực tiếp từ các thí nghiệm hoặc quan sát riêng lẻ (như `f1`, `f2`, `c1`, `c2`).
+2. **Tầng giữa** (Stratum II — Broad): Các năng lực liên quan đến 8 phân loại cơ bản của trí thông minh của Carroll, bao gồm `Gf`, `Gc`, `Gv`, `Gu`, `Gr`, `Gs`, `Gt`, hầu hết là về các loại xử lý thông tin. 
+3. **Tầng đỉnh** (Stratum III — General): Nhân tố chung $g$, chia sẻ giữa hầu hết mọi tác vụ. 
+
+Điểm mù là gì? Đó là sự **lòng vòng** khi kiểm định, dùng bài thi để định nghĩa khái niệm, dùng khái niệm lại để hợp thức hóa bài thi. Thêm vào đó, là cấu trúc $g$ **không phải là cấu trúc duy nhất**. Cuối cùng, là không giải thích được yếu tố ngoài.
+
+:::
+
+::: {.column width="65%"}
+![Cattell-Horn-Carroll (CHC) three-stratum model of human cognitive abilities.](image/chcmodel.png){height="900px"}
+:::
+
+::::
+
+## Trí thông minh trong quan điểm ground-up {data-kicker="§1 · Đặt vấn đề"}
+
+Theo quan điểm ground-up, hay từ dưới lên, việc định nghĩa trí thông minh lại gặp phải vấn đề khác hẳn. Sự **vô định**. 
+
+![Quy trình bình thường khi ai đó đi tìm trí thông minh từ trên xuống.](image/ground-up-intelligence.png){width="52%"}
+
+## Lịch sử của khái niệm "trí thông minh" {data-kicker="§1 · Đặt vấn đề"}
+
+Khái niệm trí thông minh thực chất không hề mới. Ngay từ khi con người đã biết tự hỏi về bản thân mình, câu hỏi này đã xuất hiện. Tuy nhiên, vấn đề xảy ra khi con người bỏ qua nó. 
+
+::: {.card .ok}
+[Ai Cập cổ đại và Homeros (III-VIII TCN)]{.ct}
+
+Được diễn tả qua **Sia** và lời nói sáng tạo **Hu**. Trong sử thi *Iliad*, trí thông minh, hay **mētis**, được định nghĩa là mưu lược, và khả năng linh hoạt. 
+
+:::
+::: {.card .ok}
+[La Mã và Hậu cổ đại (TK I TCN–TK VI SCN)]{.ct}
+
+Cicero đưa **intellegentia** đứng cạnh ký ức (*memoria*) và tiên liệu (*providentia*). Trong khi đó, Boethius đối lập **ratio** tuyến tính của con người với **intellegentia** toàn tri thần thánh.
+
+:::
+
+::: {.card .ok}
+[Trung Cổ Hồi giáo và Kinh viện châu Âu (TK IX–XIII)]{.ct}
+
+Khái niệm **ʿaql** và **intellectus** đưa đến khái niệm *trí tuệ tác động* (**intelligentia agens**): là một thực thể thiên giới tách biệt (Avicenna) hay dùng chung (Averroes), hay thuộc về riêng linh hồn từng cá nhân (Aquinas).
+
+:::
+
+::: {.card .ok}
+[Sơ kỳ Cận đại và Khai sáng (TK XIV–XVIII)]{.ct}
+
+Từ **intelligence** trong tiếng Anh từng mang đồng thời nghĩa thiên sứ và tin tức/gián điệp. Huarte (1575) khởi xướng khảo sát tư chất (**ingenium**); Hobbes, Locke và Kant tái định nghĩa các thành phần tâm trí (như **Verstand** và **Vernunft**).
+
+:::
+
+::: {.card .ok}
+[Tâm lý học, và sinh học (1855–1916)]{.ct}
+
+Spencer (1855), Taine (1870) và Galton (1869, 1884) tìm cách diễn tả bằn bắng sinh học rồi gắn nó với thống kê và di truyền. Spearman (1904), Binet–Simon (1905), Stern (1912) và Terman (1916) nén nó thành nhân tố **$g$** và chỉ số **IQ**.
+
+:::
+
+## Lịch sử của khái niệm "trí thông minh" - sự bỏ rơi {data-kicker="§1 · Đặt vấn đề"}
+
+
+
+## Vấn đề của định nghĩa {data-kicker="§1 · Phân tích"}
+
+Khi chúng ta đưa ra một định nghĩa, phần lớn những gì chúng ta phải làm bị giới hạn bởi chính những gì **chúng ta biết** và những gì **chúng ta định hình** về đối tượng. Định nghĩa vốn dĩ là một hành động **gán** cho một thứ gì đó, $A$, các đặc tính và đặc trưng $p$ sao cho nếu xuất hiện một loại hình vật khác, $B$, thì ta không nhìn nhầm được $A$ và $B$ --- nếu không, chúng gần như là một. 
+
+
+::: {.card .teal}
+["Định nghĩa của định nghĩa"]{.ct}
+
+Một định nghĩa được cấu thành từ hai phần: 
+
+- **definiendum** (cái được định nghĩa).
+- **definiens** (cái dùng để định nghĩa).
+
+Ở đây, definiendum là thuật ngữ cần được định nghĩa, definiens là từ ngữ hoặc khái niệm sử dụng mang cùng ý tưởng với definiendum. 
+
+:::
+
+Một quan điểm truyền thống, và của chính bản thân tôi, cho rằng định nghĩa là một lời nguyền. 
+
+Có người xem định nghĩa chỉ là lối viết tắt ký hiệu (typographical shortcut) — chủ yếu là quan niệm trong toán học — nhằm mục đích tiện lợi; một số ý tưởng khác lại coi định nghĩa là sự gói gọn các đặc trưng. 
+
+Phần lớn thời gian, định nghĩa thậm chí còn được phân tách thành nhiều dạng, trong đó không dạng nào loại trừ lẫn nhau hoàn toàn, mà vận hành bằng cách chồng lấn lên nhau nhưng vẫn giữ được nét đặc thù riêng. Theo một lối hiểu như vậy, điều chúng ta mong muốn ở định nghĩa về trí thông minh vẫn chưa rõ ràng.
+
+
+## Vấn đề đến từ đâu? {data-kicker="§1 · Lịch sử"}
+
+Vậy, chúng ta có thể hỏi, vấn đề đến từ chỗ nào? Một phần vấn đề đến từ rất nhiều từ phía. 
+
+
+
+
+## Những nghiên cứu, hoặc tài liệu liên quan {data-kicker="§1 · Nguồn" .center} 
+
+::: {.gloss}
+Sources for Part 1: Floridi (hyperhistory, infosphere), Rosa (social acceleration), Husserl (crisis of the sciences), Ortega y Gasset (the "blind specialist"), Hadot (philosophy as a way of life).
+:::
+
+Những điều trên không phải là tự nhiên mà có. Một phần nào đó, khoa học đã phát hiện ra các sự kiện này từ rất sớm. 
+
+::: {.dense}
+- **Floridi** — siêu lịch sử (*hyperhistory*) và quyển thông tin (*infosphere*) [@floridi2014fourth]
+- **Rosa** — gia tốc kỹ thuật vượt quá khả năng thích nghi của cấu trúc xã hội [@rosa2013social]
+- **Husserl** — khủng hoảng của các khoa học châu Âu [@husserl1970crisis]
+- **Ortega y Gasset** — “chuyên gia mù lòa” [@ortega1930revolt]
+- **Hadot** — triết học như một lối sống [@hadot1995philosophy]
+:::
+
+Tuy nhiên, hầu hết đều không xuất hiện. Hoặc ít nhất được để ý đến. 
+
+# Phần 2 - AI là gì? 
+
+::: {.gloss}
+Part 2: academic avoidance, and what AI is.
+:::
+
+Khi không thể xác định rõ mình đang nhìn vào cái gì, con người không thể khoanh vùng giới hạn năng lực thực tế của AI. Tuy nhiên, không có nghĩa là con người chưa từng thử và chưa làm. Chẳng qua, những gì con người *đã thử* và *đã làm* lại không hề đủ cho những định nghĩa mà họ mong muốn. 
+
+## Chắp nối hai khái niệm {data-kicker="§2 · Định nghĩa"}
+
+::: {.gloss}
+Combining two concepts that are not defined (A + B) never yields a rigorous concept (AB); it only doubles the vagueness.
+:::
+
+Với những gì chúng ta đã biết của 'artificial' và 'intelligence'. Chúng ta có thể tự hỏi. Thế, trí tuệ nhân tạo (Artificial Intelligence), là gì? Chúng ta có một nhận định sau. 
+
+::: {.claim}
+### Nhận định
+
+Việc chúng ta chưa giải quyết được từ hai hướng nhưng vẫn cố gắng dùng nó để định nghĩa lên một thứ làm cho chúng trở nên phức tạp hơn, chứ không phải làm nên một khái niệm chặt chẽ mới. 
+:::
+
+::: {.grid .g2}
+::: {.card .accent}
+[“Nhân tạo” (*artificial*)]{.ct}
+
+Chúng ta cũng không thực sự rõ nhân tạo là gì, hay có nhất thiết thực sự phải sử dụng nhân tạo hay không. 
+:::
+::: {.card .teal}
+[“Trí thông minh” (*intelligence*)]{.ct}
+
+Mỗi người và mỗi bên một kiểu: giải quyết bài toán, hay ý thức, tính hướng về, cảm xúc, phán đoán?
+:::
+:::
+
+Vậy, của thời hiện đại, chúng ta làm gì để có thể "dùng được AI" hoặc ít nhất thì phát triển AI. Có một vài cách, và đều cần chúng ta khám phá về **lịch sử** của nó. 
+
+## Lịch sử AI {data-kicker="§2 · Diễn biễn phát triển"}
+
+Như đã nói, khái niệm *trí thông minh* đã không được nghiên cứu trong hầu hết lịch sử phát triển của triết học, và rất ít tài liệu nói về nó. Điều này không cản trở được con người nghĩ đến các khái niệm tương tự, hoặc các mô hình thử nghiệm gần giống như những gì chúng ta đang làm. 
+
+![Từ thời gian đầu cho đến 2025 - tính toán, và scaling của AI.](image/history.png){width="40%"}
+
+## Lịch sử AI - Máy tính Pascaline {data-kicker="§2 · Diễn biễn phát triển"}
+
+![Chiếc máy cộng trừ cơ khí bằng đồng do Blaise Pascal thiết kế từ năm 1642](image/pascal.png){width="75%"}
+
+## Lịch sử AI - Descartes Mechanical Machines {data-kicker="§2 · Diễn biễn phát triển"}
+
+![Descartes và con người như những chiếc máy của những sợi dây.](image/descartest.png){width="100%"}
+
+## Lịch sử AI - McCulloch & Pitts (1943) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Chân dung của Warren McCulloch và Walter Pitts](image/cullochpitts.png){width="100%"}
+:::
+
+::: {.column width="62%"}
+![Ảnh minh họa của một hệ các **neuron** nối tiếp, gắn và liên kết, xử lý luồng dữ liệu với nhau. Lấy từ **A Logical Calculus of the Ideas Immanent in Nervous Activity**, Warren McCulloch và Walter Pitts, Bulletin of Mathematical Biophysícs, Vol. 5, 1943.](image/pittsneuon.png){width="100%"}
+:::
+
+::::
+
+## Lịch sử AI - W. Grey Walter `NERISSA` (1950) {data-kicker="§2 · Diễn biễn phát triển"}
+
+![NERISSA.- A Nerve Excitation, Inhibition and Synaptic Analogue.
+](image/nerissa.png){width="55%"}
+
+## Lịch sử AI - Shakey the Robot (1969) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Bức hình của Shakey](image/shakey.png){width="73%"}
+:::
+
+::: {.column width="62%"}
+![Ví dụ hoạt động của `Shakey`](image/shakey_dia.png){width="80%"}
+:::
+
+::::
+
+## Lịch sử AI - Perceptron (1958) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+
+![Frank Rosenblatt, cha đẻ của **neural network** khi ông đang lắp từng mạng neuron lại với nhau bằng tay, qua các mạch điện.](image/rosenblatt1.png){width="83%"}
+
+:::
+
+::: {.column width="62%"}
+
+![Ảnh trong bài báo THE PERCEPTRON: A PROBABILISTIC MODEL FOR INFORMATION STORAGE AND ORGANIZATION IN THE BRAIN, nơi Frank Rosenblatt trình bày ý tưởng về mạng neuron đầu tiên của mình.](image/rosenblatt2.png){width="100%"}
+
+:::
+
+::::
+
+
+## Lịch sử AI - LeNet (1992) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Yann Lecun, 2018](image/yannlecun.png){width="83%"}
+:::
+
+::: {.column width="62%"}
+![Mô hình LeNet, mô hình Convolutional Neural Network (CNN) đầu tiên.](image/letnet.png){width="100%"}
+
+$$
+\begin{aligned}
+P_{\text{total}} &= \sum_{l \in \text{Conv}} \left(K_l^2 C_{l,\text{in}}^{\text{eff}} + 1\right) C_{l,\text{out}} + \sum_{l \in \text{Pool}} 2C_l \\
+&\quad + \sum_{l \in \text{FC}} (N_{l,\text{in}} + 1) N_{l,\text{out}} + (N_{F6} \cdot N_{\text{out}})
+\end{aligned}
+$$
+
+:::
+
+::::
+
+## Lịch sử AI - AlexNet (2012) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Cấu trúc của AlexNet](image/alexnet.png){width="83%"}
+
+AlexNet có thể được gọi là mô hình cải tiến của `LeNet`. Nhưng LeNet là khởi nguồn cho phiên bản tân tiến hơn của neural network từ thời Rosenblatt, còn `AlexNet` là mạng neuron chính thức khởi nguồn cho thời kì mạng neuron học sâu (deep neural network). 
+:::
+
+::: {.column width="62%"}
+![Kết của của mô hình AlexNet trong việc xác định loại hình ảnh.](image/alexnet_res.png){width="100%"}
+:::
+
+::::
+
+## Lịch sử AI - Transformer (2017) {data-kicker="§2 · Diễn biễn phát triển"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+![Cấu trúc của Transformer, cấu trúc mô hình đầu tiên sinh ra ChatGPT và các chatbot khác.](image/transformer1.png){width="73%"}
+
+:::
+
+::: {.column width="62%"}
+![Mô hình Transformer là khởi nguồn cho các tiến bộ về chatbot và sự ra đời của **prompt engineering**, chỉnh prompt feed vào cho các mô hình Transformer để cho ra kết quả mong muốn.](image/transformer2.png){width="100%"}
+:::
+
+::::
+
+
+
+## Điều kiện tiên quyết {data-kicker="§2 · Định nghĩa"}
+
+Điều kiện tiên quyết có thể nói đến triển khai và tạo ra AI trong thời hiện đại nằm ở chính trong hai chủ nghĩa triết học - khoa học thần kinh chính, **computationalism** và **fragmented intelligence** (trí tuệ phân mảnh). 
+
+### Computationalism (chủ nghĩa máy tính)
+
+Chủ nghĩa máy tính, sinh ra trong workshop năm 1956 bởi Marvin Minsky, cha đẻ của ngành AI, và những người tham gia, như sau. Bắt nguồn từ mô hình máy Turing (1936) và mạng nơ-ron logic (1943), John McCarthy, Marvin Minsky, Nathaniel Rochester và Claude Shannon rồi phát triển thành Lý thuyết Tính toán về Tâm trí (CTM) bởi Hilary Putnam (1960–1961) và Jerry Fodor (1975), cho rằng:
+
+> Tư duy về bản chất là một quá trình tính toán, biểu diễn qua kí hiệu. 
+
+### Fragmented intelligence (chủ nghĩa trí tuệ phân mảnh)
+
+Trong lý thuyết hiện đại, **Modularity of Mind, Jerry Fodor, 1983** và **Society of Mind, Marvin Minsky, 1986** cho rằng: 
+
+> Trí tuệ là các **phần nhỏ** chuyên biệt, đóng gói, xử lý thông tin hẹp, rồi được tổng hợp, thống nhất và gắn chặt vào toàn cục. 
+
+::: {.card .teal}
+["Liên đới"]{.ct}
+
+Hai lý thuyết trên là điều kiện tiên quyết ra đời toàn bộ ngành AI cho đến hiện tại. 
+
+:::
+
+## Định nghĩa trí thông minh {data-kicker="§2 · Định nghĩa"}
+
+Mặc dù ta không thể có được định nghĩa tổng quát và đúng trong thời điểm hiện tại, chúng ta vẫn có các định nghĩa tạm thời thay thế. 
+
+
+
+:::: {.columns}
+
+::: {.column width="38%"}
+
+
+::: {.card .teal}
+["Định nghĩa (Trí thông minh,tạm thời)"]{.ct}
+
+Trí thông minh của một chủ thể $S$ là **xác suất** để chủ thể đó nghĩ (think) về các cấu trúc nội tại của nó, và hành động (act) hay không, dựa trên tiền đề của những tư duy ấy.
+
+:::
+
+::: {.card .accent}
+["Định nghĩa (Có trí thông minh)"]{.ct}
+
+Một chủ thể $S$ được xem là thông minh nếu, qua một chỉ báo quan sát gián tiếp (proxy of observations) nào đó, nó khớp với tập biểu diễn tương quan với khái niệm trí thông minh.
+:::
+
+:::
+
+::: {.column width="62%"}
+Chính xác thì điều gì vang lên trong đầu bạn khi nghe thấy từ trí thông minh? 
+
+Thông thường, khi được hỏi câu hỏi đó, câu trả lời sẽ thuộc về triết học tâm trí — hay đúng hơn, của học thuyết nổi tiếng nhất là **nhị nguyên luận** (dualism), tức nhị nguyên luận **Descartes**. 
+
+Và thứ triết học như thế sẽ mãi chỉ là triết học — không có sự hiện thực hóa kỹ thuật (implementation) và không có sự thực hiện hóa thực tế đối với đối tượng nền tảng bên dưới. Kèm với đó là rất nhiều vấn đề ngay bên trong các định nghĩa kia. 
+:::
+
+> Once (my intelligent system) OSCAR is fully functional, the argument from analogy will lead us inexorably to attribute thoughts and feelings to OSCAR with precisely the same credentials with which we attribute them to human beings. Philosophical arguments to the contrary will be passé. --- **Pollock, 1995**
+
+::::
+
+## Sự luẩn quẩn trong triết học {data-kicker="§2 · Định nghĩa"}
+
+:::: {.columns}
+
+::: {.column width="38%"}
+
+Từ đó, ta có thể định nghĩa phần nào trí tuệ nhân tạo trong các định nghĩa và khái niệm hiện nay. Chúng ta lưu ý rằng, bản chất cốt lõi của AI hiện tại, vẫn là những cốt lõi chính từ triết học xưa. 
+
+::: {.card .accent}
+["Định nghĩa (Trí tuệ nhân tạo)"]{.ct}
+
+Một chủ thể $\mathrm{M}$ được xem là một trí tuệ nhân tạo, nếu chúng được tạo nên từ một hệ thống và **vật chủ** (host) phi tự nhiên hoặc sinh học, dựa trên máy tính; và có cấu trúc mô hình được xác định và miêu tả bởi một **bảng kí hiệu** kèm với các luật lệ và diễn tả của nó, $(\Sigma, \{+,-,\dots\})$, và được thiết kế để nhận **đầu ra** và **đầu vào** khả dĩ với yêu cầu. 
+:::
+
+Tuy vậy, định nghĩa này vẫn có rất nhiều vấn đề. Ví dụ một vài cái có thể nói đến là: 
+
+- **Quá rộng:** Máy tính bỏ túi hay trình biên dịch cũng thỏa định nghĩa này.
+:::
+
+::: {.column width="62%"}
+
+![Hubert Dreyfus, Why Heideggerian AI Failed and how Fixing it would Require making it more Heideggerian.](image/heidegger_ai.png){width="1600px"}
+
+- **Mất ngữ cảnh:** Ký hiệu hình thức thiếu điểm neo và tình huống thực (*Dreyfus*).
+- **Vật chủ & mục tiêu mơ hồ:** *"Yêu cầu"* áp từ ngoài chứ không từ bên trong.
+
+
+:::
+
+::::
+
+::: {.card .accent}
+["Đánh giá"]{.ct}
+
+Bản thân AI nói chung, chúng ta không thực sự biết phải định nghĩa như nào cho chuẩn. Quá tổng quát dẫn tới lạm phát ngữ nghĩa, quá hẹp lại làm cho định nghĩa trở nên phiến diện và một chiều.  
+:::
+
+## Sự luẩn quẩn trong triết học (3) {data-kicker="§2 · Định nghĩa"}
+
+Chúng ta còn quá nhiều các câu hỏi chưa được giải quyết trong AI. 
+
+### Chúng ta có biết tất cả các model kia hoạt động như nào khổng? 
+
+Một phần. Đến một ngưỡng nào đấy, chúng ta không biết chúng hoạt động như nào. Hầu hết các model AI được gọi là **black box** là vì thế. Hiện tại, các xu hướng đang dần chuyển về **explainable AI**, tuy nhiên, điều này cũng không khác mấy những gì đã xảy ra trong thập niên 80s của **expert system**. 
+
+### Chúng ta có những vấn đề nào với chúng không? 
+
+Có, nhiều là đằng khác. Các vấn đề chưa được giải quyết như **double descent**, **grokking**, **catastrophic forgetting**, và rất nhiều thứ khác. 
+
+### Chúng ta thấy gì từ kết quả hoạt động của chúng? 
+
+Khá 50-50. Chúng tốt trong một số việc, tệ trong một số việc, và rất tệ trong rất nhiều thứ. Các tác vụ và quy trình thường yêu cầu số lượng chi tiết và điều chỉnh rất lớn cho từng loại mô hình chuyên biệt. Sự tự động hóa của AI đang dừng ở mức thực thi và điều khiển các tác vụ lặp lại hoặc mang tính **xác định rõ**, bởi kể cả xác xuất $\mathbb{P}_{\theta}(X)$ cũng là một **điều kiện xác định**, trong một khung nêu sẵn cái gì có thể xảy ra hoặc không. 
+
+
+### Nghiên cứu và phát triển chúng có cho chúng ta biết thêm gì về chúng ta không, v.v.? 
+
+Khá ít và nhiều khi là chúng ta đang đưa những hành vi trên bề mặt của con người và copy chúng ra ngoài. Nói về chiều sâu thì rất ít. Kể cả **emergent** cũng đều không giải thích được. 
+
+::: {.card .accent}
+["Đánh giá"]{.ct}
+Tại sao chúng ta vẫn vướng những vấn đề này?
+:::
+
+# Phần 3 - Khủng hoảng nhận thức và bản thể luận tiền thân {data-minutes=30}
+
+::: {.gloss}
+Part 3: unresolved onto-epistemological crises prior to AI, academic avoidance ("shut up and calculate", analytic philosophy's isolation, shallow interdisciplinarity, physics envy), and mathiness (Romer 2015) as the bridge to decoding AI.
+:::
+
+Đặt con người vào tiến trình lịch sử đầy rẫy các khủng hoảng chưa được giải quyết triệt để và thiếu nhất quán. Liệu chúng ta có đủ khả năng để đi tiếp?
+
+## Tại sao chúng ta lại bất lực? {data-kicker="§3 · Lý do?"}
+
+::: {.gloss}
+Two-step diagnosis (2.5.1): first, we have no systematic definition of intelligence beyond isolated insights; second, when we turn to science for answers, institutions have already normalized "ignore it and move on".
+:::
+
+Nếu chúng ta thực sự không hề rõ bất cứ những gì đã nói từ trước, vậy tại sao khoa học hiện tại lại không hề có thể đưa ra được câu trả lời cho những vấn đề đó? Thực tế, bản thân **khoa học** đang trong trạng thái không thể làm gì được. 
+
+::: {.claim}
+Sự bế tắc trước AI không chỉ là khoảng trống dữ kiện kỹ thuật. Nó xuất phát từ việc khoa học và triết học đương đại đã thiết chế hóa lối thoát **“mặc kệ và làm tiếp đi”** (shut up and calculate) ngay trên nền những khủng hoảng chưa bao giờ được khép lại, và cũng chưa bao giờ có câu trả lời nào. 
+:::
+
+::: {.grid .g2}
+::: {.card .accent .fragment}
+[Bước 1 · Đứt gãy ở đối tượng]{.ct}
+
+Cả triết học lẫn khoa học vẫn chưa có một hệ thống nhất quán để xác định **trí tuệ** là gì, ngoài những quan sát (*insight*) đơn lẻ và rời rạc.
+
+Nỗi sợ lẫn sự hoài nghi của công chúng trước AI đều khởi phát từ chính sự mông lung gốc này, kèm với rất nhiều *sự lười biếng* của các nhà khoa học, và những người coi khoa học quá khó hiểu cho đại chúng.
+:::
+::: {.card .warn .fragment}
+[Bước 2 · Đứt gãy ở thiết chế]{.ct}
+
+Thay vì đối diện ba cuộc khủng hoảng nền tảng, cộng đồng khoa học lại bình thường hóa văn hóa tạo *output* nhanh — khiến chính người nghiên cứu cũng không trả lời nổi câu hỏi gốc.
+
+Hệ quả: khi AI tiến nhanh, cả chuyên gia lẫn công chúng đều bị đẩy vào thế bí.
+:::
+:::
+
+::: notes
+Mạch chuyển từ cuối Phần 2 ("Tại sao chúng ta vẫn vướng những vấn đề này?") sang giải phẫu lịch sử và thiết chế. Chốt 2 bước để khán giả không tưởng mình đang chỉ trích cá nhân kỹ sư.
+:::
+
+## Đặc quyền, và tốc độ khoa học {data-kicker="§3 · Tiền đề lịch sử"}
+
+::: {.gloss}
+2000–2026 compresses two industrial revolutions (< 20 years apart). Paradigms once evolved over half a century, now in years — mostly rapid movement "inside the box" without foundational revision, encroaching on 20 human-defining domains before we ever defined ourselves.
+:::
+
+::: {.claim}
+Chỉ trong 26 năm đầu thế kỷ XXI (2000–2026), nhân loại nén chặt hai cuộc Cách mạng Công nghiệp — **CMCN 4.0** (IoT, thực–ảo) và **CMCN 5.0** (tự động hóa, AI) — cách nhau **chưa đầy 20 năm**.
+:::
+
+Tiến trình từng tính bằng *nửa thế kỷ* nay bị nén thành *năm*. Nhưng khung lý thuyết nền tảng hầu như không đổi: một nghịch lý mà tôi khá chắc không ai giải thích được, của những người hoạt động **trong chiếc hộp** (*thinking in the box*).
+
+### Những đặc quyền trước kia của con người
+
+::: {.grid .g3}
+::: {.card .accent}
+[Tư duy và tri thức]{.ct}
+
+- Tư duy trừu tượng
+- Lập luận logic
+- Suy luận nhân quả
+- Khám phá khoa học
+- Chiêm nghiệm triết học
+- Lao động trí óc
+- Hoạch định chiến lược
+:::
+::: {.card .teal}
+[Nội tâm và biểu đạt]{.ct}
+
+- Sáng tạo nghệ thuật
+- Trực giác thẩm mỹ
+- Ngôn ngữ biểu tượng
+- Trí tưởng tượng
+- Ý thức phản tư
+- Trải nghiệm chủ quan
+- Cảm xúc thấu cảm
+:::
+::: {.card .warn}
+[Giá trị và tồn tại]{.ct}
+
+- Phán đoán đạo đức
+- Ý chí tự do
+- Kiến tạo ý nghĩa
+- Tương tác xã hội
+- Kiến tạo văn hóa
+- Năng lực tự chủ
+:::
+:::
+
+Bạn có thể kể ra bao nhiêu thứ AI đã lan truyền tới?
+
+::: {.card .ok .fragment}
+[Câu hỏi bị trì hoãn]{.ct}
+
+Những hoạt động kia định nghĩa *ta là con người*, hay *vì ta là con người* nên mới có chúng? Triết học đã tách rời khỏi đời sống đủ lâu để câu hỏi này bị hoãn lại — đúng tới lúc AI kích hoạt nó cùng lúc trên nhiều thế hệ.
+:::
+
+::: notes
+Nhấn mạnh: con người đang sở hữu nhiều công cụ đo lường ngoại giới nhất, nhưng lại bất định nhất về ranh giới tồn tại của chính mình.
+:::
+
+## Ba cuộc khủng hoảng bản thức luận {data-kicker="§3 · Nền móng"}
+
+::: {.gloss}
+AI is not the root cause of the identity crisis; it is the straw that breaks the camel's back across three unresolved onto-epistemological crises (17th c., 19th c., and Industry 4.0).
+:::
+
+::: {.lede}
+AI **không** phải nguyên nhân khởi phát cuộc khủng hoảng danh tính hiện nay. Đúng hơn, nó chỉ là **giọt nước tràn ly** đổ vào một nền móng tri thức và nhân sinh quan đã rạn nứt từ lâu.
+:::
+
+::: {.grid .g3}
+::: {.card .accent .fragment}
+[1 · Từ đầu thế kỷ XIX]{.ct}
+
+**Khoa học phân mảnh & chuyên hóa cực đoan**
+
+Tri thức phình to theo cấp số nhân buộc mỗi ngành chia nhỏ thành vô số tiểu lĩnh vực biệt lập.
+
+Chuyên môn hóa càng sâu, sợi dây nối với bức tranh toàn vẹn của thực tại càng đứt gãy.
+:::
+::: {.card .teal .fragment}
+[2 · Hệ quả CMCN 4.0]{.ct}
+
+**Sụp đổ ranh giới giao tiếp & không gian xã hội**
+
+Kết nối thường trực làm phẳng không gian xã hội, xóa nhòa biên giới riêng tư và cộng đồng.
+
+Điểm neo nhận thức chung bị xói mòn, kéo theo sự bất ổn trong cách cá nhân kiến tạo căn tính.
+:::
+::: {.card .warn .fragment}
+[3 · Từ khoảng thế kỷ XVII]{.ct}
+
+**Tách rời triết học khỏi đời sống**
+
+Từ Cách mạng Khoa học, khoa học định lượng tách khỏi suy tư triết học về ý nghĩa, giá trị và trải nghiệm sống.
+
+Ta bọc mình trong công cụ kỹ thuật nhưng đánh mất khả năng trả lời *mình là gì* và *vì sao mình ở đây*.
+:::
+:::
+
+::: {.card .ok .fragment}
+[Ghi chú khái niệm · Bản thức luận]{.ct}
+
+*Bản thức luận* (*onto-epistemological*) là một từ ghép đồng thời hai khái niệm không thể tách rời khi nói đến ý nghĩa của một sự tồn tại: **bản thể luận** (*cái gì, là gì*) và **nhận thức luận** (*tại sao, làm sao*).
+:::
+
+::: notes
+Khác với slide Luận điểm trung tâm ở đầu buổi (chỉ phác sơ 3 ý), slide này đặt cơ chế nhân quả: vì sao "giọt nước" AI đủ sức làm vỡ cả hệ thống — và nhớ nhấn rõ thuật ngữ "bản thức luận" ở thẻ cuối.
+:::
+
+## Văn hóa khoa học: “Mặc kệ và làm tiếp đi” {data-kicker="§3 · Né tránh (1)"}
+
+::: {.gloss}
+Pragmatic scientific culture cuts off philosophical reflection from experimentation, churning out template papers. In physics: "shut up and calculate" (Mermin 1989/2004), "applied math disguised as theory". Equations "lubricate" gaps and confuse fitting with understanding, hiding behind "no model is perfect".
+:::
+
+::: {.pull}
+> “Shut up and calculate” — hãy im miệng và tính toán đi.
+>
+> <span class="attrib">Tâm thế thực dụng của vật lý hiện đại (Mermin 1989/2004)</span>
+:::
+
+Đáng ra phải có **hai vế song hành**: thí nghiệm, biết thêm về thế giới qua tương tác trực tiếp, và suy nghĩ, triết luận của các kết quả này, thì bây giờ bị cắt đứt phần thứ hai, thay vào đó là tư duy mang đậm tính 'áp dụng'. 
+
+::: {.grid .g2}
+::: {.card .accent}
+[Vật lý lý thuyết: “ứng dụng, nhưng làm toán”]{.ct}
+
+Nhiều nhánh lý thuyết sa vào *trò chơi của các công thức* — phức tạp hóa mô hình sẵn có, tối ưu hóa trên **cùng một chiếc hộp**, xa rời thực tế và né tránh bản chất luận.
+
+Công cụ mới rốt cuộc chỉ là biến đổi nhỏ của cái cũ, làm tri thức càng thêm phân mảnh, rối rắm đến mức người cũ khó có thể hiểu, mà người mới lại khó có thể đổi, vì không biết đổi xong có sai hết không. 
+:::
+::: {.card .warn}
+[“Bôi trơn” lỗ hổng & bẫy *fitting*]{.ct}
+
+Nhiều khi, người làm khoa học lại hay giấu bản thân mình, dưới sự đồ sộ của phương trình và tham số để khỏa lấp thiếu hụt hiểu biết bản chất: họ còn nhầm lẫn **đánh khớp dữ liệu** (*fitting*) với **thấu hiểu quy luật tự nhiên**, và cứ để đấy sử dụng các mô hình tạm thời trở thành các mô hình đúng.
+
+Khi bị chỉ ra sai sót, phản xạ tự vệ là: *“Không có mô hình nào hoàn hảo cả”* mặc dù điều này không liên quan --- cách tạo dựng mô hình và thứ `hiểu' (sự gán ghép hậu nghiệm) được gán sau khi mô hình đó sinh ra, là vấn đề chính.
+:::
+:::
+
+::: {.card .teal .fragment}
+[Cú sốc để lại]{.ct}
+
+Cảm giác chặt chẽ giả tạo từng tạo nên cú sốc thế kỷ của vật lý lượng tử — khi mô hình toán học quá “đẹp”, đến lúc sai không ai tin nổi — và vẫn tiếp diễn cho tới hôm nay.
+:::
+
+::: notes
+Lưu ý khi nói: đây không phải bài xích vật lý hay toán học, mà phê phán thái độ công cụ hóa cực đoan coi mọi câu hỏi bản thể là "siêu hình học vô ích".
+:::
+
+## Khi triết học “tự cắt tay mình” {data-kicker="§3 · Né tránh (2)"}
+
+::: {.gloss}
+Analytic philosophy also "cuts off its own hands": either dissolving into formal logic / computationalism, or spinning "right-sounding" logical arcs detached from lived reality — reifying its own invented definitions while forgetting subjective and imperfect definitions exist.
+:::
+
+Ngay cả khi quay sang cầu cứu triết học, nhiều nhánh triết học phân tích hiện đại cũng tự giam mình trong trò chơi ngôn ngữ và điều kiện tồn tại hình thức của tiên đề, định lý — **tách rời theo hai hướng**:
+
+::: {.grid .g2}
+::: {.card .accent}
+[Hướng 1 · Hòa tan vào khoa học hình thức]{.ct}
+
+Triết học bị khoa học hóa quá mức đến mức đánh mất bản sắc triết luận, tan biến thành một nhánh phụ của logic hình thức hoặc khoa học tính toán.
+:::
+::: {.card .teal}
+[Hướng 2 · Vòng cung logic “nghe đúng”]{.ct}
+
+Tồn tại lửng lơ ngoài đời sống thực tế, nhưng tận dụng vỏ bọc khách quan của triết học để chui thẳng vào các tranh luận khoa học và AI.
+:::
+:::
+
+::: {.card .warn}
+[Cạm bẫy “vật hóa” (*reification*)]{.ct}
+
+Triết học tự luẩn quẩn bóc tách những định nghĩa **do chính nó chế tác**, chứ không phải đối tượng nghiên cứu thực tại — và quên mất rằng **định nghĩa chủ quan và định nghĩa khiếm khuyết luôn tồn tại**.
+:::
+
+::: {.pull}
+> Những triết gia kia cũng chỉ mới tồn tại trên Trái Đất, còn chưa bước chân ra khỏi được nó, mà đòi thêu dệt cả vũ trụ?
+>
+> <span class="attrib">Tự phản tư giới hạn của siêu hình học đóng kín</span>
+:::
+
+::: notes
+Nhấn mạnh tính công bằng của bài trình bày: không đứng ở phe triết học để chửi khoa học, mà chỉ ra điểm tự khóa chung của cả hai phía.
+:::
+
+## Liên ngành giả tạo và “sự ghen tị với vật lý” {data-kicker="§3 · Né tránh (3)"}
+
+::: {.gloss}
+Interdisciplinarity is pitched as a cure, yet remains "dancing inside the same box": either shallow division of labour with no synthesis, or deliberate epistemic overwrite ("linguistics is just math", "ML is just statistical physics"). Physics envy drives impossible reductions.
+:::
+
+::: {.claim}
+Giải pháp “liên ngành” thường được kỳ vọng sẽ cứu vãn sự phân mảnh — nhưng trên thực tế, phần lớn vẫn chỉ là **những điệu nhảy trong cùng một chiếc hộp**.
+:::
+
+::: {.vs}
+::: {.card .warn}
+[Liên ngành nông]{.ct}
+
+Từ chối hiểu logic nội tại của ngành kia; xé nhỏ bài toán thành mảnh rời: *ngành A làm khía cạnh 1, ngành B làm khía cạnh 2* — và không bao giờ nối chúng lại với nhau.
+:::
+::: {.card .accent}
+[Sự ghi đè có chủ đích]{.ct}
+
+Tuyên bố *“ngành này chỉ là như này”*:
+
+- Xem ngôn ngữ học chỉ là trò chơi toán học sắp xếp cấu trúc — **bỏ qua ~99%** chiều sâu lịch sử và tồn tại người.
+- Coi học máy ngang một hệ vật lý thống kê đơn giản và bê nguyên sang không xét hệ quả.
+:::
+:::
+
+::: {.card .teal .fragment}
+[Tệ hơn: “Sự ghen tị với vật lý” (*physics envy*)]{.ct}
+
+Các câu nói *ngành này chỉ là như này*, càng ngày càng trở nên phổ biến hơn là sự liên ngành thực sự. Thậm chí tệ hơn, đó là **sự ghen tị với vật lý**, khiến cho các ngành đều cố gáng tối giản bản thân mình giống vật lý, hoặc giống toán - một điều vốn dĩ bất khả thi.
+
+Chúng đâu có cùng hệ quy chiếu?
+
+Không ai có thể tối giản sinh học thành vật lý được, vì nếu vật lý là sinh học, thì đã không cần sinh học. 
+:::
+
+::: notes
+Kết nối ngược về slide đầu Phần 3: khi chuyên gia các ngành đều thiếu khung định vị chung, ta không còn ngôn ngữ đối thoại trước AI — sinh ra phòng thủ và hoang mang.
+:::
+
+## “Lậm toán học” và tòa tháp quá khổ {data-kicker="§3 · Cầu nối sang §4"}
+
+::: {.gloss}
+Summary of the twin pathologies: "mathiness" (PM. Romer, 2015) hides immature theory behind heavy formalism, locking assumptions and sweeping unexplained behaviours into "noise"; "philosophical runaway" turns belief into ontology. Institutional pressures (revenue, funding, prestige) keep the bloated tower standing.
+:::
+
+::: {.claim}
+AI hiện đại kẹt giữa hai tha hóa đối xứng: **“lậm toán học”** (*mathiness*, Paul M. Romer 2015) và **“triết học trượt dốc mất kiểm soát”** (*philosophical runaway*).
+:::
+
+::: {.grid .g2}
+::: {.card .warn}
+[Tòa tháp quá *bloat*]{.ct}
+
+Lý thuyết nền về *automated process machines* thực ra còn rất non nớt — nhưng bị che bằng rào cản ký hiệu dày đặc làm hỏa mù cho độ chính xác.
+
+- **Khóa cứng giả định** (*grid-locking*) và lẩn tránh kiểm tra chịu tải hệ thống (*stress-testing*).
+- Đẩy hành vi bất định thành *“noise”* hay *“acceptable variations”*.
+- Ngay người trong ngành cũng không dám sửa, vì sợ làm đổ **tòa tháp đã quá *bloat***.
+:::
+::: {.card .accent}
+[Áp lực ngoài khoa học]{.ct}
+
+Nghiên cứu AI không chỉ chịu áp lực học thuật, mà bị chi phối trực tiếp bởi **doanh thu, thị phần, gọi vốn, truyền thông và danh vọng cá nhân**.
+
+Khoảng trống lý thuyết lập tức bị bọc ngoài bằng ngôn từ tiên tri: *AGI, thiên đường AI, thay thế hoàn toàn con người*.
+:::
+:::
+
+::: {.card .teal .fragment}
+[Bước chuyển sang Phần 4 · Giải mã AI]{.ct}
+
+Muốn thoát khỏi tấm màn hỏa mù đó, ta **từ chối mọi suy đoán về “linh hồn máy móc”** để đi thẳng vào cơ chế trần trụi bên dưới: *automated process machines*.
+:::
+
+::: notes
+Nhấn mạnh liên hệ với khái niệm mathiness của Romer (2015) trong kinh tế – tài chính: lấy hình thức toán học che đậy giả định yếu và tạo cảm giác chặt chẽ giả tạo. Câu cuối chuyển thẳng sang divider Phần 4.
+:::
+
+## Tài liệu đối chứng {data-kicker="§3 · Nguồn"}
+
+::: {.gloss}
+Key references for academic avoidance, mathiness, and critiques of theory immaturity in physics and ML. Sync exact citation keys with refs.bib before compiling.
+:::
+
+Các chẩn đoán về “mặc kệ và làm tiếp đi”, sự non nớt lý thuyết và ngôn ngữ học thuật trong phần này đối chiếu với:
+
+::: {.dense}
+- **Romer, P. M. (2015)** — “Mathiness in the Theory of Economic Growth” (*American Economic Review*): gốc của khái niệm *lậm toán học* (*mathiness*).
+- **Mermin, N. D. (1989 / 2004)** — “What's Wrong with this Pillow?” & “Could Feynman Have Said This?” (*Physics Today*): phả hệ câu nói *“shut up and calculate”*.
+- **Floridi, L. (2023 / 2025)** — “AI as Agency Without Intelligence” (*Philosophy & Technology*, 36(1) & 38(1)).
+- **Simon, H. A. (1969 / 1996)** — *The Sciences of the Artificial* (MIT Press).
+- **Rahimi, A. & Recht, B. (2017)** — “Machine Learning has become Alchemy” (*NIPS 2017 Test of Time Award Address*).
+- **McDermott, D. (1976)** — “Artificial Intelligence Meets Natural Stupidity” (*ACM SIGART Newsletter*, No. 57, 4–9).
+- **Weinan E (2017)** — “A Proposal on Machine Learning via Dynamical Systems” (*Communications in Mathematics and Statistics*, 5(1), 1–11).
+:::
+
+::: {.muted .dense}
+*Ghi chú kỹ thuật: chuyển các mục trên sang cú pháp `[@key]` sau khi đã thêm vào `refs.bib`.*
+:::
+
+
+# Phần 4 - Giải mã AI
+
+::: {.gloss}
+Part 3: decoding AI. Set aside speculation about a "machine soul" and look at AI as what it is technically: automated process machines.
+:::
+
+Khảo sát các hệ thống AI đương đại đúng với tư cách kỹ thuật của chúng: các hệ máy tự động hóa quy trình (*automated process machines*).
+
+## Tối giản AI {data-kicker="§4 · Định nghĩa"}
+
+Trước hết, chúng ta sẽ cố gắng định nghĩa AI là gì. Hiện tại, định nghĩa phổ biến nhất có thể đặt ra là như sau. 
+
+
+
+## Cấu trúc tối thiểu của một “mô hình AI” {data-kicker="§4 · Giải mã"}
+
+Cấu trúc tối thiểu của một AI có thể được tinh giảm xuống 3 quy trình - thiết lập mô hình, quy trình đánh giá, và huấn luyện. 
+
+::: {.gloss}
+Smallest example (a single neuron, in the PAC setting): a state update z_k to z_{k+1} through layers (2.1); an objective functional to minimise (2.2); and an external learner that adjusts the parameters (2.3).
+:::
+
+::: {.eq data-label="(2.1)"}
+$$ z_{k+1} = \sigma(W_k z_k + b_k) \equiv \mathrm{Struct}(z_k, x_0, W, b) $$
+:::
+
+::: {.eq data-label="(2.2)"}
+$$ \mathcal{J}(\theta) = \mathbb{E}_{(x,y)\sim\mathcal{D}}\big[\ell(f_\theta(x),\, y)\big] $$
+:::
+
+<!-- the source prints \mathcal{J}(\hat{\theta}_t) in (2.3); check which is intended -->
+::: {.eq data-label="(2.3)"}
+$$ \theta_{t+1} = \theta_t - \eta_t \nabla_\theta \mathcal{J}(\theta_t) $$
+:::
+
+Hệ thống máy học này được thiết kế **từ ngoài vào**. Ngay từ trong quy tắc, bản thân tất cả các quy trình về hệ hình của mô hình này đều tách rời. Mô hình được diễn tả qua $\mathrm{Struct}(z_k, x_0, W, b)$ không bao kèm bất cứ tương tác gì hay quy luật update nào, mà phải đi qua $\mathsf{UPDATE}_{i+1}(\mathrm{Struct},\mathcal{L})$ của một **hàm mất mát** $\mathcal{L}$, hay, thường là **tối ưu lỗi**. Tổng quát hơn nữa.
+
+::: {.eq data-label="(2.4)"}
+$$ f_\theta = R \circ F_{K-1}^{\theta} \circ \cdots \circ F_0^{\theta}, \qquad \mathcal{J}(\theta) = \mathbb{E}_{\xi\sim\mathcal{D}}\big[\mathcal{L}(\theta;\,\xi)\big], \quad \theta\in\Theta $$
+:::
+
+::: {.eq data-label="(2.5)"}
+$$ o_t = \mathsf{ORACLE}(\mathcal{J},\, \theta_t,\, \xi_t), \qquad (\theta_{t+1},\, s_{t+1}) = \mathsf{UPDATE}_t(\theta_t,\, s_t,\, o_t) $$
+:::
+
+## Vòng đời của một mô hình {data-kicker="§4 · Chu trình"}
+
+::: {.vs}
+::: {.card .warn}
+[Tiền huấn luyện]{.ct}
+
+$\mathcal{D}_{\text{pre}}$, tham số $\theta$ được cập nhật, khởi tạo $\theta_0\sim\rho_0$.
+:::
+::: {.card .teal}
+[Mục tiêu và kết quả]{.ct}
+
+$$ \mathcal{J}_{\text{pre}}(\theta) = \mathbb{E}_{x\sim\mathcal{D}_{\text{pre}}}\Big[-\textstyle\sum_{t=1}^{n}\log p_\theta(x_t\mid x_{<t})\Big], \qquad \theta_{\text{pre}} = \theta_T $$
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[Hậu huấn luyện, có giám sát]{.ct}
+
+Khởi tạo $\theta_{\text{pre}}$. Với kho dữ liệu, ta đổi thành cặp $(x,y)\sim\mathcal{D}_{\text{SFT}}$, cùng khung cập nhật.
+:::
+::: {.card .teal}
+[Mục tiêu]{.ct}
+
+$$ \mathcal{J}_{\text{SFT}}(\theta) = \mathbb{E}_{(x,y)\sim\mathcal{D}_{\text{SFT}}}\big[-\log p_\theta(y\mid x)\big] $$
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[Hậu huấn luyện, từ phản hồi]{.ct}
+
+Mẫu $y\sim\pi_\theta(\cdot\mid x)$ do chính mô hình sinh ra, được chấm bởi hàm thưởng $r$, giữ gần mô hình tham chiếu $\pi_{\text{ref}}$.
+:::
+::: {.card .teal}
+[Mục tiêu (một dạng phổ biến)]{.ct}
+
+$$ \mathcal{J}_{\text{RL}}(\theta) = -\,\mathbb{E}_{x,\;y\sim\pi_\theta}\big[r(x,y)\big] + \beta\,\mathbb{E}_{x}\,\mathrm{KL}\big(\pi_\theta(\cdot\mid x)\,\Vert\,\pi_{\text{ref}}(\cdot\mid x)\big) $$
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[Đánh giá]{.ct}
+
+$\theta$ cố định, không gọi $\mathsf{UPDATE}$. Tập kiểm tra $\mathcal{T}$ được thiết kế để không giao với dữ liệu huấn luyện.
+:::
+::: {.card .teal}
+[Đại lượng đo]{.ct}
+
+$$ \hat{\mathcal{J}}_{\mathcal{T}}(\theta) = \frac{1}{|\mathcal{T}|}\sum_{(x,y)\in\mathcal{T}} m\big(f_\theta(x),\, y\big), \qquad \theta_{t+1}=\theta_t $$
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[Triển khai]{.ct}
+
+$\theta$ cố định, đầu vào lấy từ phân phối thực tế $P_{\text{dep}}$, nói chung $P_{\text{dep}}\neq\mathcal{D}$.
+:::
+::: {.card .teal}
+[Độ lệch phân phối]{.ct}
+
+$$ \Delta(\theta) = \mathbb{E}_{x\sim P_{\text{dep}}}\big[\mathcal{L}(\theta;\,x)\big] - \mathbb{E}_{x\sim\mathcal{D}}\big[\mathcal{L}(\theta;\,x)\big] $$
+:::
+:::
+
+## Quy trình huấn luyện một mô hình {data-kicker="§4 · Chu trình"}
+
+![For an incremental hypothesis space sequence $\mathcal{H}_{1},\mathcal{H}_{2},\mathcal{H}_{3}$, we aim to obtain the procedure $\mathcal{T}$ that would either reach the *generalization solution* $\mathbf{h}$, or the *empirical solution* $h^{*}$ for a particular hypothesis class, with respect to the concept $c$ and its observed concept $c'$. Model selection hence dictates how an algorithm or procedure can choose the best possible hypothesis to approximate the generalization solution from the empirical solution set. Do notice that here we explicitly state that the data would create a **proxy concept** that overlaps with the concept class and is at some arbitrary 'distance' from the true concept by $d(c,c')$. In case the two classes overlap, there still exists the arbitrary distance. Also, we can observe the intuitive notion of increasing hypothesis class—while it indeed can help in getting closer to the concept class, the somewhat intrinsic property of current learning theory being the relative random procedure class makes it probabilistically unstable.
+](image/g10.png){height="1000px"}
+
+
+## Sự đóng cứng của mô hình {data-kicker="§4 · Frozen model"}
+
+::: {.gloss}
+After training, the external learner is discarded: the model is frozen, all parameters constant (delta theta = 0) through every interaction. No real in-context learning or continual learning. Forcing global weight updates runs into the stability-plasticity dilemma and catastrophic forgetting.
+:::
+
+::: {.claim}
+Khi phục vụ người dùng, toàn bộ tham số bị khóa thành hằng số. Do đó, $\partial \theta / \partial t = 0$ xuyên suốt mọi tương tác theo timestamp $t$. 
+:::
+
+::: {.grid .g2}
+::: {.card .accent}
+[Không có In-Context Learning thật]{.ct}
+
+Khi bị phản bác về vấn đề này, giới AI thường đưa context và kĩ thuật **online learning** hoặc **in-context learning** cho việc thực hiện xử lý dựa trên ngữ cảnh đề ra. 
+
+Tuy nhiên, cho **online learning**, đây vẫn chỉ là **offline learning nhưng được micro-training liên tục**, chứ không hoàn toàn mở khóa $\Delta \theta$. 
+
+Tương tự vậy, trong **in-context learning**, thông tin mới chỉ được nối vào vector đầu vào tạm thời trong cửa sổ ngữ cảnh, và biến mất khi phiên làm việc đóng lại. Chúng không thực sự được chuyển qua hoặc 'adapt' theo mô hình. 
+:::
+::: {.card .warn}
+[Cập nhật toàn tập thì sao?]{.ct}
+
+Dựa trên định lý No-Free-Lunch (David Wolpert, William Macready), bất cứ một điều chỉnh hay thiết kế nào đều là các bài toán "đổi nọ lấy kia" hơn là được một ăn hết. Hay nói cách khác:
+
+> Không tồn tại một "siêu thuật toán" học máy vạn năng nào hoạt động tốt trên mọi tập dữ liệu.
+
+Vì vậy, áp dụng cho trường hợp này, chúng ta đang trade-off giữa hai hướng, 1, chúng ta để mô hình giữ nguyên, còn không:
+
+- Quá dẻo dai làm mô hình dễ vỡ và cực khó để sử dụng (*stability–plasticity dilemma*). 
+- Hoặc làm cho mô hình dễ quên những gì đã được huấn luyện trước đó (*catastrophic forgetting*).
+:::
+:::
+
+## Nghiên cứu AI trông như nào? {data-kicker="§4 · Nghiên cứu"}
+
+![Một bức tranh nhàm chán về nghiên cứu](image/research1.png){height="1200px"}
+
+## Nghiên cứu AI trông như nào? (2) {data-kicker="§4 · Nghiên cứu"}
+
+![Một bức tranh nhàm chán về nghiên cứu](image/research2.png){height="1000px"}
+
+## Nghiên cứu AI trông như nào? (3) {data-kicker="§4 · Nghiên cứu"}
+
+![Một bức tranh nhàm chán về nghiên cứu](image/research3.png){height="1000px"}
+
+
+## Nhân hóa ngôn từ {data-kicker="§4 · Ngôn ngữ"}
+
+::: {.gloss}
+Left: anthropomorphic words researchers use ("learning", "sleeping", "hallucinating"). Right: what happens technically: sampling from a conditional distribution, by the same mechanism that yields both right and wrong answers.
+:::
+
+::: {.vs}
+::: {.card .warn}
+[“quên” (*forgetting*)]{.ct}
+
+Mô hình “quên” nhiệm vụ cũ khi học nhiệm vụ mới.
+:::
+::: {.card .teal}
+[Thực chất kỹ thuật]{.ct}
+
+Huấn luyện nhiệm vụ mới làm lệch trọng số mà nhiệm vụ cũ đang dùng. Chỉ xảy ra lúc huấn luyện.
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[“suy nghĩ” (*thinking*)]{.ct}
+
+Mô hình “nghĩ từng bước” rồi mới trả lời.
+:::
+::: {.card .teal}
+[Thực chất kỹ thuật]{.ct}
+
+Văn bản sinh ra từng token. Nó chưa chắc phản ánh phép tính bên trong: độ trung thực chỉ đạt 25% và 39% ở hai mô hình được đo.
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[“nịnh” (*sycophancy*)]{.ct}
+
+Mô hình “chiều lòng” người dùng.
+:::
+::: {.card .teal}
+[Thực chất kỹ thuật]{.ct}
+
+Học cách khớp quan điểm người dùng, vì dữ liệu đánh giá của con người ưu ái câu trả lời như vậy.
+:::
+:::
+
+::: {.vs}
+::: {.card .warn}
+[“chú ý” (*attention*)]{.ct}
+
+Mô hình “chú ý” vào một từ.
+:::
+::: {.card .teal}
+[Thực chất kỹ thuật]{.ct}
+
+Trọng số softmax giữa các token, tính từ độ tương đồng của vector.
+:::
+:::
+
+Trong thực tế, chính những sự nhân hóa thiếu căn cứ của từ ngữ này đã đem lại hiệu ứng phụ ngoài ý muốn. **Placani, A. (2024)** cho rằng dùng từ như người dẫn đến hiểu lầm, và AI hype là hệ quả. **Shanahan, M. (2024)** cho rằng cần thận trọng khi dùng ngôn ngữ nhân hóa, tránh đưa cho model những khả năng nó vốn không có. 
+
+Bản thân nhà nghiên cứu chính là đối tượng lớn nhất. **Chen et al., Anthropic, 2025** cho thấy giới AI safety nghĩ rằng đọc **chuỗi suy luận** (CoT) có thể giúp hiểu ý định, trong khi thực ra thì kiểm soát CoT là một điều rát khó. **Ibrahim & Cheng, 2025** nói rằng nhân hóa còn ảnh hưởng đến các giả định của nghiên cứu, cả câu hỏi, cả phương pháp nghiên cứu, dẫn tới *sai lệch tri thức*. 
+
+## Hiệu ứng AI {data-kicker="§3 · Thang đo trí tuệ"}
+
+::: {.gloss}
+The AI Effect (Tesler 1970, cited in Hofstadter 1979): whenever a machine executes or copies a task hailed as peak intellect, humans demote it to “mere computation” and shift the goalpost. The scale is not an objective metric, but an anthropocentric circularity mirroring existential insecurity.
+:::
+
+::: {.claim}
+Mọi năng lực từng được tôn vinh là đỉnh cao trí tuệ loài người đều bị giáng cấp xuống “tính toán cơ học thuần túy” ngay sau khi máy móc làm được (Hofstadter 1979).
+:::
+
+::: {.pull}
+> Tính toán số học → chứng minh định lý → cờ vua → cờ vây → viết mã → sáng tác văn bản → tồn tại
+>
+> <span class="attrib">Hành trình đi về dĩ vãng</span>
+:::
+
+::: {.grid .g2}
+::: {.card .accent}
+[Cơ chế dịch chuyển thang đo]{.ct}
+
+Theo *Định lý Tesler* (Larry Tesler 1970, trích qua Hofstadter 1979) kết hợp thiên kiến sống sót (*survivorship bias*: lấy chính con người làm mẫu gốc cho trí tuệ): chúng ta vô thức dùng AI để tự chứng minh sự ưu việt của mình, rồi vứt bỏ chính tiêu chuẩn cũ ngay khi máy chạm tới — thậm chí từ chối gọi nó là “AI”.
+
+Vì vậy, thang đo trí tuệ không phải chuẩn mực khoa học khách quan, mà vận hành theo một định nghĩa vòng tròn thiên vị nhân loại:
+
+> “Trí thông minh là bất cứ thứ gì chứng minh con người cao cấp hơn máy móc.”
+
+AI trở thành tấm gương phản chiếu nỗi bất an hiện sinh, chứ chưa được nhìn như một vật sống, huống là thực thể riêng của nó.
+:::
+::: {.card .warn}
+[Hai hệ quả tự cắt xén]{.ct}
+
+Nếu tiếp tục gạch bỏ từng năng lực khỏi khái niệm “trí tuệ” mỗi khi máy sao chép được, thì vô hình chung, con người đang tự đẩy mình vào hai ngõ cụt, vốn còn không ở đó:
+
+- **Tồn tại? Để làm gì?:** Con người phải *tồn tại* trước thì các công việc $A$, mối lo $B$ mới sinh ra. Tự động hóa vận hành không cần người, nhưng *nếu không có con người, thì các công việc kia còn để làm gì?*
+- **"Con vẹt" nhại con vẹt:** Trí tuệ là tổng hòa của hành vi, phán đoán và toàn bộ sự sống. Dùng chính “con vẹt” mình tạo ra để gọt bỏ từng mảnh trí tuệ người là tự hạ mình ngang cơ chế bắt chước.
+
+*Bao giờ thì những công việc ấy lại bị giáng cấp thành “chân tay” — và ta sẽ gạch bỏ tới khi không còn gì?*
+:::
+:::
+
+
+# Phần 6 - Đánh giá và lịch sử
+
+::: {.gloss}
+Part 4: assessment and history (the Luddites).
+:::
+
+Chúng ta sẽ để AI đi như nào trong lịch sử của mình? 
+
+## Ảnh hưởng của AI {data-kicker="§6 · Effects"}
+
+Mặc dù, như chúng ta đã nói, AI không sống và không như những gì con người tưởng tượng. Tuy nhiên, sự tàn phá của nó là đúng, hoặc ít nhất là ảnh hưởng của nó. 
+
+1. **Việc làm (IMF, 2024)**: "almost 40 percent of global employment is exposed to AI", 60% công việc bị ảnh hương trong các nền kinh tế lớn. Tỉ lệ thay thế lao động khoảng 21%. 
+2. **Sự cố gây hại (Stanford AI Index 2026, từ Help Net Security)**: "362 incidents in 2025, up from 233 in 2024", từ AI Incident Database. 
+3. **Năng lượng (IEA, 4/2026)**: "Electricity demand from data centres soared by 17% in 2025", điện sử dụng tăng 17% so với trung bình thế giới 3%. 
+4. **An ninh bảo mật (IEA, từ APPA)**: "tripled in the past four years".
+
+## Tiếng vọng lịch sử - Cách mạng Luddites {data-kicker="§6 · Effects"}
+
+Chúng ta chưa từng là những người đầu tiên chịu phải nỗi khủng hoảng vì bị thay thế. Con người bị thay thế bởi máy móc, và các cuộc khởi nghĩa sinh ra để chống lại điều này đã xuất hiện từ lâu, điển hình là **phong trào Luddites** của công nhân Anh cũ trong Cách mạng Công nghiệp lần thứ nhất.
+
+![Tranh phác hoạ cảnh những người công nhân may dệt Luddites đập phá đi máy móc, thứ họ cho rằng đang tàn phá và hủy hoại sự sống và con người họ.](image/luddites.png){width="1600px"}
+
+
+## Những câu nói nổi tiếng của người cách mạng Luddites (1) {data-kicker="§6 · Luddites"}
+
+::: {.gloss}
+Byron's speech to the House of Lords, 27 Feb 1812, against the Frame-Breaking Bill. The manuscript's argument: in both eras the defensive reaction appears when machines replace craft standards with cheap mass production, before philosophy and society have re-placed the human subject.
+:::
+
+::: {.pull}
+> "Bộ luật hình sự của quý vị còn chưa vấy đủ máu hay sao, mà còn phải đổ thêm máu nữa để thấu tới Trời cao và làm chứng chống lại chính quý vị? Quý vị sẽ thi hành Đạo luật này bằng cách nào? Liệu quý vị có thể tống giam cả một hạt vào chính nhà tù của họ không? Liệu quý vị sẽ dựng giá treo cổ trên mọi cánh đồng, và treo xác con người lên như những con bù nhìn đuổi chim?"
+>
+> **Nguyên văn**: Is there not blood enough upon your penal code, that more must be poured forth to ascend to Heaven and testify against you? How will you carry the Bill into effect? Can you commit a whole county to their own prisons? Will you erect a gibbet in every field, and hang up men like scarecrows?
+>
+> <span class="attrib">Lord Byron, House of Lords, 27/02/1812</span>
+:::
+
+::: {.pull}
+> Whereas by the charter granted by our late sovereign Lord Charles the Second by the Grace of God King of Great Britain France and Ireland, the framework knitters are empowered to break and destroy all frames and engines that fabricate articles in a fraudulent and deceitful manner and to destroy all framework knitters' goods that are so made...
+>
+> <span class="attrib">Bản tuyên cáo của thợ dệt kim Nottingham</span>
+:::
+
+::: {.pull}
+> Information has just been given in that you are a holder of those detestable Shearing Frames, and I was desired by my Men to write to you and give you fair Warning to pull them down... You will take Notice that if they are not taken down by the end of next week, I will detach one of my Lieutenants with at least 300 Men to destroy them and furthermore take Notice that if you give us the Trouble of coming so far we will increase your misfortune by burning your Buildings down to Ashes...
+>
+> <span class="attrib">Bức thư của "Ned Ludd" (1811-1812)</span>
+:::
+
+::: {.dense .muted}
+Xem thêm: Thompson [@thompson1963making]; Merchant [@merchant2023blood].
+:::
+
+## Những câu nói nổi tiếng của người cách mạng Luddites (2) {data-kicker="§6 · Luddites"}
+
+::: {style="float: right; width: 24%; margin: 0 1.4em .6em 0;"}
+
+![Khởi nghĩa Luddites.](image/ludditesrev.png){width="100%"}
+
+:::
+
+::: {.pull}
+> Chant no more your old rhymes about bold Robin Hood,
+> 
+> His feats I but little admire.
+> 
+> I will sing the Achievements of General Ludd,
+> 
+> Now the Hero of Nottinghamshire.
+> 
+> ...
+> 
+> The guilty may fear, but no vengeance he aims
+> 
+> At the honest man's life or Estate;
+> 
+> His wrath is entirely confined to wide frames,
+> 
+> And to those that old prices abate." 
+>
+> <span class="attrib"> Bài ca General Ludd's Triumph (1812)</span>
+:::
+
+::: {.pull}
+> The General of the Army of Redressers has sworn by the Almighty God that he will never lay down his arms till the House of Commons passes an Act to put down all Machinery hurtful to Commonality, and repeal that to hang Frame Breakers. But We petition no more—that won't do—fighting must.
+>
+> <span class="attrib"> Lời thề "Đội quân Cứu vãn" (1812)</span>
+:::
+
+
+
+## Con người, hay AI? {data-kicker="§6 · Luddites"}
+
+::: {.gloss}
+Thompson (1963) & Merchant (2023): the Luddites were not anti-technology; they resisted fellow humans imposing automation without social negotiation, stripping craft dignity and autonomy. The socio-economic impact is real regardless of AI's ontology.
+:::
+
+::: {.claim}
+Phải chăng, bản thân con người đang hủy hoại con người, hơn là AI đang hủy hoại con người?
+:::
+
+:::: {.columns}
+
+::: {.column width="34%"}
+![Bìa sách *Blood in the Machine* của Brian Merchant (2023).](image/blood_in_the_machine.jpg){width="72%"}
+:::
+
+::: {.column width="66%"}
+Theo E. P. Thompson [@thompson1963making] và Brian Merchant [@merchant2023blood], người thợ Luddites **không** mù quáng bài trừ công nghệ — họ thậm chí là những người đầu tiên dùng và đón nhận nó.
+
+Điều họ phản kháng là **con người áp đặt tự động hóa lên con người** thiếu thương lượng xã hội: thay chuẩn mực tay nghề bằng sản phẩm đại trà rẻ mạt (*“Spider work”*), tước đoạt quyền tự chủ và nhân phẩm lao động.
+
+Mặc dù ta có thể ngồi đây nói rằng AI không có linh hồn. Không có sự sống. Điều vẫn không thể chối bỏ là ngoài kia, những người lao động, những người viên chức, vấn đang cảm nhận từng ngày từng giờ sức công phá của AI lên thị trường lao động. 
+
+Viết mã, vẽ tranh, tạo nhạc, truyền thông, làm toán, tính toán, khảo sát, v.v.
+
+> *Bao giờ thì những công việc kia lại bị coi là “chân tay”? Và đằng sau cú đẩy sâu này — ai đang là người cho chúng ảnh hưởng đến vậy?* 
+:::
+
+::::
+
+::: notes
+Nhấn mạnh sự song song lịch sử: ở cả thế kỷ XIX lẫn hiện tại, phản ứng phòng vệ không nảy sinh vì thù ghét công cụ, mà vì máy móc bị triển khai trước khi triết học và xã hội kịp tái định vị chủ thể con người. Chốt bằng câu hỏi quyền lực ("đến từ đâu, từ ai, luồng tư tưởng nào?") để chuyển thẳng sang slide tiếp theo.
+:::
+
+## Tĩnh ở lõi, động ở vỏ — và chiếc bóng trong mặt nước {data-kicker="§6 · Câu hỏi mở"}
+
+::: {.gloss}
+Distinguish static frozen core weights (delta theta = 0) from dynamic agentic wrappers (external memory, tool loops, online adaptation). Ontologically, the model still has no lived experience — it recombines statistical traces of past human culture. Humans project self-worth onto outputs, then fear their own reflection (Narcissus).
+:::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![Sơ đồ kiến trúc *LLM-Powered Autonomous Agents* (Lilian Weng, 2023): bộ nhớ ngoài, vòng lặp công cụ và lập kế hoạch bao quanh tác tử.](image/agent_overview.png){width="100%"}
+
+**Động và tĩnh?** Các hệ tác tử hiện đại gắn thêm *bộ nhớ ngoài bền vững*, *vòng lặp công cụ* và cơ chế thích nghi trực tuyến quanh trọng số đóng cứng.
+
+Bản thể luận vẫn không đổi - ta vẫn có thể nói mô hình vẫn không “sống”, không đau khổ hay khát khao sáng tạo. Nhưng tốc độ biến chuyển càng nhanh, cú sốc tâm lý – hiện sinh càng dồn dập *“như những cú đấm không hồi kết”*. Con người làm sao đỡ kịp?
+:::
+
+::: {.column width="50%"}
+![Caravaggio — *Narcissus* (1594–1596): say sưa và tự giam mình trước chính bóng phản chiếu.](image/caravaggio_narcissus.png){width="46%"}
+
+**Chiếc gương văn hóa:** Mô hình chỉ tối ưu hóa phân phối thống kê trên **dấu vết văn hóa quá khứ của nhân loại**.
+
+Từ lâu, chúng ta đã đánh đồng *sản phẩm đầu ra* (một bức tranh, đoạn mã, bài thơ) với *giá trị nội tại* của người tạo ra nó. Vậy chẳng phải chính con người đang **tự sợ quyết định của mình** và bị đe dọa bởi chính sự tự vứt bỏ?
+:::
+
+::::
+
+::: {.lede .fragment}
+Tác nhân, chu trình tâm lý – xã hội, lịch sử và triết học nào đang vận động đằng sau? *Đây là một câu hỏi mở mà chúng ta cần gảii quyết*.
+:::
+
+::: notes
+Hai vế này khép lại toàn bộ Phần đánh giá & lịch sử trước khi bước vào Phần 5 (Kết & Thảo luận). Vế trái chặn trước phản biện của người làm kỹ thuật ("nhưng agent giờ biết dùng tool và nhớ rồi mà?"). Vế phải đưa câu hỏi về lại chính con người — dẫn tự nhiên sang hướng đi ở Phần 5: chuyển neo phẩm giá từ thực thi quy trình sang kiến tạo bản thân.
+:::
+
+
+# Phần 5 - Kết, Discussion và các câu hỏi mở {data-minutes=25}
+
+::: {.gloss}
+Part 5: conclusion, discussion and open questions (25′).
+:::
+
+## Hướng đi {data-kicker="§5 · Kết"}
+
+::: {.gloss}
+Mature technical culture over anthropomorphism; anchor human dignity in self-shaping and onto-epistemological meaning.
+:::
+
+::: {.claim}
+Thay phóng chiếu nhân hóa bằng **nền văn hóa kỹ thuật trưởng thành**; chuyển điểm neo phẩm giá từ thực thi quy trình sang **kiến tạo bản thân và ý nghĩa bản thức luận**.
+:::
+
+::: {.grid .g2 style="gap: 0.9em;"}
+::: {.card .accent}
+[Định vị AI]{.ct}
+
+Không thần thánh hóa, không xem nhẹ — AI là **công cụ ngoại hóa năng lực tính toán thống kê**, nén và tái tổ hợp dấu vết tri thức – ngôn ngữ – hình ảnh nhân loại.
+:::
+
+::: {.card .teal}
+[Đời sống (*Lebenswelt*)]{.ct}
+
+Không bài trừ công nghệ; hàn gắn đứt gãy thế kỷ XVII — đặt trọng tâm vào **câu hỏi bản chất, phán đoán đạo đức, trải nghiệm nhập thân và tạo giá trị**.
+:::
+
+::: {.card .warn}
+[Khoa học]{.ct}
+
+Phá bức tường giữa giới **“lậm toán học”** và công chúng — hiểu cơ chế thật để làm chủ công cụ, không sợ bóng ma tự tưởng tượng.
+:::
+
+::: {.card .ok}
+[Xã hội]{.ct}
+
+Từ chối tất định công nghệ; lồng ghép kỹ thuật số vào **giá trị văn hóa – nhân sinh** — *không lấy số đè người, lấy máy phá bỏ tính người*.
+:::
+:::
+
+Và còn nhiều thứ nữa. Chúng ta không thể nào nói hết được. Những lựa chọn bên trên là những suy nghĩ "có thể" sẽ giúp được, nhưng thực tế nó giúp được hay không lại là chuyện khác hoàn toàn. Những gì bạn làm là của bạn, và chỉ của bạn, và biết đâu chỉ có bạn mới áp dụng được nó. 
+
+## Thảo luận {data-kicker="§5 · Q&A"}
+
+Hãy cùng thảo luận? 
+
+### Câu hỏi
+
+::: {.claim .center}
+Về cả bài diễn thuyết, và suy nghĩ về AI như nào, là gì, và làm thế nào để định hình lại bản thân mình trong kỷ nguyên AI mới?
+:::
+
+![Plz use Marshmallow if you like](image/marshyu.png){height="850px"}
+
+::: notes
+Trục mở rộng từ 4 ý: (1) công cụ thống kê, (2) *Lebenswelt* & giáo dục, (3) phá tường “lậm toán học”, (4) từ chối tất định công nghệ.
+:::
+
+
+## Tài liệu tham khảo {data-kicker="Nguồn"}
+
+::: {#refs}
+:::

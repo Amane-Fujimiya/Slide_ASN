@@ -1,0 +1,706 @@
+/*-- scss:functions --*/
+// tint a palette token over whatever is behind it: mx(accent, 9%)
+@function mx($c, $p) {
+  @return unquote("color-mix(in srgb, var(--mt-#{$c}) #{$p}, transparent)");
+}
+
+/*-- scss:defaults --*/
+// ═══════════════════════════════════════════════════════════════════════
+//  RHINELAB slides theme: core (shared by both palettes)
+//  theme = [default, core.scss, palette.scss]; palette.scss defaults compile
+//  first, so the maps $mt-dark / $mt-light exist here. All colour in the
+//  rules is a CSS custom property, so key w swaps palettes without reload.
+// ═══════════════════════════════════════════════════════════════════════
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+$mt-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$mt-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$mt-serif: "IBM Plex Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+// type: dense baseline on a 2560 px canvas
+$font-family-sans-serif: $mt-sans !default;
+$font-family-monospace: $mt-mono !default;
+$presentation-font-size-root: 40px !default;
+$presentation-font-smaller: .84 !default;      // .smaller / .dense step
+$presentation-line-height: 1.38 !default;
+$presentation-heading-font: $mt-sans !default;
+$presentation-heading-font-weight: 600 !default;
+$presentation-heading-line-height: 1.18 !default;
+$presentation-heading-letter-spacing: -.012em !default;
+$presentation-h1-font-size: 2.1em !default;
+$presentation-h2-font-size: 1.4em !default;
+$presentation-h3-font-size: 1.12em !default;
+$presentation-h4-font-size: .86em !default;
+$presentation-block-margin: 14px !default;
+$presentation-slide-text-align: left !default;
+$presentation-title-slide-text-align: left !default;
+
+// compile-time colours (dark); the rules below override them with var(--mt-*)
+$body-bg: map-get($mt-dark, bg) !default;
+$body-color: map-get($mt-dark, fg) !default;
+$presentation-heading-color: map-get($mt-dark, fg-strong) !default;
+$presentation-list-bullet-color: map-get($mt-dark, faint) !default;
+$link-color: map-get($mt-dark, link) !default;
+$code-color: map-get($mt-dark, code-fg) !default;
+$code-bg: map-get($mt-dark, code-bg) !default;
+$code-block-bg: map-get($mt-dark, block-bg) !default;
+$code-block-border-color: map-get($mt-dark, rule) !default;
+$code-block-color: map-get($mt-dark, fg) !default;
+$code-block-font-size: .6em !default;
+$code-inline-font-size: .86em !default;
+$table-border-color: map-get($mt-dark, rule) !default;
+$tabset-border-color: map-get($mt-dark, rule) !default;
+$text-muted: map-get($mt-dark, muted) !default;
+$input-panel-bg: map-get($mt-dark, surface) !default;
+$input-panel-border-color: map-get($mt-dark, rule) !default;
+
+$callout-border-width: 6px !default;
+$callout-color-note: map-get($mt-dark, info) !default;
+$callout-color-tip: map-get($mt-dark, ok) !default;
+$callout-color-caution: map-get($mt-dark, accent) !default;
+$callout-color-warning: map-get($mt-dark, warn) !default;
+$callout-color-important: map-get($mt-dark, err) !default;
+
+$mermaid-bg-color: map-get($mt-dark, bg) !default;
+$mermaid-edge-color: map-get($mt-dark, muted) !default;
+$mermaid-fg-color: map-get($mt-dark, fg) !default;
+$mermaid-node-bg-color: map-get($mt-dark, surface) !default;
+$mermaid-node-fg-color: map-get($mt-dark, fg) !default;
+$mermaid-label-bg-color: map-get($mt-dark, bg) !default;
+$mermaid-label-fg-color: map-get($mt-dark, fg) !default;
+$mermaid-font-family: $mt-sans !default;
+
+/*-- scss:mixins --*/
+@mixin rl-tokens($m) { @each $k, $v in $m { --mt-#{$k}: #{$v}; } }
+
+/*-- scss:rules --*/
+// ═══════════════════════════════════════════════════════════════════════
+//  0. Tokens as CSS custom properties
+// ═══════════════════════════════════════════════════════════════════════
+.reveal .slides section.rl-scroll {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding-right: .35em;
+}
+:root {
+  @include rl-tokens($mt-dark);
+  --mt-sans: #{$mt-sans}; --mt-mono: #{$mt-mono}; --mt-serif: #{$mt-serif};
+  --accent-orange: var(--mt-accent); --accent-teal: var(--mt-teal); --teal-italic: var(--mt-teal);
+  --r-background-color: var(--mt-bg);
+  --r-main-color: var(--mt-fg);
+  --r-heading-color: var(--mt-fg-strong);
+  --r-link-color: var(--mt-link);
+  --r-link-color-hover: var(--mt-link);
+  --r-selection-background-color: var(--mt-sel);
+  color-scheme: dark;
+}
+:root[data-palette="light"], html.print-pdf:not([data-palette="dark"]) {
+  @include rl-tokens($mt-light);
+  color-scheme: light;
+}
+
+html, body, .reveal-viewport { background: var(--mt-bg) !important; }
+::selection { background: var(--mt-sel); }
+.reveal {
+  font-family: var(--mt-sans);
+  color: var(--mt-fg);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.reveal * { scrollbar-width: thin; scrollbar-color: var(--mt-rule-strong) transparent; }
+
+// ═══════════════════════════════════════════════════════════════════════
+//  1. Slide typography (house rules: bold = term/orange, italic = concept/teal)
+// ═══════════════════════════════════════════════════════════════════════
+.reveal .slides section {
+  text-align: left;
+  hyphens: manual;
+
+  h1, h2, h3, h4, h5, h6 { color: var(--mt-fg-strong); font-family: var(--mt-sans); text-transform: none; }
+  h2 {
+    margin: 0 0 .55em;
+    padding-bottom: .28em;
+    border-bottom: 1px solid var(--mt-rule);
+  }
+  h3 { margin: .9em 0 .3em; }
+  h4 {
+    margin: 1em 0 .3em;
+    font-family: var(--mt-mono);
+    font-size: .72em;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--mt-muted);
+  }
+
+  p { margin: 0 0 .6em; }
+  ul, ol { display: block; margin: 0 0 .65em 1.15em; padding: 0; }
+  ol { margin-left: 1.6em; }
+  .columns { gap: 1.4em; }
+  li { margin: .2em 0; }
+  li > p { margin-bottom: .2em; }
+  li > ul, li > ol { margin-top: .1em; margin-bottom: .15em; }
+  ul > li::marker { color: var(--mt-faint); }
+  ol > li::marker { font-family: var(--mt-mono); font-size: .88em; color: var(--mt-muted); }
+
+  :is(p, li, td, dd, blockquote) > :is(strong, b) { color: var(--mt-accent); font-weight: 600; }
+  :is(p, li, td, dd) > em { color: var(--mt-teal); }
+  mark { background: mx(accent, 22%); color: inherit; padding: 0 .15em; border-radius: 2px; }
+
+  a:not(.btn):not(.nav-link) {
+    color: var(--mt-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+    text-decoration-color: mx(link, 40%);
+    &:hover { text-decoration-color: currentColor; }
+  }
+
+  hr { border: 0; border-top: 1px solid var(--mt-rule); margin: 1em 0; }
+
+  dl > dt { font-weight: 600; color: var(--mt-fg-strong); margin-top: .4em; }
+  dl > dd { margin: 0 0 .3em 1.2em; }
+
+  figcaption, .figure-caption, .quarto-float-caption { font-size: .6em; color: var(--mt-muted); text-align: left; }
+  img, video { border-radius: 2px; }
+  img.r-stretch, .r-stretch img { object-fit: contain; }
+
+  blockquote {
+    width: auto;
+    margin: .8em 0;
+    padding: .1em 0 .1em .9em;
+    font-style: normal;
+    font-size: .92em;
+    color: var(--mt-muted);
+    background: none;
+    border-left: 4px solid var(--mt-rule-strong);
+    box-shadow: none;
+    p { margin-bottom: .3em; }
+  }
+  blockquote.pull, .pull > blockquote {
+    font-family: var(--mt-serif);
+    font-style: italic;
+    font-size: 1.12em;
+    color: var(--mt-fg-strong);
+    border-left-color: var(--mt-accent);
+    footer, cite, .attrib {
+      display: block;
+      font-family: var(--mt-mono);
+      font-style: normal;
+      font-size: .5em;
+      letter-spacing: .04em;
+      color: var(--mt-muted);
+      margin-top: .5em;
+    }
+  }
+}
+
+kbd, .kbd {
+  font-family: var(--mt-mono);
+  font-size: .62em;
+  line-height: 1.2;
+  padding: .02em .35em;
+  border: 1px solid var(--mt-rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+  background: var(--mt-surface);
+  color: var(--mt-fg);
+  box-shadow: none;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+//  2. Title slide (spec-sheet: title block left, metadata table right)
+// ═══════════════════════════════════════════════════════════════════════
+.reveal .slides section.rl-title {
+  padding-top: 250px;
+  .rl-title-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 90px; align-items: start; }
+  h1.title { font-size: 2.6em; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .25em; border: 0; }
+  .subtitle { font-size: 1.05em; color: var(--mt-muted); line-height: 1.35; margin-bottom: 1em; }
+  .author { font-size: 1.1em; font-weight: 600; color: var(--mt-fg-strong); margin: 1.2em 0 .1em; }
+  .institute, .date { font-family: var(--mt-mono); font-size: .62em; letter-spacing: .04em; color: var(--mt-muted); margin: 0; }
+  .rl-abstract { font-size: .72em; border-left: 4px solid var(--mt-rule-strong); padding-left: .9em; color: var(--mt-muted); }
+  dl.rl-spec {
+    display: grid;
+    grid-template-columns: minmax(7em, max-content) 1fr;
+    margin: .5em 0 0;
+    border: 1px solid var(--mt-rule);
+    border-radius: 2px;
+    font-size: .68em;
+    > dt, > dd { margin: 0; padding: .4em .8em; border-bottom: 1px solid var(--mt-rule); }
+    > dt {
+      background: var(--mt-surface);
+      border-right: 1px solid var(--mt-rule);
+      font-family: var(--mt-mono);
+      font-size: .78em;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mt-muted);
+    }
+    > dt:last-of-type, > dd:last-of-type { border-bottom: 0; }
+  }
+}
+// ".kicker" is also a general utility (small mono label)
+.reveal .slides section .kicker, .reveal .slides section > h2[data-kicker]:first-child::before {
+  font-family: var(--mt-mono);
+  font-size: .5em;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--mt-accent);
+}
+.reveal .slides section .kicker { margin: 0 0 .4em; }
+.reveal .slides section > h2[data-kicker]:first-child::before { content: attr(data-kicker); display: block; margin-bottom: .35em; }
+
+// ═══════════════════════════════════════════════════════════════════════
+//  3. Section dividers: "# Part" slides (number set by tools.html)
+// ═══════════════════════════════════════════════════════════════════════
+.reveal .slides section.level1:not(.rl-title) {
+  padding-top: 330px;
+  h1 {
+    font-size: 2.3em;
+    line-height: 1.1;
+    max-width: 17em;
+    padding-left: .55em;
+    border-left: 8px solid var(--mt-accent);
+    margin: 0 0 .3em;
+    &::before {
+      content: attr(data-part);
+      display: block;
+      font-family: var(--mt-mono);
+      font-size: .3em;
+      font-weight: 500;
+      letter-spacing: .16em;
+      color: var(--mt-accent);
+      margin-bottom: .9em;
+    }
+  }
+  > :not(h1) { margin-left: 1.55em; max-width: 34em; color: var(--mt-muted); }
+  .gloss { font-size: .6em; }
+  &[data-minutes]:not([data-minutes=""])::after {
+    content: attr(data-minutes) "′ budget";
+    display: inline-block;
+    margin: .8em 0 0 1.55em;
+    font-family: var(--mt-mono);
+    font-size: .5em;
+    letter-spacing: .08em;
+    padding: .1em .6em;
+    border: 1px solid var(--mt-rule-strong);
+    border-radius: 2px;
+    color: var(--mt-muted);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+//  4. Code, tables, callouts, theorems, tabsets
+// ═══════════════════════════════════════════════════════════════════════
+.reveal :not(pre) > code:not(.sourceCode) {
+  font-size: .86em;
+  padding: .05em .3em;
+  border: 1px solid var(--mt-rule);
+  border-radius: 2px;
+  background: var(--mt-code-bg);
+  color: var(--mt-code-fg);
+  text-transform: none;
+}
+.reveal .slides section div.sourceCode {
+  position: relative;
+  margin: .6em 0 .9em;
+  background: var(--mt-block-bg) !important;
+  border: 1px solid var(--mt-rule) !important;
+  border-left: 4px solid var(--mt-rule-strong) !important;
+  border-radius: 2px;
+  box-shadow: none;
+  pre { margin: 0; width: 100%; background: transparent !important; box-shadow: none; border: 0 !important; }
+  code { line-height: 1.5; }
+  &[data-lang]::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 0; right: 2.6em;
+    padding: .35em .4em;
+    font-family: var(--mt-mono);
+    font-size: .42em;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mt-faint);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+// code text follows the palette (Quarto bakes a dark colour into pre code)
+.reveal .slides section pre code {
+  background: transparent !important;
+  color: var(--mt-fg);
+  max-height: none;
+  padding: .45em .7em;
+  font-size: .6em;
+}
+// syntax colours as tokens, so key w re-colours code too
+.reveal .slides section code span {
+  &.kw, &.cf, &.im, &.pp { color: var(--mt-accent); font-weight: 500; }
+  &.dt, &.bu, &.ex { color: var(--mt-teal); }
+  &.st, &.ss, &.vs, &.ch, &.sc, &.sp { color: var(--mt-ok); }
+  &.dv, &.bn, &.fl, &.cn { color: var(--mt-info); }
+  &.fu { color: var(--mt-link); }
+  &.co, &.do, &.an, &.cv, &.in { color: var(--mt-faint); font-style: italic; }
+  &.op, &.ot, &.at, &.va { color: var(--mt-code-fg); }
+  &.er, &.al, &.wa { color: var(--mt-err); }
+}
+
+.reveal pre:not(.sourceCode), .reveal .cell-output pre {
+  background: var(--mt-block-bg);
+  border: 1px solid var(--mt-rule);
+  border-left: 4px solid var(--mt-rule);
+  border-radius: 2px;
+  box-shadow: none;
+  padding: .5em .8em;
+  font-size: .6em;
+  code { background: transparent; border: 0; color: var(--mt-fg); font-size: 1em; }
+}
+
+.reveal .slides section table {
+  margin: .5em 0 1em;
+  border: 1px solid var(--mt-rule);
+  border-collapse: collapse;
+  font-size: .82em;
+  font-variant-numeric: tabular-nums;
+  th, td { border: 1px solid var(--mt-rule); padding: .25em .6em; text-align: left; vertical-align: top; }
+  thead th {
+    background: var(--mt-surface);
+    color: var(--mt-fg-strong);
+    font-size: .9em;
+    font-weight: 600;
+    border-bottom-color: var(--mt-rule-strong);
+  }
+  tbody tr:nth-child(even) > * { background: mx(fg, 2.5%); }
+  caption { caption-side: top; text-align: left; padding: 0 0 .3em; color: var(--mt-muted); }
+}
+
+.reveal .slides section div.callout {
+  margin: .9em 0;
+  border-radius: 2px;
+  background: transparent;
+  &.callout-style-default { border: 1px solid var(--mt-rule); border-left-width: 6px; }
+  .callout-body { font-size: .88em; }
+  &.callout-style-default > .callout-header {
+    font-family: var(--mt-mono);
+    font-size: .6em !important;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    opacity: 1 !important;
+    padding: .3em .7em !important;
+  }
+  &.callout-style-default .callout-body { padding: .1em .85em; }
+  &.callout-style-default .callout-body > :first-child { padding-top: .45em; }
+}
+@each $name, $tok in (note: info, tip: ok, warning: warn, caution: accent, important: err) {
+  .reveal .slides section div.callout-#{$name}.callout {
+    border-left-color: var(--mt-#{$tok}) !important;
+    &.callout-style-default > .callout-header { background-color: mx($tok, 10%) !important; color: var(--mt-#{$tok}); }
+  }
+}
+
+// theorem-type blocks (::: {#thm-x} ... :::)
+.reveal .slides section {
+  div.theorem {
+    margin: .9em 0;
+    padding: .5em .9em .1em;
+    border: 1px solid var(--mt-rule);
+    border-left: 6px solid var(--mt-accent);
+    border-radius: 2px;
+    background: mx(accent, 4%);
+    &.definition { border-left-color: var(--mt-teal); background: mx(teal, 5%); }
+    &:is(.example, .exercise) { border-left-color: var(--mt-rule-strong); background: var(--mt-surface); }
+    &.conjecture { border-left-style: dashed; }
+  }
+  .theorem-title, .proof-title { font-family: var(--mt-mono); font-size: .7em; letter-spacing: .03em; margin-right: .4em; }
+  .theorem-title > strong { color: var(--mt-fg-strong) !important; }
+  div.theorem.definition .theorem-title > strong { color: var(--mt-teal) !important; }
+  div.proof { margin: .4em 0 1em; padding-left: .9em; border-left: 1px dashed var(--mt-rule-strong); }
+}
+
+.reveal .slides section .panel-tabset {
+  > .nav-tabs, > ul { border-bottom: 1px solid var(--mt-rule); margin: 0 0 .6em; }
+  .nav-link, > ul > li > a {
+    font-family: var(--mt-mono);
+    font-size: .56em;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--mt-muted);
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    &.active { color: var(--mt-fg-strong); box-shadow: inset 0 -3px 0 var(--mt-accent); }
+  }
+}
+
+// mermaid follows the palette at run time (labels, nodes, edges)
+.reveal .mermaid {
+  .node :is(rect, circle, ellipse, polygon, path) { fill: var(--mt-surface) !important; stroke: var(--mt-rule-strong) !important; }
+  .cluster rect { fill: var(--mt-block-bg) !important; stroke: var(--mt-rule) !important; }
+  :is(.flowchart-link, .edgePath .path, .messageLine0, .messageLine1) { stroke: var(--mt-muted) !important; }
+  marker path { fill: var(--mt-muted) !important; stroke: var(--mt-muted) !important; }
+  :is(.nodeLabel, .label, .edgeLabel, .edgeLabel p, text) { color: var(--mt-fg) !important; fill: var(--mt-fg) !important; }
+  :is(.edgeLabel, .edgeLabel rect, .labelBkg) { background-color: var(--mt-bg) !important; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+//  5. Author utilities
+//     ::: {.claim} ... :::           thesis block
+//     ::: {.grid .g3} ::: {.card} … a grid of cards (.g2 .g3 .g4, .span-2)
+//     ::: {.vs} A ::: B ::: …        two sides with a "vs" between
+//     ::: {.poll} ... :::            audience prompt
+//     ::: {.eq} $$ … $$ :::          equation card; add data-label="(2.1)"
+//     ::: {.spec} dl :::             key/value sheet
+//     ::: {.dense} / {.xdense} / {.center} / {.muted} / {.fit}
+//     [text]{.tag .accent}  [en]{.gloss}  ::: {.agenda} ordered list :::
+// ═══════════════════════════════════════════════════════════════════════
+.reveal .slides section {
+  .lede { font-size: 1.14em; line-height: 1.35; color: var(--mt-fg-strong); }
+  .muted { color: var(--mt-muted); }
+  .faint { color: var(--mt-faint); }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .dense { font-size: .86em; }
+  .xdense { font-size: .74em; }
+  .mono { font-family: var(--mt-mono); }
+
+  .claim {
+    margin: .8em 0;
+    padding: .7em 1em;
+    font-size: 1.12em;
+    line-height: 1.32;
+    color: var(--mt-fg-strong);
+    background: var(--mt-surface);
+    border: 1px solid var(--mt-rule);
+    border-left: 8px solid var(--mt-accent);
+    border-radius: 2px;
+    > :last-child { margin-bottom: 0; }
+  }
+
+  .grid { display: grid; gap: .8em 1em; align-items: stretch; margin: .5em 0; }
+  .grid.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid > .span-2 { grid-column: span 2; }
+  .grid > .span-3 { grid-column: span 3; }
+
+  .card {
+    padding: .6em .85em .35em;
+    background: var(--mt-surface);
+    border: 1px solid var(--mt-rule);
+    border-top: 4px solid var(--mt-rule-strong);
+    border-radius: 2px;
+    font-size: .9em;
+    &.accent { border-top-color: var(--mt-accent); }
+    &.teal { border-top-color: var(--mt-teal); }
+    &.ok { border-top-color: var(--mt-ok); }
+    &.warn { border-top-color: var(--mt-warn); }
+    h3 { margin-top: 0; }
+    .ct, p > .ct { display: block; margin: 0 0 .1em; font-family: var(--mt-mono); font-size: .66em; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--mt-muted); }
+    > :last-child { margin-bottom: .2em; }
+  }
+
+  .vs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0 1em;
+    align-items: start;
+    &::before {
+      content: "vs";
+      grid-column: 2; grid-row: 1;
+      align-self: center;
+      font-family: var(--mt-mono);
+      font-size: .55em;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mt-faint);
+    }
+    > :nth-child(1) { grid-column: 1; grid-row: 1; }
+    > :nth-child(2) { grid-column: 3; grid-row: 1; }
+  }
+
+  .poll {
+    margin: .8em 0;
+    padding: .55em 1em .3em;
+    border: 1px dashed var(--mt-rule-strong);
+    border-radius: 2px;
+    font-size: 1.2em;
+    background: mx(teal, 5%);
+    &::before {
+      content: "Audience prompt";
+      display: block;
+      margin-bottom: .3em;
+      font-family: var(--mt-mono);
+      font-size: .5em;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mt-teal);
+    }
+  }
+
+  .eq {
+    position: relative;
+    margin: .6em 0;
+    padding: .35em .9em;
+    background: var(--mt-surface);
+    border: 1px solid var(--mt-rule);
+    border-radius: 2px;
+    .katex-display, .MathJax_Display { margin: .3em 0; }
+    &[data-label]::after {
+      content: attr(data-label);
+      position: absolute;
+      top: .3em; right: .7em;
+      font-family: var(--mt-mono);
+      font-size: .5em;
+      color: var(--mt-faint);
+    }
+  }
+
+  .spec > dl, dl.spec {
+    display: grid;
+    grid-template-columns: minmax(8em, max-content) 1fr;
+    margin: .5em 0 1em;
+    border: 1px solid var(--mt-rule);
+    border-radius: 2px;
+    font-size: .86em;
+    > dt, > dd { margin: 0; padding: .3em .7em; border-bottom: 1px solid var(--mt-rule); }
+    > dt {
+      background: var(--mt-surface);
+      border-right: 1px solid var(--mt-rule);
+      font-family: var(--mt-mono);
+      font-size: .72em;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--mt-muted);
+    }
+    > dt:last-of-type, > dd:last-of-type { border-bottom: 0; }
+  }
+
+  // timed agenda: 1. item [25′]  (write the minutes in a span.min)
+  ol.agenda, .agenda > ol {
+    list-style: none;
+    margin-left: 0;
+    counter-reset: ag;
+    > li {
+      counter-increment: ag;
+      display: grid;
+      grid-template-columns: 2.4em 1fr auto;
+      align-items: baseline;
+      margin: 0;
+      padding: .3em 0;
+      border-bottom: 1px solid var(--mt-rule);
+      &::before { content: counter(ag, decimal-leading-zero); font-family: var(--mt-mono); font-size: .7em; color: var(--mt-accent); }
+      .min { font-family: var(--mt-mono); font-size: .66em; color: var(--mt-muted); white-space: nowrap; }
+    }
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mt-mono);
+    font-size: .62em;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: .03em;
+    padding: .02em .45em;
+    border: 1px solid var(--mt-rule-strong);
+    border-radius: 2px;
+    background: var(--mt-surface);
+    color: var(--mt-fg);
+    vertical-align: .12em;
+    white-space: nowrap;
+    &.accent { color: var(--mt-accent); border-color: mx(accent, 55%); background: mx(accent, 7%); }
+    &.ok { color: var(--mt-ok); border-color: mx(ok, 50%); background: mx(ok, 7%); }
+    &.warn { color: var(--mt-warn); border-color: mx(warn, 50%); background: mx(warn, 8%); }
+    &.err { color: var(--mt-err); border-color: mx(err, 50%); background: mx(err, 7%); }
+    &.info { color: var(--mt-info); border-color: mx(info, 50%); background: mx(info, 7%); }
+  }
+
+  // English glosses for the author: hidden unless ?gloss or key u
+  .gloss { display: none; font-size: .68em; color: var(--mt-faint); font-style: normal; }
+  .gloss::before { content: "EN "; font-family: var(--mt-mono); font-size: .8em; letter-spacing: .08em; color: var(--mt-teal); }
+}
+html.rl-gloss .reveal .slides section .gloss { display: inline-block; }
+html.rl-gloss .reveal .slides section div.gloss, html.rl-gloss .reveal .slides section p.gloss { display: block; }
+
+// footer, citations, bibliography, footnotes
+.reveal .footer { font-family: var(--mt-mono); font-size: .5em; color: var(--mt-muted); bottom: 2.6em; }
+.reveal .slides section .refs, .reveal .slides section #refs { font-size: .5em; line-height: 1.4; }
+.reveal div.csl-entry { margin-bottom: .35em; }
+.reveal .footnotes { font-size: .5em; color: var(--mt-muted); border-top: 1px solid var(--mt-rule); padding-top: .4em; }
+
+// reveal.js chrome
+.reveal .controls { color: var(--mt-accent); bottom: 3.2em; }
+.reveal .slide-number { font-family: var(--mt-mono); font-size: .5em; background: transparent; color: var(--mt-muted); }
+.reveal .fragment.highlight-current-teal.current-fragment { color: var(--mt-teal); }
+
+// ═══════════════════════════════════════════════════════════════════════
+//  6. Chrome injected by tools.html: segmented bar, status bar, agenda
+// ═══════════════════════════════════════════════════════════════════════
+.rl-seg { position: absolute; top: 0; left: 0; right: 0; height: 5px; display: flex; gap: 2px; z-index: 30; }
+.rl-seg > a { position: relative; display: block; background: var(--mt-rule); cursor: pointer; overflow: hidden; }
+.rl-seg > a > i { position: absolute; inset: 0 auto 0 0; background: var(--mt-faint); }
+.rl-seg > a.on > i { background: var(--mt-accent); }
+.rl-seg > a:hover { background: var(--mt-rule-strong); }
+
+.rl-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  height: 2.5em;
+  padding: 0 1.2em;
+  font-family: var(--mt-mono);
+  font-size: clamp(10px, .8vw, 15px);
+  letter-spacing: .04em;
+  color: var(--mt-muted);
+  background: color-mix(in srgb, var(--mt-bg) 88%, transparent);
+  border-top: 1px solid var(--mt-rule);
+  > .rl-sp { flex: 1; }
+  .rl-code { color: var(--mt-fg); font-weight: 600; }
+  .rl-sec { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%; }
+  .rl-sec b { color: var(--mt-accent); font-weight: 600; margin-right: .5em; }
+  .rl-clock { cursor: pointer; font-variant-numeric: tabular-nums; &.paused { opacity: .55; } &.warn { color: var(--mt-warn); } &.over { color: var(--mt-err); } }
+  .rl-pos { font-variant-numeric: tabular-nums; color: var(--mt-fg); }
+  button { font: inherit; color: var(--mt-muted); background: transparent; border: 1px solid var(--mt-rule-strong); border-radius: 2px; padding: .05em .5em; cursor: pointer; &:hover { color: var(--mt-accent); border-color: var(--mt-accent); } }
+}
+html.print-pdf .rl-bar, html.print-pdf .rl-seg, html.print-pdf .rl-drawer { display: none !important; }
+
+.rl-drawer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  z-index: 40;
+  width: min(34em, 92vw);
+  padding: 1.4em 1.2em 3.4em;
+  overflow: auto;
+  font-family: var(--mt-sans);
+  font-size: clamp(11px, .85vw, 16px);
+  color: var(--mt-fg);
+  background: var(--mt-surface);
+  border-left: 1px solid var(--mt-rule-strong);
+  transform: translateX(102%);
+  transition: transform .18s ease;
+  &.open { transform: none; }
+  h6 { margin: 0 0 .8em; font-family: var(--mt-mono); font-size: .75em; letter-spacing: .12em; text-transform: uppercase; color: var(--mt-muted); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.sec > a { display: grid; grid-template-columns: 2em 1fr auto; gap: .4em; align-items: baseline; padding: .4em .3em; color: var(--mt-fg); text-decoration: none; border-radius: 2px; cursor: pointer; &:hover { background: var(--mt-surface-2); } }
+  li.sec > a .n { font-family: var(--mt-mono); color: var(--mt-accent); font-size: .8em; }
+  li.sec > a .m { font-family: var(--mt-mono); color: var(--mt-muted); font-size: .8em; }
+  li.sec.cur > a { background: mx(accent, 9%); box-shadow: inset 3px 0 0 var(--mt-accent); color: var(--mt-fg-strong); font-weight: 600; }
+  li.sec > ol { margin: .1em 0 .5em 2.2em; border-left: 1px solid var(--mt-rule); }
+  li.sl > a { display: block; padding: .15em .6em; font-size: .92em; color: var(--mt-muted); text-decoration: none; cursor: pointer; &:hover { color: var(--mt-accent); } }
+  li.sl.cur > a { color: var(--mt-fg-strong); font-weight: 600; }
+  .keys { margin-top: 1.4em; padding-top: .7em; border-top: 1px solid var(--mt-rule); font-size: .85em; color: var(--mt-faint); line-height: 2; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+//  7. Print / PDF: light palette is picked above; keep slides flat
+// ═══════════════════════════════════════════════════════════════════════
+@media print { .rl-bar, .rl-seg, .rl-drawer { display: none !important; } }

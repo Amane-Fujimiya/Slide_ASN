@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+// RHINELAB slides palette. Same token names as the docs theme (light.scss and
+// dark.scss), both in one file because slides switch palette at run time
+// (key w, or ?palette=light). Colour tokens only; every rule is in core.scss.
+
+$mt-dark: (
+  bg: #131518,        surface: #1a1d21,    surface-2: #23272d,
+  fg: #d2d6dc,        fg-strong: #f0f2f5,  muted: #939ba6,
+  faint: #67707b,     rule: #2c3138,       rule-strong: #424a54,
+  link: #6aaeff,      accent: #f08c4a,     teal: #4db8ca,
+  nav-bg: #1b2938,    nav-fg: #c5d1de,     nav-hl: #ffffff,
+  code-fg: #b4c8ff,   code-bg: #22262c,    block-bg: #181b1f,
+  ok: #4ac26b,        warn: #d4a72c,       err: #ff6b5e,       info: #6aaeff,
+  sel: rgba(77, 184, 202, .28)
+);
+
+$mt-light: (
+  bg: #ffffff,        surface: #f4f5f7,    surface-2: #e9ecf0,
+  fg: #1f2328,        fg-strong: #0b0f14,  muted: #56606b,
+  faint: #8a939d,     rule: #d9dde2,       rule-strong: #b3bbc4,
+  link: #0b5cad,      accent: #c2510a,     teal: #1b7c8f,
+  nav-bg: #2e4a68,    nav-fg: #dfe7f0,     nav-hl: #ffffff,
+  code-fg: #3f4f9f,   code-bg: #eef1f4,    block-bg: #f6f8fa,
+  ok: #1a7f37,        warn: #9a6700,       err: #c42b1c,       info: #0b5cad,
+  sel: rgba(27, 124, 143, .18)
+);

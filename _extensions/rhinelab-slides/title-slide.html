@@ -1,0 +1,33 @@
+<section id="$idprefix$title-slide" class="rl-title"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$>
+  <div class="rl-title-grid">
+    <div class="rl-title-main">
+$if(rl.kicker)$
+      <p class="kicker">$rl.kicker$</p>
+$endif$
+      <h1 class="title">$title$</h1>
+$if(subtitle)$
+      <p class="subtitle">$subtitle$</p>
+$endif$
+$if(abstract)$
+      <div class="rl-abstract">$abstract$</div>
+$endif$
+$for(author)$
+      <p class="author">$author$</p>
+$endfor$
+$for(institute)$
+      <p class="institute">$institute$</p>
+$endfor$
+$if(date)$
+      <p class="date">$date$</p>
+$endif$
+    </div>
+$if(spec)$
+    <dl class="rl-spec">
+$for(spec)$
+      <dt>$it.k$</dt><dd>$it.v$</dd>
+$endfor$
+    </dl>
+$endif$
+  </div>
+  <div id="rl-meta" hidden data-code="$rl.code$" data-duration="$rl.duration$"></div>
+</section>

@@ -1,0 +1,335 @@
+<script id="rhinelab-slides-tools">
+/* RHINELAB slides tools: autofit (adaptive height), segmented progress bar,
+   status bar with talk clock and per-section time budgets, agenda drawer,
+   light/dark palette, English glosses, code language labels.
+   Keys:  w palette   i agenda   t clock start/pause   u glosses
+   No dependencies; talks to the Reveal.js instance that Quarto creates. */
+(() => {
+  "use strict";
+
+  const NS = "rhinelab:slides:";
+  const store = {
+    get(k) { try { return localStorage.getItem(NS + k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(NS + k, v); } catch {} },
+  };
+  const session = {
+    get(k) { try { return sessionStorage.getItem(NS + k); } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem(NS + k, v); } catch {} },
+  };
+  const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmt = (ms) => { const t = Math.floor(ms / 1000); return pad(Math.floor(t / 60)) + ":" + pad(t % 60); };
+  const el = (tag, attrs = {}, html = "") => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (html) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const boot = () => {
+    const R = window.Reveal;
+    if (!R || typeof R.isReady !== "function") return setTimeout(boot, 40);
+    R.isReady() ? init(R) : R.on("ready", () => init(R));
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+
+  function init(R) {
+    const root = document.documentElement;
+    const rev = document.querySelector(".reveal");
+    if (!rev) return;
+    const printing = root.classList.contains("print-pdf");
+    const meta = document.getElementById("rl-meta");
+    const code = clean(meta && meta.dataset.code);
+    const totalMin = parseFloat(meta && meta.dataset.duration) || 0;
+
+    // ── code blocks: language label ──────────────────────────────────
+    const skip = new Set(["sourceCode", "code-with-copy", "number-lines", "numberSource", "code-annotation-code", "cell-code"]);
+    document.querySelectorAll("div.sourceCode > pre.sourceCode").forEach((pre) => {
+      const lang = [...pre.classList].find((c) => !skip.has(c));
+      if (lang) pre.parentElement.setAttribute("data-lang", lang === "r" ? "R" : lang);
+    });
+
+    // ── slides and sections (Quarto keeps "# Part" slides flat) ──────
+    const leaf = (s) => !s.querySelector(":scope > section");
+    const all = R.getSlides().filter(leaf);
+    const titleOf = (s) => {
+      const h = s.querySelector(":scope > h1, :scope > h2, :scope > h3, h1, h2");
+      return clean(s.dataset.menuTitle || (h ? h.textContent : "")) || "(untitled)";
+    };
+    // the kicker label is drawn from the heading, so copy the slide attribute onto it
+    all.forEach((s) => { if (s.dataset.kicker) { const h = s.querySelector(":scope > h2"); if (h) h.dataset.kicker = s.dataset.kicker; } });
+    const secs = [];
+    let n = 0;
+    all.forEach((s) => {
+      if (s.classList.contains("level1") && !s.classList.contains("rl-title")) {
+        n += 1;
+        s.dataset.part = pad(n);
+        const h1 = s.querySelector("h1"); if (h1) h1.dataset.part = "PHẦN " + pad(n);
+        secs.push({ n, el: s, title: titleOf(s), minutes: parseFloat(s.dataset.minutes) || 0, slides: [s] });
+      } else {
+        if (!secs.length) secs.push({ n: 0, el: s, title: "Cover", minutes: 0, slides: [] });
+        secs[secs.length - 1].slides.push(s);
+      }
+    });
+    const secOf = new Map();
+    secs.forEach((sec, i) => sec.slides.forEach((s) => secOf.set(s, i)));
+    const go = (s) => { const i = R.getIndices(s); R.slide(i.h, i.v); };
+
+    // ── chrome: segmented bar + status bar ──────────────────────────
+    const seg = el("div", { class: "rl-seg", "aria-hidden": "true" });
+    secs.forEach((sec, i) => {
+      const a = el("a", { title: (sec.n ? "§" + sec.n + " " : "") + sec.title }, "<i></i>");
+      a.style.flex = Math.max(1, sec.slides.length) + " 1 0";
+      a.addEventListener("click", () => go(sec.slides[0]));
+      seg.appendChild(a);
+    });
+    const bar = el("div", { class: "rl-bar", role: "status" });
+    bar.innerHTML =
+      (code ? '<span class="rl-code">' + esc(code) + "</span>" : "") +
+      '<span class="rl-sec"></span><span class="rl-sp"></span>' +
+      '<span class="rl-clock paused" title="click: start/pause · double-click: reset (t)"></span>' +
+      '<span class="rl-pos"></span>' +
+      '<button type="button" data-act="palette" title="Light / dark (w)">◐</button>' +
+      '<button type="button" data-act="agenda" title="Agenda (i)">☰</button>';
+    const drawer = el("aside", { class: "rl-drawer", "aria-label": "Agenda" });
+    rev.append(seg, bar, drawer);
+    const $sec = bar.querySelector(".rl-sec"), $clock = bar.querySelector(".rl-clock"), $pos = bar.querySelector(".rl-pos");
+
+    // ── palette and glosses ──────────────────────────────────────────
+    const setPalette = (p) => { root.setAttribute("data-palette", p); store.set("palette", p); };
+    const togglePalette = () => setPalette(root.getAttribute("data-palette") === "light" ? "dark" : "light");
+    const toggleGloss = () => root.classList.toggle("rl-gloss");
+
+    // ── autofit: adaptive height ─────────────────────────────────────
+    // Shrinks an overflowing slide (down to data-fit-min, default .62), then
+    // lets it scroll inside itself. Opt out with {.nofit}.
+    // Reveal gives every slide the full canvas height, so scrollHeight says
+    // nothing; measure where the content really ends (in canvas pixels).
+    const contentHeight = (slide) => {
+      const sc = R.getScale() || 1;
+      const slideRect = slide.getBoundingClientRect();
+      const padBottom = parseFloat(getComputedStyle(slide).paddingBottom) || 0;
+      let maxBottom = 0;
+
+      const walk = (node, clipBottom) => {
+        for (const child of node.children) {
+          if (child.matches("aside.notes, script, style, template")) continue;
+          if (child.matches(".gloss") && !root.classList.contains("rl-gloss")) continue;
+
+          const cs = getComputedStyle(child);
+          if (cs.display === "none" || cs.position === "absolute" || cs.position === "fixed") continue;
+          // Vẫn đo .fragment đang ẩn để cỡ chữ không nhảy đột ngột khi bấm hiện từng ý
+          if (
+            (cs.visibility === "hidden" || cs.opacity === "0") &&
+            !child.classList.contains("fragment") &&
+            !child.closest(".fragment")
+          ) continue;
+
+          const r = child.getBoundingClientRect();
+          if (r.height > 0 && r.width > 0) {
+            const visBottom = Math.min(r.bottom, clipBottom);
+            const b = (visBottom - slideRect.top) / sc + slide.scrollTop;
+            if (b > maxBottom) maxBottom = b;
+
+            const nextClip = cs.overflowY !== "visible" ? Math.min(clipBottom, r.bottom) : clipBottom;
+            if (child.children.length && child.tagName.toLowerCase() !== "svg") {
+              walk(child, nextClip);
+            }
+          } else if (child.children.length && child.tagName.toLowerCase() !== "svg") {
+            walk(child, clipBottom);
+          }
+        }
+      };
+
+      walk(slide, Infinity);
+      return maxBottom + padBottom;
+    };
+
+    const availableHeight = (slide) => {
+      const c = R.getConfig();
+      if (printing) return c.height;
+      const sc = R.getScale() || 1;
+      const slideRect = slide.getBoundingClientRect();
+      const barRect = bar.getBoundingClientRect();
+      if (barRect.height && slideRect.width) {
+        // Chỉ trừ đúng phần thanh .rl-bar thực sự đè lên đáy slide (+16px khoảng thở)
+        const safeBottom = (barRect.top - slideRect.top) / sc - 16;
+        return Math.min(c.height, Math.max(200, safeBottom));
+      }
+      return c.height * (1 - (c.margin || 0));
+    };
+
+    const fit = (slide) => {
+      if (
+        !slide ||
+        slide.classList.contains("nofit") ||
+        slide.classList.contains("rl-title") ||
+        slide.classList.contains("level1")
+      ) return;
+
+      // Xóa mọi inline override cũ trước khi đo (hoặc trước khi thoát vì đang ở scroll view)
+      slide.style.fontSize = "";
+      slide.style.maxHeight = "";
+      slide.style.height = "";
+      slide.style.overflowY = "";
+      slide.style.boxSizing = "";
+      slide.classList.remove("rl-scroll");
+      slide.scrollTop = 0;
+
+      if (
+        slide.closest(".reveal-scroll, .scroll-page") ||
+        (typeof R.isScrollView === "function" && R.isScrollView())
+      ) {
+        delete slide.dataset.rlFit;
+        return;
+      }
+
+      const avail = availableHeight(slide);
+      const min = parseFloat(slide.dataset.fitMin) || 0.62;
+      const max = Math.min(parseFloat(slide.dataset.fitMax) || 1.0, 1.25);
+
+      const measureAt = (scale) => {
+        slide.style.fontSize = scale === 1 ? "" : (scale * 100).toFixed(2) + "%";
+        return contentHeight(slide);
+      };
+
+      let best = max;
+      let h = measureAt(best);
+
+      if (h > avail) {
+        let lo = min;
+        let hi = max;
+        best = min;
+
+        for (let i = 0; i < 10; i++) {
+          const mid = (lo + hi) / 2;
+          if (measureAt(mid) <= avail) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+          if (hi - lo < 0.005) break;
+        }
+
+        h = measureAt(best);
+      }
+
+      if (h > avail + 1) {
+        slide.style.boxSizing = "border-box";
+        slide.style.height = avail + "px";
+        slide.style.overflowY = "auto";
+        slide.classList.add("rl-scroll");
+      }
+
+      slide.dataset.rlFit = best.toFixed(2);
+      if (best !== 1 && slide.querySelector(".r-stretch, .r-fit-text")) {
+        R.layout();
+      }
+    };
+
+    // ── clock ────────────────────────────────────────────────────────
+    let elapsed = parseFloat(session.get("elapsed")) || 0;
+    const secMs = JSON.parse(session.get("secMs") || "{}");
+    let running = false, last = 0, curSec = 0;
+    const tick = () => {
+      const now = Date.now();
+      if (running && last) { const d = now - last; elapsed += d; secMs[curSec] = (secMs[curSec] || 0) + d; }
+      last = now;
+      let txt = fmt(elapsed) + (totalMin ? " / " + totalMin + "′" : "");
+      const sec = secs[curSec];
+      let state = "";
+      if (totalMin) { const r = elapsed / (totalMin * 60000); state = r > 1 ? "over" : r > 0.9 ? "warn" : ""; }
+      if (sec && sec.n) {
+        const sm = secMs[curSec] || 0;
+        txt += "  ·  §" + sec.n + " " + fmt(sm) + (sec.minutes ? " / " + sec.minutes + "′" : "");
+        if (sec.minutes) { const r = sm / (sec.minutes * 60000); if (r > 1) state = "over"; else if (r > 0.9 && !state) state = "warn"; }
+      }
+      $clock.textContent = (running ? "▶ " : "⏸ ") + txt;
+      $clock.className = "rl-clock" + (running ? "" : " paused") + (state ? " " + state : "");
+      session.set("elapsed", String(Math.round(elapsed)));
+      session.set("secMs", JSON.stringify(secMs));
+    };
+    const toggleClock = () => { running = !running; last = Date.now(); tick(); };
+    $clock.addEventListener("click", toggleClock);
+    $clock.addEventListener("dblclick", () => { elapsed = 0; Object.keys(secMs).forEach((k) => delete secMs[k]); running = false; tick(); });
+    setInterval(tick, 1000);
+
+    // ── agenda drawer ────────────────────────────────────────────────
+    const buildDrawer = () => {
+      const cur = R.getCurrentSlide();
+      const ci = secOf.get(cur);
+      let h = "<h6>Agenda</h6><ol>";
+      secs.forEach((sec, i) => {
+        h += '<li class="sec' + (i === ci ? " cur" : "") + '"><a data-i="' + i + '"><span class="n">' + (sec.n ? pad(sec.n) : "·") + "</span><span>" + esc(sec.title) +
+             '</span><span class="m">' + (sec.minutes ? sec.minutes + "′" : sec.slides.length + " sl.") + "</span></a>";
+        if (i === ci) {
+          h += "<ol>";
+          sec.slides.forEach((s, j) => { if (j || !sec.n) h += '<li class="sl' + (s === cur ? " cur" : "") + '"><a data-s="' + all.indexOf(s) + '">' + esc(titleOf(s)) + "</a></li>"; });
+          h += "</ol>";
+        }
+        h += "</li>";
+      });
+      h += '</ol><div class="keys"><kbd>w</kbd> light/dark · <kbd>t</kbd> clock · <kbd>u</kbd> glosses<br><kbd>R</kbd> scroll view · <kbd>M</kbd> menu · <kbd>B</kbd> board · <kbd>C</kbd> pen · <kbd>E</kbd> PDF · <kbd>?</kbd> all keys</div>';
+      drawer.innerHTML = h;
+    };
+    const toggleAgenda = (force) => {
+      const open = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+      if (open) buildDrawer();
+      drawer.classList.toggle("open", open);
+    };
+    drawer.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      if (a.dataset.i) go(secs[+a.dataset.i].slides[0]);
+      else if (a.dataset.s) go(all[+a.dataset.s]);
+      toggleAgenda(false);
+    });
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b) return;
+      b.dataset.act === "palette" ? togglePalette() : toggleAgenda();
+    });
+
+    // ── keep chrome in sync ──────────────────────────────────────────
+    const sync = () => {
+      const cur = R.getCurrentSlide();
+      if (!cur) return;
+      const idx = all.indexOf(cur), si = secOf.get(cur) || 0;
+      if (si !== curSec) { curSec = si; last = Date.now(); }
+      const sec = secs[si];
+      $sec.innerHTML = sec && sec.n ? "<b>§" + sec.n + "</b>" + esc(sec.title) : "";
+      $pos.textContent = (idx + 1) + " / " + all.length;
+      [...seg.children].forEach((a, j) => {
+        const k = secs[j].slides.length;
+        const w = j < si ? 100 : j === si ? ((secs[j].slides.indexOf(cur) + 1) / k) * 100 : 0;
+        a.firstChild.style.width = w + "%";
+        a.classList.toggle("on", j === si);
+      });
+      if (drawer.classList.contains("open")) buildDrawer();
+      tick();
+    };
+    R.on("slidechanged", (e) => {
+      if (!running && !printing && all.indexOf(e.currentSlide) > 0 && !elapsed) { running = true; last = Date.now(); }
+      fit(e.currentSlide);
+      sync();
+    });
+    R.on("fragmentshown", sync);
+    R.on("fragmenthidden", sync);
+    R.on("resize", () => fit(R.getCurrentSlide()));
+    if (printing) R.on("pdf-ready", () => all.forEach(fit));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit(R.getCurrentSlide()));
+
+    // ── keys ─────────────────────────────────────────────────────────
+    R.addKeyBinding({ keyCode: 87, key: "W", description: "Toggle light / dark palette" }, togglePalette);
+    R.addKeyBinding({ keyCode: 73, key: "I", description: "Agenda drawer" }, () => toggleAgenda());
+    R.addKeyBinding({ keyCode: 84, key: "T", description: "Start / pause the talk clock" }, toggleClock);
+    R.addKeyBinding({ keyCode: 85, key: "U", description: "Show / hide English glosses" }, toggleGloss);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleAgenda(false); });
+
+    fit(R.getCurrentSlide());
+    sync();
+  }
+})();
+</script>

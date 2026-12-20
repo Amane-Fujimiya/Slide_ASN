@@ -1,0 +1,98 @@
+title: RHINELAB Slides
+author: RHINELAB
+version: 1.0.0
+quarto-required: ">=1.9.0"
+contributes:
+  formats:
+    revealjs:
+      # one rule set, two palettes (dark default, light on key "w" or ?palette=light)
+      theme: [default, core.scss, palette.scss]
+      template-partials:
+        - title-slide.html
+      include-in-header: head.html
+      include-after-body: tools.html
+
+      # ── canvas ───────────────────────────────────────────────────────
+      # 16:9 at 2560x1440 = 1.33x the area of 1080p, so the same 40px root
+      # type is dense (about 30px at 1080p) and nothing crowds. Other ratios:
+      #   21:9  width 3200 / height 1350      16:10  2560 / 1600
+      #   4K    3840 / 2160 (set root size to 54px in palette/core)
+      width: 2560
+      height: 1440
+      margin: 0.05
+      min-scale: 0.35
+      max-scale: 2
+      center: false              # top-aligned; tools.html shrinks overflow
+      center-title-slide: false
+      auto-stretch: true
+
+      # ── adaptive height ──────────────────────────────────────────────
+      # 1) tools.html "autofit" shrinks any slide that overflows (min 62 %)
+      # 2) beyond that the slide scrolls inside itself
+      # 3) press R for the scroll view, where slides take their own height
+      scroll-view:
+        activate: false
+        progress: auto
+        snap: proximity
+        layout: compact
+
+      # ── navigation and reading aids ──────────────────────────────────
+      slide-level: 2
+      navigation-mode: linear    # arrows walk every slide; parts are not vertical stacks to the reader
+      hash: true
+      history: false
+      progress: false            # replaced by the segmented bar in tools.html
+      slide-number: c/t
+      show-slide-number: print   # on screen the status bar shows it
+      controls: true
+      controls-layout: bottom-right
+      controls-tutorial: false
+      controls-back-arrows: faded
+      overview: true
+      jump-to-slide: true
+      help: true
+      pause: true
+      touch: true
+      mouse-wheel: false
+      hide-inactive-cursor: true
+      hide-cursor-time: 3000
+      view-distance: 4
+      mobile-view-distance: 2
+      preview-links: auto
+      link-external-icon: false
+      link-external-newwindow: true
+      lightbox: true
+
+      # ── motion ───────────────────────────────────────────────────────
+      transition: fade
+      transition-speed: fast
+      background-transition: none
+      fragments: true
+      fragment-in-url: true
+      auto-animate: true
+      auto-animate-easing: ease
+      auto-animate-duration: 0.5
+      auto-animate-unmatched: true
+
+      # ── plugins bundled with Quarto ──────────────────────────────────
+      menu:
+        side: left
+        width: wide
+        numbers: true
+        use-text-content-for-missing-titles: true
+      chalkboard:
+        theme: chalkboard
+        buttons: false
+        boardmarker-width: 5
+        chalk-width: 6
+
+      # ── content ──────────────────────────────────────────────────────
+      html-math-method: katex
+      code-copy: true
+      code-line-numbers: false
+      code-overflow: wrap
+      code-block-height: 1000px
+      fig-align: center
+      pdf-max-pages-per-slide: 1
+      pdf-separate-fragments: false
+      embed-resources: false     # true gives one portable file (needs internet once for the fonts)

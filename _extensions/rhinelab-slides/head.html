@@ -1,0 +1,13 @@
+<script>
+/* RHINELAB slides: choose the palette before first paint (no flash).
+   Order: ?palette= in the URL, then the remembered choice, then dark. */
+(() => {
+  try {
+    const q = new URLSearchParams(location.search).get("palette");
+    const s = localStorage.getItem("rhinelab:slides:palette");
+    const p = q === "light" || q === "dark" ? q : (s === "light" || s === "dark" ? s : "dark");
+    document.documentElement.setAttribute("data-palette", p);
+    if (new URLSearchParams(location.search).has("gloss")) document.documentElement.classList.add("rl-gloss");
+  } catch (e) { document.documentElement.setAttribute("data-palette", "dark"); }
+})();
+</script>

@@ -1,0 +1,18 @@
+project:
+  type: default
+  output-dir: public
+  render:
+    - index.qmd
+    - components.qmd
+
+execute:
+  freeze: auto
+
+format:
+  revealjs:
+    #width: 2560
+    view: scroll
+    #height: 1440 # Standard 16:9 ratio for 2560px wide
+
+# Optional third-party extensions are installed by install-extensions.sh and
+# switched on per document with `filters:` (see README.md).
