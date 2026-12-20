@@ -1,0 +1,499 @@
+[
+  {
+    "objectID": "components.html#type-and-emphasis",
+    "href": "components.html#type-and-emphasis",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Type and emphasis",
+    "text": "Type and emphasis\nA term in bold is orange, an idea in italics is teal, inline code has its own chip, and links stay blue. Press w for the light palette.\n\n.lede is a larger opening sentence for a slide.\n\n\n.claim is the thesis block: one sentence the slide exists to establish.\n\n\n\ncard .accent Cards sit in .grid .g2 / .g3 / .g4.\n\n\ncard .teal Equal height, whatever the text length.\n\n\ncard .ok Also .warn. Use [Label]{.ct} for the heading, never a # heading inside a div.\n\n\nTags: stable draft open question critical theory plain"
+  },
+  {
+    "objectID": "components.html#callouts-theorems-equations",
+    "href": "components.html#callouts-theorems-equations",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Callouts, theorems, equations",
+    "text": "Callouts, theorems, equations\n\n\n\n\n\n\nNote\n\n\nCallouts follow the palette.\n\n\n\n\nTheorem 1 Theorem (demo). For every \\epsilon &gt; 0 there is \\delta &gt; 0 such that |x - a| &lt; \\delta \\Rightarrow |f(x) - f(a)| &lt; \\epsilon.\n\n\n \\theta_{t+1} = \\theta_t - \\eta_t \\nabla_\\theta \\mathcal{J}(\\theta_t) \n\n\n.poll is an audience prompt. Put the question here."
+  },
+  {
+    "objectID": "components.html#tables-and-key-value-sheets",
+    "href": "components.html#tables-and-key-value-sheets",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Tables and key-value sheets",
+    "text": "Tables and key-value sheets\n\n\n\nItem\nValue\nNote\n\n\n\n\nCanvas width\n2560\npx\n\n\nCanvas height\n1440\npx\n\n\nRoot type size\n40\npx, 30 at 1080p\n\n\n\n\n\n\nDocument\n\n\nTPL-SLIDES\n\n\nVersion\n\n\n1.0.0\n\n\n\n\n\nBefore Left side of a comparison.\n\n\nAfter Right side of a comparison."
+  },
+  {
+    "objectID": "components.html#code-and-tabs",
+    "href": "components.html#code-and-tabs",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Code and tabs",
+    "text": "Code and tabs\n\nPythonR\n\n\ndef step(theta, grad, eta):\n    \"\"\"One update of the external learner.\"\"\"\n    return theta - eta * grad\n\n\nstep &lt;- function(theta, grad, eta) theta - eta * grad"
+  },
+  {
+    "objectID": "components.html#diagram",
+    "href": "components.html#diagram",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Diagram",
+    "text": "Diagram\n\n\n\n\n\nflowchart LR\n  D[(Data)] --&gt; L[External learner]\n  L --&gt;|updates theta| M[Model f_theta]\n  M --&gt;|training ends| F[Frozen model]\n  L -. discarded .-&gt; F"
+  },
+  {
+    "objectID": "components.html#fragments-and-stacking",
+    "href": "components.html#fragments-and-stacking",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Fragments and stacking",
+    "text": "Fragments and stacking\n\nFirst point appears on click\nSecond point follows\nThird point closes the argument\n\n\n\nReplaced by the next block.\n\n\nThe replacement."
+  },
+  {
+    "objectID": "components.html#autofit",
+    "href": "components.html#autofit",
+    "title": "RHINELAB Slides: component reference",
+    "section": "Autofit",
+    "text": "Autofit\nThis slide is deliberately too tall. The template shrinks it (down to 62 %), then lets it scroll inside the slide. Add {.nofit} to switch that off, or data-fit-min=\".8\" to change the floor.\n\n\n\nItem one with a long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem two with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem three with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem four with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem five with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem six with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem seven with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem eight with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\n\n\n\nItem nine with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem ten with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem eleven with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem twelve with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem thirteen with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem fourteen with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem fifteen with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin.\nItem sixteen with another long explanation that wraps over several lines so that the slide overflows the canvas height by a good margin."
+  },
+  {
+    "objectID": "index.html#lời-chào",
+    "href": "index.html#lời-chào",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lời chào",
+    "text": "Lời chào\nXin chào mọi người đến dự buổi diễn thuyết ngày hôm nay tại không gian chung của CLB Ánh Sáng Nhỏ. Buổi diễn thuyết lần này sẽ là một buổi diễn thuyết nói về một chủ đề ai cũng đang bàn luận - về con người và AI. Nhưng hôm nay chúng ta sẽ đi theo một kiểu khác. Chúng ta sẽ tự hỏi bản thân mình về chính những gì AI đang có. AI chưa bao giờ đơn giản và gần chúng ta đến thế. AI đã có ở đây từ trước khi chúng ta nhận ra. Chỉ là bây giờ, chúng ta mới nhìn thấy nó.\n\n\n\nBức tranh được tạo ra bởi mô hình AI nghệ thuật đầu tiên trong lịch sử, AARON (1960s). Bức tranh nằm trong phiên bản AARON của những năm 2000s, trình bày năm 2007."
+  },
+  {
+    "objectID": "index.html#so-lược-về-buổi-thuyết-trình",
+    "href": "index.html#so-lược-về-buổi-thuyết-trình",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "So lược về buổi thuyết trình",
+    "text": "So lược về buổi thuyết trình\n\nMap of the talk: five parts, 150 minutes in three blocks (presentation, break, discussion).\n\n\n\n\n\nKhủng hoảng nhận thức và bản thể luận tiền-AI 25’\nAI là gì, liệu chúng ta có biết? 30’\nGiải mã AI 30’\nCon người và lịch sử 30’\nPhần kết, thảo luận và các câu hỏi mở Any time\n\n\n\n\nPhân bố thời gian\nTrong buổi thuyết trình, dự tính thời lượng sẽ dành ra như sau:\n110′ trình bày phân tích cấu trúc, kèm các khoảng tương tác và chất vấn.\n15′ nghỉ giải lao giữa giờ, trao đổi tự do.\n25′ thảo luận, Q&A, tranh luận có điều phối.\n\n\nVề người diễn thuyết\nXin chào mọi người, mình là Bùi Gia Khánh. Hiện tại mình đang là:\n\nFounder của RHINELAB Advanced Research Laboratory, một phòng nghiên cứu độc lập chuyên đi sâu về các vấn đề khoa học nền tảng và mô hình nghiên cứu mở, phi tập trung kiểu mới.\nNhà nghiên cứu độc lập về triết học, lý thuyết AI và lý thuyết khoa học máy tính, lý thuyết học máy thống kê, và lý thuyết mô hình.\n\nPerspective mới của mình, hoặc không mới cho lắm, sẽ là cho mọi người thấy thực chất, AI mà chúng ta đang nói đến là gì."
+  },
+  {
+    "objectID": "index.html#luận-điểm-trung-tâm",
+    "href": "index.html#luận-điểm-trung-tâm",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Luận điểm trung tâm",
+    "text": "Luận điểm trung tâm\n\nClaim: the existential panic about AI does not come from machines having consciousness, thought or autonomy. It follows from three unresolved crises meeting conceptual vagueness around “artificial” and “intelligence”.\n\n\nNỗi hoảng loạn hiện sinh của thời đại hiện nay, khi chúng ta đang có AI không bắt nguồn chỉ từ việc chúng ta tin rằng, hoặc có thể, máy móc thực sự sở hữu ý thức, tư duy hay khả năng tự chủ.\n\n\nThay vào đó, nó là hệ quả của ba cuộc khủng hoảng bản thể luận chưa từng được giải quyết, về bản thân con người, về kiến thức của chúng ta về thế giới, và về bản thân những gì chúng ta nhìn nhận về AI hơn là về bản thân chúng là những gì chúng ta nghĩ đến. Hay, xã hội.\n\n\nKhoa học định lượng, hay KHTN của thời đại ‘mới’ (từ thế kỉ XVIII), đã dần khiến cho con người tách rời ra khỏi tư duy triết học, kiến thức triết học, định hình triết học của bản thân về ý nghĩa, giá trị, trải nghiệm của cuộc sống và thế giới hơn là chỉ vật chất và ‘productivity’.\n\n\n\nTừ đầu thế kỷ XIX\nSự phát triển của khoa học\nTrước kia, khoa học là nghiên cứu tổng thể. Kiến thức, ít nhất còn liên kết đến nhau. Bức tranh toàn cảnh có tồn tại.\nChuyên môn hóa quá sâu làm mất sợi dây liên kết đến bức tranh toàn vẹn của thực tại.\n\n\nHệ quả trực tiếp của CMCN 4.0\nSự sụp đổ ranh giới giao tiếp và không gian xã hội\nInternet, nền tảng số và kết nối thường trực xóa nhòa ranh giới vật lý, không gian riêng tư và cộng đồng trước đây.\nSự rẻ mạt của thông tin, sự dễ dàng trong tương tác, sự xâm phạm của quyền riêng tư, và sự gần gũi xâm lấn ranh giới giữa riêng tư và xã hội của mỗi người.\nCả FOMO nữa. Nhưng tại sao?\n\n\nTừ khoảng thế kỷ XVII\nKhủng hoảng hiện sinh và sự tách rời của triết học khỏi đời sống con người\nCác cuộc cách mạng công nghiệp, các biến chuyển xã hội và các thức nhìn nhận của con người là nguyên nhân lớn nhất dẫn đến sự khủng hoảng hiện có.\n\n\n\nKhởi ngưồn?\nVậy, khủng hoảng AI hiện tại có một lịch sử rất dài đi theo sau, không chỉ là một vấn đề ở thời kì hiện đại."
+  },
+  {
+    "objectID": "index.html#mối-quan-tâm-chính",
+    "href": "index.html#mối-quan-tâm-chính",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Mối quan tâm chính",
+    "text": "Mối quan tâm chính\n\nCore concerns, four goals (Outline 2.3), and audience takeaway condensed verbatim into one 16:9 slide.\n\nMối quan tâm chính của bài thuyết trình là ở các vấn đề như sau:\n\n\n1 · Nhận thức & nỗi sợ\nChất vấn thái độ, nhận thức về định kiến, nỗi sợ, phản xạ nhận thức vô thức khi nhắc đến AI — khi đại đa số dân chúng không biết rõ AI là gì.\n\n\n2 · Định nghĩa & thiên vị nhân loại\nHầu hết định nghĩa về AI không có sự nhất quán; hiểu biết về trí tuệ phân mảnh, thiên survivorship bias. Chất vấn bản thể luận, nhận thức luận, anthropocentrism và tại sao họ sẽ từ chối nó khi nó đạt được thứ họ bảo nó phải có.\n\n\n3 · Học thuật, nhân hóa & “lậm toán học”\nBóc tách đảo lộn nhận thức, nhân hóa ngôn từ, đánh tráo khái niệm kèm ngụy xưng, benchmark chắp vá, định giá sai bản chất và lối nghiên cứu “lậm toán học” — nêu cơ chế thực chất của quá trình tối ưu hóa.\n\n\n4 · Định vị AI & bản thân\nMở ra câu hỏi nền tảng chính: con người nên định vị AI là gì, định vị bản thân mình là ai, và cần làm gì để tái định hình bản thân mà không đánh mất đi logic thực tại và phẩm giá.\n\n\n\nMình không muốn đây chỉ là một phiên “Ted-Talk”: chúng ta phải bỏ qua hype, đem đến hệ thống lịch sử và kiến thức chuyên ngành ngoài marketing — để nắm giữ lấy công nghệ thay vì tin dùng thụ động."
+  },
+  {
+    "objectID": "index.html#các-câu-hỏi-cho-người-tham-dự",
+    "href": "index.html#các-câu-hỏi-cho-người-tham-dự",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Các câu hỏi cho người tham dự",
+    "text": "Các câu hỏi cho người tham dự\n\nAsk the audience to write two short answers on paper or in an interactive tool: (1) define “intelligence” in exactly one sentence; (2) does a large language model really “learn” new knowledge while chatting with you? Reuse the answers to drive the claims of this part.\n\nTrước khi đến với phần lớn buổi thuyết trình, chúng ta có vài câu hỏi sau.\n\n\nĐịnh nghĩa “Trí thông minh” trong đúng một câu.\nTheo bạn, trí tuệ của bạn và ‘trí tuệ’ của AI khác nhau ở đâu?\nTheo bạn, AI là gì?\nTheo bạn, một mô hình ngôn ngữ lớn (LLM) có thực sự “học” thêm kiến thức mới trong lúc đang trò chuyện với bạn hay không?\n\n\nNhững câu hỏi trên sẽ làm rõ được phần nào một số các chủ đề sẽ nói ở phần sau.\n\nMarshmallow\nCâu trả lời sẽ có thể được gửi trực tiếp, ẩn danh, qua Marshmallow.\n\n\nGhi ra giấy hoặc gửi qua công cụ tương tác. Hỏi nhanh thêm chi tiết, rồi dùng các câu trả lời này để đẩy các luận điểm của phần này."
+  },
+  {
+    "objectID": "index.html#nhân-tạo-là-gì",
+    "href": "index.html#nhân-tạo-là-gì",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Nhân tạo là gì?",
+    "text": "Nhân tạo là gì?\nNếu chúng ta search ngẫu nhiên trên mạng, chúng ta nhìn thấy khá là nhiều các kết quả về artificial, nhưng đều bị dính lại vào từ artificial intelligence.\n\n\n\n\n\nTypewriter\n\n\n\n\n\n\n\nThe mechanical machines\n\n\n\n\n\n\n\nWhat?\n\n\n\n\nTất cả những thứ trên đều có thể được coi là nhân tạo."
+  },
+  {
+    "objectID": "index.html#section",
+    "href": "index.html#section",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "",
+    "text": "Một câu hỏi gây tranh cãi. Tự nhiên (naturalia) và Nhân tạo (artificialia) là gì của nhau? Bức tranh lấy từ Domenico Remps — Cabinet of Curiosities, Opificio delle Pietre Dure, Florence, 1960."
+  },
+  {
+    "objectID": "index.html#các-cách-đặt-tên-của-nhân-tạo",
+    "href": "index.html#các-cách-đặt-tên-của-nhân-tạo",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Các cách đặt tên của nhân tạo",
+    "text": "Các cách đặt tên của nhân tạo\nCó bao nhiêu cách định nghĩa lên được nhân tạo?\n\nCách 1\nLà bất cứ thứ gì do bàn tay hoặc công cụ con người tạo ra, đối lập với tự nhiên.\n\nĐây là định nghĩa giữa naturalia và artificialia.\n\nCách 2\nLà bất cứ thứ gì, những gì xảy ra khi không có sự can thiệp của con người.\n\nĐịnh nghĩa này nhấn mạnh về sự có mặt của con người. Nếu con người không can thiệp thì kể cả một vật do con người tạo ra, vẫn sẽ bị coi là tự nhiên, khi con người không còn can thiệp nữa.\n\nCách 3\nBiết đâu, một vật thể o chỉ là tạo vật nhân tạo do tác giả A tạo ra khi sự tồn tại và các thuộc tính cốt lõi của o phụ thuộc vào ý định của A muốn tạo nên một vật thuộc loại K nhất định — Risto Hilpinen (1992, 1993, 2011) và Amie Thomasson.\nĐây cũng là khái niệm của techne và ars trong Latin, gắn với chủ đích và mục tiêu, đối ngược với episteme (tri thức lý thuyết).\n\nVề mặt lịch sử, từ artificial xuất phát từ artificium. Từ này được dùng để chỉ cho bất cứ thứ gì được chết tác, kiến tạo, hoặc thể hiện thông qua kĩ thuật của con người."
+  },
+  {
+    "objectID": "index.html#section-1",
+    "href": "index.html#section-1",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "",
+    "text": "Nhân tạo, như một điểm nhìn được xây dựng lên, không phải tự nhiên. Bản thân góc nhìn 3D này thực chất nằm phẳng lì trên tờ giấy. Có lẽ chỉ chúng ta mới thấy nó, trong bức tranh kia — Andrea Pozzo — Perspectiva Pictorum et Architectorum (1693-1700)"
+  },
+  {
+    "objectID": "index.html#vấn-đề",
+    "href": "index.html#vấn-đề",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vấn đề",
+    "text": "Vấn đề\nTuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì.\nTự nhiên?\nTự nhiên, trái như những gì chúng ta đã nghĩ, trong định nghĩa trên, lại được sử dụng một cách lộn xộn, theo hai nghĩa trái nhau.\n\nNếu theo khoa học, thì chính ra sản phẩm của con người vẫn là tự nhiên như bất cứ thứ gì khác, vì vốn dĩ nó tuân thủ điều luật tự nhiên.\n\nTương tự như vậy, nếu ta coi nó chỉ là không có sự can thiệp, nhúng tay của con người, thì ta phải nhận thấy rằng, thực tế lại khác đi rất khác. Ví dụ.\n\nCánh đồng đã được cày xới.\nGiống ngô, lúa, gia súc để chặt giết thịt ăn.\nbể nước bằng đá.\nTổ ong được bảo vệ và cho chúng phát triển tự do.\n\nTất cả chúng đều, dưới góc độ nào đấy, hoạt động và phát triển, tồn tại ‘không có can thiệp con người’. Ngày nay, để mà nói, thì thế giới đang ngày càng mang dấu ấn ‘nhân tạo’ sâu đậm hơn là tự nhiên, nếu cứ giữ định nghĩa kiểu vậy.\nHơn nữa, các công trình của động vật mà không do con người, như tổ kiến, đập hải ly, tổ mối, cũng do công sức mà đổ ra của các giống loài đấy, không phải mặc nhiên chỉ do chúng ‘cứ ở đấy’. Nói cách khác, việc chia ra như thế mang đậm tính giống loài hơn là bản thể."
+  },
+  {
+    "objectID": "index.html#vấn-đề-1",
+    "href": "index.html#vấn-đề-1",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vấn đề",
+    "text": "Vấn đề\nTuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì.\nTừ ai mà ra?\n\n\n\n\n\nBài báo của Wybo Houkes và Pieter Vermaas (2009)\n\n\n\nNếu chúng ta nói rằng nó cần phải có một tác giả và nó được tạo ra chủ đích từ tác giả đó, thì mới gọi là nhân tạo, thì tại sao chúng ta phải làm thế? Tác giả “là ai”? Như Wybo Houkes và Pieter Vermaas (2009) đã chỉ ra, trong rất nhiều tạo vật của thời hiện đại, ý định không chỉ từ một tác giả. Trái lại, một dự án, lấy ví dụ, có thể đến từ:\n\nNgười thiết kế.\nNgười chế tạo.\nNgười vận hành dây chuyền sản xuất.\nNgười chế tạo ra dây chuyền sản xuất.\nNgười kiểm định và đánh giá.\nNgười thử nghiệm và chỉnh sửa.\nNgười sử dụng cuối.\nNgười sử dụng đồ second-hand.\n\nĐâu mới là “tác giả” của ý định? Cho đến những nút thắt phía sau, chúng ta không có được mối liên hệ rạch ròi nào giữa ý định của một cá nhân cụ thể, và thuộc tính của sản phẩm đấy."
+  },
+  {
+    "objectID": "index.html#vấn-đề-2",
+    "href": "index.html#vấn-đề-2",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vấn đề",
+    "text": "Vấn đề\nTuy nhiên, chính các định nghĩa này cũng không đúng, và không nói được hết về việc nhân tạo còn có thể nói là gì.\nAi tạo ra ai?\n\n\nNếu chúng ta coi như là, lại một lần nữa, nó phải tạo ra từ bàn tay con người, vậy thì đến ngưỡng nào ta còn có thể tạo ra trực tiếp từ chính chúng ta? Định nghĩa đó vô tình trở nên lạc hậu, vì chính nó lại gắn chặt với con người hơn là không. Hay, nó đánh giá thấp khả năng cúả thứ “nhân tạo” đó bỗng trở thành một thứ có thể tạo ra một thứ “nhân tạo” khác.\nLấy ví dụ. Vật A có thể tạo ra được do con người. Vật B có thể được tạo ra con người tiếp.\nNhưng bây giờ:\n\nA được tạo ra.\nA tạo ra B.\n\nVậy B có còn là nhân tạo không? Không, nếu theo định nghĩa đó. Gián tiếp cũng là không.\n\n\n\n\nOh dear!"
+  },
+  {
+    "objectID": "index.html#trí-thông-minh-là-gì",
+    "href": "index.html#trí-thông-minh-là-gì",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Trí thông minh là gì?",
+    "text": "Trí thông minh là gì?\nCó thể nói, chúng ta cũng không thực sự biết rõ nhân tạo là gì. Vấn đề là, thế còn trí thông minh (intelligence) thì sao?\nCác khái niệm trước đó\nTrong lịch sử, cũng đã có khá nhiều cách để định nghĩa trí thông minh là gì, mặc dù mỗi người lại một khác.\n\n\nR. J. Sternberg I prefer to refer to it as ‘successful intelligence.’ And the reason is that the emphasis is on the use of your intelligence to achieve success in your life. So I define it as your skill in achieving whatever it is you want to attain in your life within your sociocultural context — meaning that people have different goals for themselves, and for some it’s to get very good grades in school and to do well on tests, and for others it might be to become a very good basketball player or actress or musician.\n\n\nD. K. Simonton\n… certain set of cognitive capacities that enable an individual to adapt and thrive in any given environment they find themselves in, and those cognitive capacities include things like memory and retrieval, and problem-solving and so forth. There’s a cluster of cognitive abilities that lead to successful adaptation to a wide range of environments.\n\n\n\n\nH. Nakashima Intelligence is the ability to process information properly in a complex environment. The criteria of properness are not predefined and hence not available beforehand. They are acquired as a result of the information processing.\n\n\nJensen, Huarte, Dearborn\n… the ability to learn, the ability to understand, either principles, truths, facts, or common sense, to profit from experiences; the ability to comprehend, or the capacity to reason.\n\n\n\nJensen, Huarte, Dearborn\n… the resultant of the process of acquiring, storing in memory, retrieving, combining, comparing, and using in new contexts information and conceptual skills."
+  },
+  {
+    "objectID": "index.html#trí-thông-minh-là-gì-1",
+    "href": "index.html#trí-thông-minh-là-gì-1",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Trí thông minh là gì?",
+    "text": "Trí thông minh là gì?\n\n\n\n\nĐi từ trên xuống, hay đi từ dưới lên?\n\n\n\nĐặc điểm chung của những định nghĩa khái niệm kia, có thể được tách ra từ hai hướng: từ trên xuống (top-down) hoặc từ dưới lên (ground-up). Hay nói cách khác, chúng ta có thể định nghĩa chúng tùy vào việc:\n\nChúng ta nhìn thấy gì trước, và suy diễn ra cấu trúc hoặc vật thể sâu xa hơn sinh ra các hành vi đó (top-down).\nChúng ta nhìn thấy gì trước, bỏ qua đã, biết nó tồn tại, rồi bắt đầu từ dưới đáy, những thứ đơn giản nhất, để tìm xem cái gì có thể đạt được đến thứ chúng ta đã nhìn thấy (ground-up).\n\nHầu hết các định nghĩa, và cách làm để xác định trí thông minh là gì đều đang thực hiện cả hai hướng. Tuy nhiên, có thể thấy, không hề có định nghĩa nào nhất quán cả.\nLý do một phần\nMột lý do có thể kể đến là bởi vì hiện tại, đang có xuất hiện một sự phân mảnh nhóm ngành của từng các nhóm ngành nghiên cứu về AI.\n\nKhoa học thần kinh (neuroscience) một kiểu.\nKhoa học máy tính (computer science & computationalism) một kiểu.\nTriết học một kiểu.\n\nVà nhiều hơn thế nữa. Thực tế, không một ai biết chính bản thân mình, trí thông minh là gì."
+  },
+  {
+    "objectID": "index.html#trí-thông-minh-trong-quan-điểm-top-down",
+    "href": "index.html#trí-thông-minh-trong-quan-điểm-top-down",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Trí thông minh trong quan điểm top-down",
+    "text": "Trí thông minh trong quan điểm top-down\nTheo quan điểm top-down, hay từ trên xuống, trí thông thông minh thường được định nghĩa theo một cách khá rườm rà.\n\n\n\nQuy trình bình thường khi ai đó đi tìm trí thông minh từ trên xuống."
+  },
+  {
+    "objectID": "index.html#một-ví-dụ-cho-top-down-approach---cattell-horn-carroll-chc",
+    "href": "index.html#một-ví-dụ-cho-top-down-approach---cattell-horn-carroll-chc",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Một ví dụ cho top-down approach - Cattell-Horn-Carroll (CHC)",
+    "text": "Một ví dụ cho top-down approach - Cattell-Horn-Carroll (CHC)\n\n\nTrong mô hình của Carroll (1993), trí thông minh được chia theo các tầng:\n\nTầng đáy (Stratum I — Narrow): Các năng lực và điểm chỉ nhỏ hẹp rút ra trực tiếp từ các thí nghiệm hoặc quan sát riêng lẻ (như f1, f2, c1, c2).\nTầng giữa (Stratum II — Broad): Các năng lực liên quan đến 8 phân loại cơ bản của trí thông minh của Carroll, bao gồm Gf, Gc, Gv, Gu, Gr, Gs, Gt, hầu hết là về các loại xử lý thông tin.\nTầng đỉnh (Stratum III — General): Nhân tố chung g, chia sẻ giữa hầu hết mọi tác vụ.\n\nĐiểm mù là gì? Đó là sự lòng vòng khi kiểm định, dùng bài thi để định nghĩa khái niệm, dùng khái niệm lại để hợp thức hóa bài thi. Thêm vào đó, là cấu trúc g không phải là cấu trúc duy nhất. Cuối cùng, là không giải thích được yếu tố ngoài.\n\n\n\n\nCattell-Horn-Carroll (CHC) three-stratum model of human cognitive abilities."
+  },
+  {
+    "objectID": "index.html#trí-thông-minh-trong-quan-điểm-ground-up",
+    "href": "index.html#trí-thông-minh-trong-quan-điểm-ground-up",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Trí thông minh trong quan điểm ground-up",
+    "text": "Trí thông minh trong quan điểm ground-up\nTheo quan điểm ground-up, hay từ dưới lên, việc định nghĩa trí thông minh lại gặp phải vấn đề khác hẳn. Sự vô định.\n\n\n\nQuy trình bình thường khi ai đó đi tìm trí thông minh từ trên xuống."
+  },
+  {
+    "objectID": "index.html#lịch-sử-của-khái-niệm-trí-thông-minh",
+    "href": "index.html#lịch-sử-của-khái-niệm-trí-thông-minh",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử của khái niệm “trí thông minh”",
+    "text": "Lịch sử của khái niệm “trí thông minh”\nKhái niệm trí thông minh thực chất không hề mới. Ngay từ khi con người đã biết tự hỏi về bản thân mình, câu hỏi này đã xuất hiện. Tuy nhiên, vấn đề xảy ra khi con người bỏ qua nó.\n\nAi Cập cổ đại và Homeros (III-VIII TCN)\nĐược diễn tả qua Sia và lời nói sáng tạo Hu. Trong sử thi Iliad, trí thông minh, hay mētis, được định nghĩa là mưu lược, và khả năng linh hoạt.\n\n\nLa Mã và Hậu cổ đại (TK I TCN–TK VI SCN)\nCicero đưa intellegentia đứng cạnh ký ức (memoria) và tiên liệu (providentia). Trong khi đó, Boethius đối lập ratio tuyến tính của con người với intellegentia toàn tri thần thánh.\n\n\nTrung Cổ Hồi giáo và Kinh viện châu Âu (TK IX–XIII)\nKhái niệm ʿaql và intellectus đưa đến khái niệm trí tuệ tác động (intelligentia agens): là một thực thể thiên giới tách biệt (Avicenna) hay dùng chung (Averroes), hay thuộc về riêng linh hồn từng cá nhân (Aquinas).\n\n\nSơ kỳ Cận đại và Khai sáng (TK XIV–XVIII)\nTừ intelligence trong tiếng Anh từng mang đồng thời nghĩa thiên sứ và tin tức/gián điệp. Huarte (1575) khởi xướng khảo sát tư chất (ingenium); Hobbes, Locke và Kant tái định nghĩa các thành phần tâm trí (như Verstand và Vernunft).\n\n\nTâm lý học, và sinh học (1855–1916)\nSpencer (1855), Taine (1870) và Galton (1869, 1884) tìm cách diễn tả bằn bắng sinh học rồi gắn nó với thống kê và di truyền. Spearman (1904), Binet–Simon (1905), Stern (1912) và Terman (1916) nén nó thành nhân tố g và chỉ số IQ."
+  },
+  {
+    "objectID": "index.html#lịch-sử-của-khái-niệm-trí-thông-minh---sự-bỏ-rơi",
+    "href": "index.html#lịch-sử-của-khái-niệm-trí-thông-minh---sự-bỏ-rơi",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử của khái niệm “trí thông minh” - sự bỏ rơi",
+    "text": "Lịch sử của khái niệm “trí thông minh” - sự bỏ rơi"
+  },
+  {
+    "objectID": "index.html#vấn-đề-của-định-nghĩa",
+    "href": "index.html#vấn-đề-của-định-nghĩa",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vấn đề của định nghĩa",
+    "text": "Vấn đề của định nghĩa\nKhi chúng ta đưa ra một định nghĩa, phần lớn những gì chúng ta phải làm bị giới hạn bởi chính những gì chúng ta biết và những gì chúng ta định hình về đối tượng. Định nghĩa vốn dĩ là một hành động gán cho một thứ gì đó, A, các đặc tính và đặc trưng p sao cho nếu xuất hiện một loại hình vật khác, B, thì ta không nhìn nhầm được A và B — nếu không, chúng gần như là một.\n\n“Định nghĩa của định nghĩa”\nMột định nghĩa được cấu thành từ hai phần:\n\ndefiniendum (cái được định nghĩa).\ndefiniens (cái dùng để định nghĩa).\n\nỞ đây, definiendum là thuật ngữ cần được định nghĩa, definiens là từ ngữ hoặc khái niệm sử dụng mang cùng ý tưởng với definiendum.\n\nMột quan điểm truyền thống, và của chính bản thân tôi, cho rằng định nghĩa là một lời nguyền.\nCó người xem định nghĩa chỉ là lối viết tắt ký hiệu (typographical shortcut) — chủ yếu là quan niệm trong toán học — nhằm mục đích tiện lợi; một số ý tưởng khác lại coi định nghĩa là sự gói gọn các đặc trưng.\nPhần lớn thời gian, định nghĩa thậm chí còn được phân tách thành nhiều dạng, trong đó không dạng nào loại trừ lẫn nhau hoàn toàn, mà vận hành bằng cách chồng lấn lên nhau nhưng vẫn giữ được nét đặc thù riêng. Theo một lối hiểu như vậy, điều chúng ta mong muốn ở định nghĩa về trí thông minh vẫn chưa rõ ràng."
+  },
+  {
+    "objectID": "index.html#vấn-đề-đến-từ-đâu",
+    "href": "index.html#vấn-đề-đến-từ-đâu",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vấn đề đến từ đâu?",
+    "text": "Vấn đề đến từ đâu?\nVậy, chúng ta có thể hỏi, vấn đề đến từ chỗ nào? Một phần vấn đề đến từ rất nhiều từ phía."
+  },
+  {
+    "objectID": "index.html#những-nghiên-cứu-hoặc-tài-liệu-liên-quan",
+    "href": "index.html#những-nghiên-cứu-hoặc-tài-liệu-liên-quan",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Những nghiên cứu, hoặc tài liệu liên quan",
+    "text": "Những nghiên cứu, hoặc tài liệu liên quan\n\nSources for Part 1: Floridi (hyperhistory, infosphere), Rosa (social acceleration), Husserl (crisis of the sciences), Ortega y Gasset (the “blind specialist”), Hadot (philosophy as a way of life).\n\nNhững điều trên không phải là tự nhiên mà có. Một phần nào đó, khoa học đã phát hiện ra các sự kiện này từ rất sớm.\n\n\nFloridi — siêu lịch sử (hyperhistory) và quyển thông tin (infosphere) (Floridi 2014)\nRosa — gia tốc kỹ thuật vượt quá khả năng thích nghi của cấu trúc xã hội (Rosa 2013)\nHusserl — khủng hoảng của các khoa học châu Âu (Husserl 1970)\nOrtega y Gasset — “chuyên gia mù lòa” (Ortega y Gasset 1930)\nHadot — triết học như một lối sống (Hadot 1995)\n\n\nTuy nhiên, hầu hết đều không xuất hiện. Hoặc ít nhất được để ý đến."
+  },
+  {
+    "objectID": "index.html#chắp-nối-hai-khái-niệm",
+    "href": "index.html#chắp-nối-hai-khái-niệm",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Chắp nối hai khái niệm",
+    "text": "Chắp nối hai khái niệm\n\nCombining two concepts that are not defined (A + B) never yields a rigorous concept (AB); it only doubles the vagueness.\n\nVới những gì chúng ta đã biết của ‘artificial’ và ‘intelligence’. Chúng ta có thể tự hỏi. Thế, trí tuệ nhân tạo (Artificial Intelligence), là gì? Chúng ta có một nhận định sau.\n\nNhận định\nViệc chúng ta chưa giải quyết được từ hai hướng nhưng vẫn cố gắng dùng nó để định nghĩa lên một thứ làm cho chúng trở nên phức tạp hơn, chứ không phải làm nên một khái niệm chặt chẽ mới.\n\n\n\n“Nhân tạo” (artificial)\nChúng ta cũng không thực sự rõ nhân tạo là gì, hay có nhất thiết thực sự phải sử dụng nhân tạo hay không.\n\n\n“Trí thông minh” (intelligence)\nMỗi người và mỗi bên một kiểu: giải quyết bài toán, hay ý thức, tính hướng về, cảm xúc, phán đoán?\n\n\nVậy, của thời hiện đại, chúng ta làm gì để có thể “dùng được AI” hoặc ít nhất thì phát triển AI. Có một vài cách, và đều cần chúng ta khám phá về lịch sử của nó."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai",
+    "href": "index.html#lịch-sử-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI",
+    "text": "Lịch sử AI\nNhư đã nói, khái niệm trí thông minh đã không được nghiên cứu trong hầu hết lịch sử phát triển của triết học, và rất ít tài liệu nói về nó. Điều này không cản trở được con người nghĩ đến các khái niệm tương tự, hoặc các mô hình thử nghiệm gần giống như những gì chúng ta đang làm.\n\n\n\nTừ thời gian đầu cho đến 2025 - tính toán, và scaling của AI."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---máy-tính-pascaline",
+    "href": "index.html#lịch-sử-ai---máy-tính-pascaline",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - Máy tính Pascaline",
+    "text": "Lịch sử AI - Máy tính Pascaline\n\n\n\nChiếc máy cộng trừ cơ khí bằng đồng do Blaise Pascal thiết kế từ năm 1642"
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---descartes-mechanical-machines",
+    "href": "index.html#lịch-sử-ai---descartes-mechanical-machines",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - Descartes Mechanical Machines",
+    "text": "Lịch sử AI - Descartes Mechanical Machines\n\n\n\nDescartes và con người như những chiếc máy của những sợi dây."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---mcculloch-pitts-1943",
+    "href": "index.html#lịch-sử-ai---mcculloch-pitts-1943",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - McCulloch & Pitts (1943)",
+    "text": "Lịch sử AI - McCulloch & Pitts (1943)\n\n\n\n\n\nChân dung của Warren McCulloch và Walter Pitts\n\n\n\n\n\n\nẢnh minh họa của một hệ các neuron nối tiếp, gắn và liên kết, xử lý luồng dữ liệu với nhau. Lấy từ A Logical Calculus of the Ideas Immanent in Nervous Activity, Warren McCulloch và Walter Pitts, Bulletin of Mathematical Biophysícs, Vol. 5, 1943."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---w.-grey-walter-nerissa-1950",
+    "href": "index.html#lịch-sử-ai---w.-grey-walter-nerissa-1950",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - W. Grey Walter NERISSA (1950)",
+    "text": "Lịch sử AI - W. Grey Walter NERISSA (1950)\n\n\n\nNERISSA.- A Nerve Excitation, Inhibition and Synaptic Analogue."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---shakey-the-robot-1969",
+    "href": "index.html#lịch-sử-ai---shakey-the-robot-1969",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - Shakey the Robot (1969)",
+    "text": "Lịch sử AI - Shakey the Robot (1969)\n\n\n\n\n\nBức hình của Shakey\n\n\n\n\n\n\nVí dụ hoạt động của Shakey"
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---perceptron-1958",
+    "href": "index.html#lịch-sử-ai---perceptron-1958",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - Perceptron (1958)",
+    "text": "Lịch sử AI - Perceptron (1958)\n\n\n\n\n\nFrank Rosenblatt, cha đẻ của neural network khi ông đang lắp từng mạng neuron lại với nhau bằng tay, qua các mạch điện.\n\n\n\n\n\n\nẢnh trong bài báo THE PERCEPTRON: A PROBABILISTIC MODEL FOR INFORMATION STORAGE AND ORGANIZATION IN THE BRAIN, nơi Frank Rosenblatt trình bày ý tưởng về mạng neuron đầu tiên của mình."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---lenet-1992",
+    "href": "index.html#lịch-sử-ai---lenet-1992",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - LeNet (1992)",
+    "text": "Lịch sử AI - LeNet (1992)\n\n\n\n\n\nYann Lecun, 2018\n\n\n\n\n\n\nMô hình LeNet, mô hình Convolutional Neural Network (CNN) đầu tiên.\n\n\n\n\\begin{aligned}\nP_{\\text{total}} &= \\sum_{l \\in \\text{Conv}} \\left(K_l^2 C_{l,\\text{in}}^{\\text{eff}} + 1\\right) C_{l,\\text{out}} + \\sum_{l \\in \\text{Pool}} 2C_l \\\\\n&\\quad + \\sum_{l \\in \\text{FC}} (N_{l,\\text{in}} + 1) N_{l,\\text{out}} + (N_{F6} \\cdot N_{\\text{out}})\n\\end{aligned}"
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---alexnet-2012",
+    "href": "index.html#lịch-sử-ai---alexnet-2012",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - AlexNet (2012)",
+    "text": "Lịch sử AI - AlexNet (2012)\n\n\n\n\n\nCấu trúc của AlexNet\n\n\nAlexNet có thể được gọi là mô hình cải tiến của LeNet. Nhưng LeNet là khởi nguồn cho phiên bản tân tiến hơn của neural network từ thời Rosenblatt, còn AlexNet là mạng neuron chính thức khởi nguồn cho thời kì mạng neuron học sâu (deep neural network).\n\n\n\n\nKết của của mô hình AlexNet trong việc xác định loại hình ảnh."
+  },
+  {
+    "objectID": "index.html#lịch-sử-ai---transformer-2017",
+    "href": "index.html#lịch-sử-ai---transformer-2017",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Lịch sử AI - Transformer (2017)",
+    "text": "Lịch sử AI - Transformer (2017)\n\n\n\n\n\nCấu trúc của Transformer, cấu trúc mô hình đầu tiên sinh ra ChatGPT và các chatbot khác.\n\n\n\n\n\n\nMô hình Transformer là khởi nguồn cho các tiến bộ về chatbot và sự ra đời của prompt engineering, chỉnh prompt feed vào cho các mô hình Transformer để cho ra kết quả mong muốn."
+  },
+  {
+    "objectID": "index.html#điều-kiện-tiên-quyết",
+    "href": "index.html#điều-kiện-tiên-quyết",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Điều kiện tiên quyết",
+    "text": "Điều kiện tiên quyết\nĐiều kiện tiên quyết có thể nói đến triển khai và tạo ra AI trong thời hiện đại nằm ở chính trong hai chủ nghĩa triết học - khoa học thần kinh chính, computationalism và fragmented intelligence (trí tuệ phân mảnh).\nComputationalism (chủ nghĩa máy tính)\nChủ nghĩa máy tính, sinh ra trong workshop năm 1956 bởi Marvin Minsky, cha đẻ của ngành AI, và những người tham gia, như sau. Bắt nguồn từ mô hình máy Turing (1936) và mạng nơ-ron logic (1943), John McCarthy, Marvin Minsky, Nathaniel Rochester và Claude Shannon rồi phát triển thành Lý thuyết Tính toán về Tâm trí (CTM) bởi Hilary Putnam (1960–1961) và Jerry Fodor (1975), cho rằng:\n\nTư duy về bản chất là một quá trình tính toán, biểu diễn qua kí hiệu.\n\nFragmented intelligence (chủ nghĩa trí tuệ phân mảnh)\nTrong lý thuyết hiện đại, Modularity of Mind, Jerry Fodor, 1983 và Society of Mind, Marvin Minsky, 1986 cho rằng:\n\nTrí tuệ là các phần nhỏ chuyên biệt, đóng gói, xử lý thông tin hẹp, rồi được tổng hợp, thống nhất và gắn chặt vào toàn cục.\n\n\n“Liên đới”\nHai lý thuyết trên là điều kiện tiên quyết ra đời toàn bộ ngành AI cho đến hiện tại."
+  },
+  {
+    "objectID": "index.html#định-nghĩa-trí-thông-minh",
+    "href": "index.html#định-nghĩa-trí-thông-minh",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Định nghĩa trí thông minh",
+    "text": "Định nghĩa trí thông minh\nMặc dù ta không thể có được định nghĩa tổng quát và đúng trong thời điểm hiện tại, chúng ta vẫn có các định nghĩa tạm thời thay thế.\n\n\n\n“Định nghĩa (Trí thông minh,tạm thời)”\nTrí thông minh của một chủ thể S là xác suất để chủ thể đó nghĩ (think) về các cấu trúc nội tại của nó, và hành động (act) hay không, dựa trên tiền đề của những tư duy ấy.\n\n\n“Định nghĩa (Có trí thông minh)”\nMột chủ thể S được xem là thông minh nếu, qua một chỉ báo quan sát gián tiếp (proxy of observations) nào đó, nó khớp với tập biểu diễn tương quan với khái niệm trí thông minh.\n\n\nChính xác thì điều gì vang lên trong đầu bạn khi nghe thấy từ trí thông minh?\nThông thường, khi được hỏi câu hỏi đó, câu trả lời sẽ thuộc về triết học tâm trí — hay đúng hơn, của học thuyết nổi tiếng nhất là nhị nguyên luận (dualism), tức nhị nguyên luận Descartes.\nVà thứ triết học như thế sẽ mãi chỉ là triết học — không có sự hiện thực hóa kỹ thuật (implementation) và không có sự thực hiện hóa thực tế đối với đối tượng nền tảng bên dưới. Kèm với đó là rất nhiều vấn đề ngay bên trong các định nghĩa kia.\n\nOnce (my intelligent system) OSCAR is fully functional, the argument from analogy will lead us inexorably to attribute thoughts and feelings to OSCAR with precisely the same credentials with which we attribute them to human beings. Philosophical arguments to the contrary will be passé. — Pollock, 1995"
+  },
+  {
+    "objectID": "index.html#sự-luẩn-quẩn-trong-triết-học",
+    "href": "index.html#sự-luẩn-quẩn-trong-triết-học",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Sự luẩn quẩn trong triết học",
+    "text": "Sự luẩn quẩn trong triết học\n\n\nTừ đó, ta có thể định nghĩa phần nào trí tuệ nhân tạo trong các định nghĩa và khái niệm hiện nay. Chúng ta lưu ý rằng, bản chất cốt lõi của AI hiện tại, vẫn là những cốt lõi chính từ triết học xưa.\n\n“Định nghĩa (Trí tuệ nhân tạo)”\nMột chủ thể \\mathrm{M} được xem là một trí tuệ nhân tạo, nếu chúng được tạo nên từ một hệ thống và vật chủ (host) phi tự nhiên hoặc sinh học, dựa trên máy tính; và có cấu trúc mô hình được xác định và miêu tả bởi một bảng kí hiệu kèm với các luật lệ và diễn tả của nó, (\\Sigma, \\{+,-,\\dots\\}), và được thiết kế để nhận đầu ra và đầu vào khả dĩ với yêu cầu.\n\nTuy vậy, định nghĩa này vẫn có rất nhiều vấn đề. Ví dụ một vài cái có thể nói đến là:\n\nQuá rộng: Máy tính bỏ túi hay trình biên dịch cũng thỏa định nghĩa này.\n\n\n\n\n\nHubert Dreyfus, Why Heideggerian AI Failed and how Fixing it would Require making it more Heideggerian.\n\n\n\nMất ngữ cảnh: Ký hiệu hình thức thiếu điểm neo và tình huống thực (Dreyfus).\nVật chủ & mục tiêu mơ hồ: “Yêu cầu” áp từ ngoài chứ không từ bên trong.\n\n\n\n“Đánh giá”\nBản thân AI nói chung, chúng ta không thực sự biết phải định nghĩa như nào cho chuẩn. Quá tổng quát dẫn tới lạm phát ngữ nghĩa, quá hẹp lại làm cho định nghĩa trở nên phiến diện và một chiều."
+  },
+  {
+    "objectID": "index.html#sự-luẩn-quẩn-trong-triết-học-3",
+    "href": "index.html#sự-luẩn-quẩn-trong-triết-học-3",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Sự luẩn quẩn trong triết học (3)",
+    "text": "Sự luẩn quẩn trong triết học (3)\nChúng ta còn quá nhiều các câu hỏi chưa được giải quyết trong AI.\nChúng ta có biết tất cả các model kia hoạt động như nào khổng?\nMột phần. Đến một ngưỡng nào đấy, chúng ta không biết chúng hoạt động như nào. Hầu hết các model AI được gọi là black box là vì thế. Hiện tại, các xu hướng đang dần chuyển về explainable AI, tuy nhiên, điều này cũng không khác mấy những gì đã xảy ra trong thập niên 80s của expert system.\nChúng ta có những vấn đề nào với chúng không?\nCó, nhiều là đằng khác. Các vấn đề chưa được giải quyết như double descent, grokking, catastrophic forgetting, và rất nhiều thứ khác.\nChúng ta thấy gì từ kết quả hoạt động của chúng?\nKhá 50-50. Chúng tốt trong một số việc, tệ trong một số việc, và rất tệ trong rất nhiều thứ. Các tác vụ và quy trình thường yêu cầu số lượng chi tiết và điều chỉnh rất lớn cho từng loại mô hình chuyên biệt. Sự tự động hóa của AI đang dừng ở mức thực thi và điều khiển các tác vụ lặp lại hoặc mang tính xác định rõ, bởi kể cả xác xuất \\mathbb{P}_{\\theta}(X) cũng là một điều kiện xác định, trong một khung nêu sẵn cái gì có thể xảy ra hoặc không.\nNghiên cứu và phát triển chúng có cho chúng ta biết thêm gì về chúng ta không, v.v.?\nKhá ít và nhiều khi là chúng ta đang đưa những hành vi trên bề mặt của con người và copy chúng ra ngoài. Nói về chiều sâu thì rất ít. Kể cả emergent cũng đều không giải thích được.\n\n“Đánh giá” Tại sao chúng ta vẫn vướng những vấn đề này?"
+  },
+  {
+    "objectID": "index.html#tại-sao-chúng-ta-lại-bất-lực",
+    "href": "index.html#tại-sao-chúng-ta-lại-bất-lực",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tại sao chúng ta lại bất lực?",
+    "text": "Tại sao chúng ta lại bất lực?\n\nTwo-step diagnosis (2.5.1): first, we have no systematic definition of intelligence beyond isolated insights; second, when we turn to science for answers, institutions have already normalized “ignore it and move on”.\n\nNếu chúng ta thực sự không hề rõ bất cứ những gì đã nói từ trước, vậy tại sao khoa học hiện tại lại không hề có thể đưa ra được câu trả lời cho những vấn đề đó? Thực tế, bản thân khoa học đang trong trạng thái không thể làm gì được.\n\nSự bế tắc trước AI không chỉ là khoảng trống dữ kiện kỹ thuật. Nó xuất phát từ việc khoa học và triết học đương đại đã thiết chế hóa lối thoát “mặc kệ và làm tiếp đi” (shut up and calculate) ngay trên nền những khủng hoảng chưa bao giờ được khép lại, và cũng chưa bao giờ có câu trả lời nào.\n\n\n\nBước 1 · Đứt gãy ở đối tượng\nCả triết học lẫn khoa học vẫn chưa có một hệ thống nhất quán để xác định trí tuệ là gì, ngoài những quan sát (insight) đơn lẻ và rời rạc.\nNỗi sợ lẫn sự hoài nghi của công chúng trước AI đều khởi phát từ chính sự mông lung gốc này, kèm với rất nhiều sự lười biếng của các nhà khoa học, và những người coi khoa học quá khó hiểu cho đại chúng.\n\n\nBước 2 · Đứt gãy ở thiết chế\nThay vì đối diện ba cuộc khủng hoảng nền tảng, cộng đồng khoa học lại bình thường hóa văn hóa tạo output nhanh — khiến chính người nghiên cứu cũng không trả lời nổi câu hỏi gốc.\nHệ quả: khi AI tiến nhanh, cả chuyên gia lẫn công chúng đều bị đẩy vào thế bí.\n\n\n\nMạch chuyển từ cuối Phần 2 (“Tại sao chúng ta vẫn vướng những vấn đề này?”) sang giải phẫu lịch sử và thiết chế. Chốt 2 bước để khán giả không tưởng mình đang chỉ trích cá nhân kỹ sư."
+  },
+  {
+    "objectID": "index.html#đặc-quyền-và-tốc-độ-khoa-học",
+    "href": "index.html#đặc-quyền-và-tốc-độ-khoa-học",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Đặc quyền, và tốc độ khoa học",
+    "text": "Đặc quyền, và tốc độ khoa học\n\n2000–2026 compresses two industrial revolutions (&lt; 20 years apart). Paradigms once evolved over half a century, now in years — mostly rapid movement “inside the box” without foundational revision, encroaching on 20 human-defining domains before we ever defined ourselves.\n\n\nChỉ trong 26 năm đầu thế kỷ XXI (2000–2026), nhân loại nén chặt hai cuộc Cách mạng Công nghiệp — CMCN 4.0 (IoT, thực–ảo) và CMCN 5.0 (tự động hóa, AI) — cách nhau chưa đầy 20 năm.\n\nTiến trình từng tính bằng nửa thế kỷ nay bị nén thành năm. Nhưng khung lý thuyết nền tảng hầu như không đổi: một nghịch lý mà tôi khá chắc không ai giải thích được, của những người hoạt động trong chiếc hộp (thinking in the box).\nNhững đặc quyền trước kia của con người\n\n\nTư duy và tri thức\n\nTư duy trừu tượng\nLập luận logic\nSuy luận nhân quả\nKhám phá khoa học\nChiêm nghiệm triết học\nLao động trí óc\nHoạch định chiến lược\n\n\n\nNội tâm và biểu đạt\n\nSáng tạo nghệ thuật\nTrực giác thẩm mỹ\nNgôn ngữ biểu tượng\nTrí tưởng tượng\nÝ thức phản tư\nTrải nghiệm chủ quan\nCảm xúc thấu cảm\n\n\n\nGiá trị và tồn tại\n\nPhán đoán đạo đức\nÝ chí tự do\nKiến tạo ý nghĩa\nTương tác xã hội\nKiến tạo văn hóa\nNăng lực tự chủ\n\n\n\nBạn có thể kể ra bao nhiêu thứ AI đã lan truyền tới?\n\nCâu hỏi bị trì hoãn\nNhững hoạt động kia định nghĩa ta là con người, hay vì ta là con người nên mới có chúng? Triết học đã tách rời khỏi đời sống đủ lâu để câu hỏi này bị hoãn lại — đúng tới lúc AI kích hoạt nó cùng lúc trên nhiều thế hệ.\n\n\nNhấn mạnh: con người đang sở hữu nhiều công cụ đo lường ngoại giới nhất, nhưng lại bất định nhất về ranh giới tồn tại của chính mình."
+  },
+  {
+    "objectID": "index.html#ba-cuộc-khủng-hoảng-bản-thức-luận",
+    "href": "index.html#ba-cuộc-khủng-hoảng-bản-thức-luận",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Ba cuộc khủng hoảng bản thức luận",
+    "text": "Ba cuộc khủng hoảng bản thức luận\n\nAI is not the root cause of the identity crisis; it is the straw that breaks the camel’s back across three unresolved onto-epistemological crises (17th c., 19th c., and Industry 4.0).\n\n\nAI không phải nguyên nhân khởi phát cuộc khủng hoảng danh tính hiện nay. Đúng hơn, nó chỉ là giọt nước tràn ly đổ vào một nền móng tri thức và nhân sinh quan đã rạn nứt từ lâu.\n\n\n\n1 · Từ đầu thế kỷ XIX\nKhoa học phân mảnh & chuyên hóa cực đoan\nTri thức phình to theo cấp số nhân buộc mỗi ngành chia nhỏ thành vô số tiểu lĩnh vực biệt lập.\nChuyên môn hóa càng sâu, sợi dây nối với bức tranh toàn vẹn của thực tại càng đứt gãy.\n\n\n2 · Hệ quả CMCN 4.0\nSụp đổ ranh giới giao tiếp & không gian xã hội\nKết nối thường trực làm phẳng không gian xã hội, xóa nhòa biên giới riêng tư và cộng đồng.\nĐiểm neo nhận thức chung bị xói mòn, kéo theo sự bất ổn trong cách cá nhân kiến tạo căn tính.\n\n\n3 · Từ khoảng thế kỷ XVII\nTách rời triết học khỏi đời sống\nTừ Cách mạng Khoa học, khoa học định lượng tách khỏi suy tư triết học về ý nghĩa, giá trị và trải nghiệm sống.\nTa bọc mình trong công cụ kỹ thuật nhưng đánh mất khả năng trả lời mình là gì và vì sao mình ở đây.\n\n\n\nGhi chú khái niệm · Bản thức luận\nBản thức luận (onto-epistemological) là một từ ghép đồng thời hai khái niệm không thể tách rời khi nói đến ý nghĩa của một sự tồn tại: bản thể luận (cái gì, là gì) và nhận thức luận (tại sao, làm sao).\n\n\nKhác với slide Luận điểm trung tâm ở đầu buổi (chỉ phác sơ 3 ý), slide này đặt cơ chế nhân quả: vì sao “giọt nước” AI đủ sức làm vỡ cả hệ thống — và nhớ nhấn rõ thuật ngữ “bản thức luận” ở thẻ cuối."
+  },
+  {
+    "objectID": "index.html#văn-hóa-khoa-học-mặc-kệ-và-làm-tiếp-đi",
+    "href": "index.html#văn-hóa-khoa-học-mặc-kệ-và-làm-tiếp-đi",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Văn hóa khoa học: “Mặc kệ và làm tiếp đi”",
+    "text": "Văn hóa khoa học: “Mặc kệ và làm tiếp đi”\n\nPragmatic scientific culture cuts off philosophical reflection from experimentation, churning out template papers. In physics: “shut up and calculate” (Mermin 1989/2004), “applied math disguised as theory”. Equations “lubricate” gaps and confuse fitting with understanding, hiding behind “no model is perfect”.\n\n\n\n“Shut up and calculate” — hãy im miệng và tính toán đi.\nTâm thế thực dụng của vật lý hiện đại (Mermin 1989/2004)\n\n\nĐáng ra phải có hai vế song hành: thí nghiệm, biết thêm về thế giới qua tương tác trực tiếp, và suy nghĩ, triết luận của các kết quả này, thì bây giờ bị cắt đứt phần thứ hai, thay vào đó là tư duy mang đậm tính ‘áp dụng’.\n\n\nVật lý lý thuyết: “ứng dụng, nhưng làm toán”\nNhiều nhánh lý thuyết sa vào trò chơi của các công thức — phức tạp hóa mô hình sẵn có, tối ưu hóa trên cùng một chiếc hộp, xa rời thực tế và né tránh bản chất luận.\nCông cụ mới rốt cuộc chỉ là biến đổi nhỏ của cái cũ, làm tri thức càng thêm phân mảnh, rối rắm đến mức người cũ khó có thể hiểu, mà người mới lại khó có thể đổi, vì không biết đổi xong có sai hết không.\n\n\n“Bôi trơn” lỗ hổng & bẫy fitting\nNhiều khi, người làm khoa học lại hay giấu bản thân mình, dưới sự đồ sộ của phương trình và tham số để khỏa lấp thiếu hụt hiểu biết bản chất: họ còn nhầm lẫn đánh khớp dữ liệu (fitting) với thấu hiểu quy luật tự nhiên, và cứ để đấy sử dụng các mô hình tạm thời trở thành các mô hình đúng.\nKhi bị chỉ ra sai sót, phản xạ tự vệ là: “Không có mô hình nào hoàn hảo cả” mặc dù điều này không liên quan — cách tạo dựng mô hình và thứ `hiểu’ (sự gán ghép hậu nghiệm) được gán sau khi mô hình đó sinh ra, là vấn đề chính.\n\n\n\nCú sốc để lại\nCảm giác chặt chẽ giả tạo từng tạo nên cú sốc thế kỷ của vật lý lượng tử — khi mô hình toán học quá “đẹp”, đến lúc sai không ai tin nổi — và vẫn tiếp diễn cho tới hôm nay.\n\n\nLưu ý khi nói: đây không phải bài xích vật lý hay toán học, mà phê phán thái độ công cụ hóa cực đoan coi mọi câu hỏi bản thể là “siêu hình học vô ích”."
+  },
+  {
+    "objectID": "index.html#khi-triết-học-tự-cắt-tay-mình",
+    "href": "index.html#khi-triết-học-tự-cắt-tay-mình",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Khi triết học “tự cắt tay mình”",
+    "text": "Khi triết học “tự cắt tay mình”\n\nAnalytic philosophy also “cuts off its own hands”: either dissolving into formal logic / computationalism, or spinning “right-sounding” logical arcs detached from lived reality — reifying its own invented definitions while forgetting subjective and imperfect definitions exist.\n\nNgay cả khi quay sang cầu cứu triết học, nhiều nhánh triết học phân tích hiện đại cũng tự giam mình trong trò chơi ngôn ngữ và điều kiện tồn tại hình thức của tiên đề, định lý — tách rời theo hai hướng:\n\n\nHướng 1 · Hòa tan vào khoa học hình thức\nTriết học bị khoa học hóa quá mức đến mức đánh mất bản sắc triết luận, tan biến thành một nhánh phụ của logic hình thức hoặc khoa học tính toán.\n\n\nHướng 2 · Vòng cung logic “nghe đúng”\nTồn tại lửng lơ ngoài đời sống thực tế, nhưng tận dụng vỏ bọc khách quan của triết học để chui thẳng vào các tranh luận khoa học và AI.\n\n\n\nCạm bẫy “vật hóa” (reification)\nTriết học tự luẩn quẩn bóc tách những định nghĩa do chính nó chế tác, chứ không phải đối tượng nghiên cứu thực tại — và quên mất rằng định nghĩa chủ quan và định nghĩa khiếm khuyết luôn tồn tại.\n\n\n\nNhững triết gia kia cũng chỉ mới tồn tại trên Trái Đất, còn chưa bước chân ra khỏi được nó, mà đòi thêu dệt cả vũ trụ?\nTự phản tư giới hạn của siêu hình học đóng kín\n\n\n\nNhấn mạnh tính công bằng của bài trình bày: không đứng ở phe triết học để chửi khoa học, mà chỉ ra điểm tự khóa chung của cả hai phía."
+  },
+  {
+    "objectID": "index.html#liên-ngành-giả-tạo-và-sự-ghen-tị-với-vật-lý",
+    "href": "index.html#liên-ngành-giả-tạo-và-sự-ghen-tị-với-vật-lý",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Liên ngành giả tạo và “sự ghen tị với vật lý”",
+    "text": "Liên ngành giả tạo và “sự ghen tị với vật lý”\n\nInterdisciplinarity is pitched as a cure, yet remains “dancing inside the same box”: either shallow division of labour with no synthesis, or deliberate epistemic overwrite (“linguistics is just math”, “ML is just statistical physics”). Physics envy drives impossible reductions.\n\n\nGiải pháp “liên ngành” thường được kỳ vọng sẽ cứu vãn sự phân mảnh — nhưng trên thực tế, phần lớn vẫn chỉ là những điệu nhảy trong cùng một chiếc hộp.\n\n\n\nLiên ngành nông\nTừ chối hiểu logic nội tại của ngành kia; xé nhỏ bài toán thành mảnh rời: ngành A làm khía cạnh 1, ngành B làm khía cạnh 2 — và không bao giờ nối chúng lại với nhau.\n\n\nSự ghi đè có chủ đích\nTuyên bố “ngành này chỉ là như này”:\n\nXem ngôn ngữ học chỉ là trò chơi toán học sắp xếp cấu trúc — bỏ qua ~99% chiều sâu lịch sử và tồn tại người.\nCoi học máy ngang một hệ vật lý thống kê đơn giản và bê nguyên sang không xét hệ quả.\n\n\n\n\nTệ hơn: “Sự ghen tị với vật lý” (physics envy)\nCác câu nói ngành này chỉ là như này, càng ngày càng trở nên phổ biến hơn là sự liên ngành thực sự. Thậm chí tệ hơn, đó là sự ghen tị với vật lý, khiến cho các ngành đều cố gáng tối giản bản thân mình giống vật lý, hoặc giống toán - một điều vốn dĩ bất khả thi.\nChúng đâu có cùng hệ quy chiếu?\nKhông ai có thể tối giản sinh học thành vật lý được, vì nếu vật lý là sinh học, thì đã không cần sinh học.\n\n\nKết nối ngược về slide đầu Phần 3: khi chuyên gia các ngành đều thiếu khung định vị chung, ta không còn ngôn ngữ đối thoại trước AI — sinh ra phòng thủ và hoang mang."
+  },
+  {
+    "objectID": "index.html#lậm-toán-học-và-tòa-tháp-quá-khổ",
+    "href": "index.html#lậm-toán-học-và-tòa-tháp-quá-khổ",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "“Lậm toán học” và tòa tháp quá khổ",
+    "text": "“Lậm toán học” và tòa tháp quá khổ\n\nSummary of the twin pathologies: “mathiness” (PM. Romer, 2015) hides immature theory behind heavy formalism, locking assumptions and sweeping unexplained behaviours into “noise”; “philosophical runaway” turns belief into ontology. Institutional pressures (revenue, funding, prestige) keep the bloated tower standing.\n\n\nAI hiện đại kẹt giữa hai tha hóa đối xứng: “lậm toán học” (mathiness, Paul M. Romer 2015) và “triết học trượt dốc mất kiểm soát” (philosophical runaway).\n\n\n\nTòa tháp quá bloat\nLý thuyết nền về automated process machines thực ra còn rất non nớt — nhưng bị che bằng rào cản ký hiệu dày đặc làm hỏa mù cho độ chính xác.\n\nKhóa cứng giả định (grid-locking) và lẩn tránh kiểm tra chịu tải hệ thống (stress-testing).\nĐẩy hành vi bất định thành “noise” hay “acceptable variations”.\nNgay người trong ngành cũng không dám sửa, vì sợ làm đổ tòa tháp đã quá bloat.\n\n\n\nÁp lực ngoài khoa học\nNghiên cứu AI không chỉ chịu áp lực học thuật, mà bị chi phối trực tiếp bởi doanh thu, thị phần, gọi vốn, truyền thông và danh vọng cá nhân.\nKhoảng trống lý thuyết lập tức bị bọc ngoài bằng ngôn từ tiên tri: AGI, thiên đường AI, thay thế hoàn toàn con người.\n\n\n\nBước chuyển sang Phần 4 · Giải mã AI\nMuốn thoát khỏi tấm màn hỏa mù đó, ta từ chối mọi suy đoán về “linh hồn máy móc” để đi thẳng vào cơ chế trần trụi bên dưới: automated process machines.\n\n\nNhấn mạnh liên hệ với khái niệm mathiness của Romer (2015) trong kinh tế – tài chính: lấy hình thức toán học che đậy giả định yếu và tạo cảm giác chặt chẽ giả tạo. Câu cuối chuyển thẳng sang divider Phần 4."
+  },
+  {
+    "objectID": "index.html#tài-liệu-đối-chứng",
+    "href": "index.html#tài-liệu-đối-chứng",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tài liệu đối chứng",
+    "text": "Tài liệu đối chứng\n\nKey references for academic avoidance, mathiness, and critiques of theory immaturity in physics and ML. Sync exact citation keys with refs.bib before compiling.\n\nCác chẩn đoán về “mặc kệ và làm tiếp đi”, sự non nớt lý thuyết và ngôn ngữ học thuật trong phần này đối chiếu với:\n\n\nRomer, P. M. (2015) — “Mathiness in the Theory of Economic Growth” (American Economic Review): gốc của khái niệm lậm toán học (mathiness).\nMermin, N. D. (1989 / 2004) — “What’s Wrong with this Pillow?” & “Could Feynman Have Said This?” (Physics Today): phả hệ câu nói “shut up and calculate”.\nFloridi, L. (2023 / 2025) — “AI as Agency Without Intelligence” (Philosophy & Technology, 36(1) & 38(1)).\nSimon, H. A. (1969 / 1996) — The Sciences of the Artificial (MIT Press).\nRahimi, A. & Recht, B. (2017) — “Machine Learning has become Alchemy” (NIPS 2017 Test of Time Award Address).\nMcDermott, D. (1976) — “Artificial Intelligence Meets Natural Stupidity” (ACM SIGART Newsletter, No. 57, 4–9).\nWeinan E (2017) — “A Proposal on Machine Learning via Dynamical Systems” (Communications in Mathematics and Statistics, 5(1), 1–11).\n\n\n\nGhi chú kỹ thuật: chuyển các mục trên sang cú pháp [@key] sau khi đã thêm vào refs.bib."
+  },
+  {
+    "objectID": "index.html#tối-giản-ai",
+    "href": "index.html#tối-giản-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tối giản AI",
+    "text": "Tối giản AI\nTrước hết, chúng ta sẽ cố gắng định nghĩa AI là gì. Hiện tại, định nghĩa phổ biến nhất có thể đặt ra là như sau."
+  },
+  {
+    "objectID": "index.html#cấu-trúc-tối-thiểu-của-một-mô-hình-ai",
+    "href": "index.html#cấu-trúc-tối-thiểu-của-một-mô-hình-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Cấu trúc tối thiểu của một “mô hình AI”",
+    "text": "Cấu trúc tối thiểu của một “mô hình AI”\nCấu trúc tối thiểu của một AI có thể được tinh giảm xuống 3 quy trình - thiết lập mô hình, quy trình đánh giá, và huấn luyện.\n\nSmallest example (a single neuron, in the PAC setting): a state update z_k to z_{k+1} through layers (2.1); an objective functional to minimise (2.2); and an external learner that adjusts the parameters (2.3).\n\n\n z_{k+1} = \\sigma(W_k z_k + b_k) \\equiv \\mathrm{Struct}(z_k, x_0, W, b) \n\n\n \\mathcal{J}(\\theta) = \\mathbb{E}_{(x,y)\\sim\\mathcal{D}}\\big[\\ell(f_\\theta(x),\\, y)\\big] \n\n\n\n \\theta_{t+1} = \\theta_t - \\eta_t \\nabla_\\theta \\mathcal{J}(\\theta_t) \n\nHệ thống máy học này được thiết kế từ ngoài vào. Ngay từ trong quy tắc, bản thân tất cả các quy trình về hệ hình của mô hình này đều tách rời. Mô hình được diễn tả qua \\mathrm{Struct}(z_k, x_0, W, b) không bao kèm bất cứ tương tác gì hay quy luật update nào, mà phải đi qua \\mathsf{UPDATE}_{i+1}(\\mathrm{Struct},\\mathcal{L}) của một hàm mất mát \\mathcal{L}, hay, thường là tối ưu lỗi. Tổng quát hơn nữa.\n\n f_\\theta = R \\circ F_{K-1}^{\\theta} \\circ \\cdots \\circ F_0^{\\theta}, \\qquad \\mathcal{J}(\\theta) = \\mathbb{E}_{\\xi\\sim\\mathcal{D}}\\big[\\mathcal{L}(\\theta;\\,\\xi)\\big], \\quad \\theta\\in\\Theta \n\n\n o_t = \\mathsf{ORACLE}(\\mathcal{J},\\, \\theta_t,\\, \\xi_t), \\qquad (\\theta_{t+1},\\, s_{t+1}) = \\mathsf{UPDATE}_t(\\theta_t,\\, s_t,\\, o_t)"
+  },
+  {
+    "objectID": "index.html#vòng-đời-của-một-mô-hình",
+    "href": "index.html#vòng-đời-của-một-mô-hình",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Vòng đời của một mô hình",
+    "text": "Vòng đời của một mô hình\n\n\nTiền huấn luyện\n\\mathcal{D}_{\\text{pre}}, tham số \\theta được cập nhật, khởi tạo \\theta_0\\sim\\rho_0.\n\n\nMục tiêu và kết quả\n \\mathcal{J}_{\\text{pre}}(\\theta) = \\mathbb{E}_{x\\sim\\mathcal{D}_{\\text{pre}}}\\Big[-\\textstyle\\sum_{t=1}^{n}\\log p_\\theta(x_t\\mid x_{&lt;t})\\Big], \\qquad \\theta_{\\text{pre}} = \\theta_T \n\n\n\n\nHậu huấn luyện, có giám sát\nKhởi tạo \\theta_{\\text{pre}}. Với kho dữ liệu, ta đổi thành cặp (x,y)\\sim\\mathcal{D}_{\\text{SFT}}, cùng khung cập nhật.\n\n\nMục tiêu\n \\mathcal{J}_{\\text{SFT}}(\\theta) = \\mathbb{E}_{(x,y)\\sim\\mathcal{D}_{\\text{SFT}}}\\big[-\\log p_\\theta(y\\mid x)\\big] \n\n\n\n\nHậu huấn luyện, từ phản hồi\nMẫu y\\sim\\pi_\\theta(\\cdot\\mid x) do chính mô hình sinh ra, được chấm bởi hàm thưởng r, giữ gần mô hình tham chiếu \\pi_{\\text{ref}}.\n\n\nMục tiêu (một dạng phổ biến)\n \\mathcal{J}_{\\text{RL}}(\\theta) = -\\,\\mathbb{E}_{x,\\;y\\sim\\pi_\\theta}\\big[r(x,y)\\big] + \\beta\\,\\mathbb{E}_{x}\\,\\mathrm{KL}\\big(\\pi_\\theta(\\cdot\\mid x)\\,\\Vert\\,\\pi_{\\text{ref}}(\\cdot\\mid x)\\big) \n\n\n\n\nĐánh giá\n\\theta cố định, không gọi \\mathsf{UPDATE}. Tập kiểm tra \\mathcal{T} được thiết kế để không giao với dữ liệu huấn luyện.\n\n\nĐại lượng đo\n \\hat{\\mathcal{J}}_{\\mathcal{T}}(\\theta) = \\frac{1}{|\\mathcal{T}|}\\sum_{(x,y)\\in\\mathcal{T}} m\\big(f_\\theta(x),\\, y\\big), \\qquad \\theta_{t+1}=\\theta_t \n\n\n\n\nTriển khai\n\\theta cố định, đầu vào lấy từ phân phối thực tế P_{\\text{dep}}, nói chung P_{\\text{dep}}\\neq\\mathcal{D}.\n\n\nĐộ lệch phân phối\n \\Delta(\\theta) = \\mathbb{E}_{x\\sim P_{\\text{dep}}}\\big[\\mathcal{L}(\\theta;\\,x)\\big] - \\mathbb{E}_{x\\sim\\mathcal{D}}\\big[\\mathcal{L}(\\theta;\\,x)\\big]"
+  },
+  {
+    "objectID": "index.html#quy-trình-huấn-luyện-một-mô-hình",
+    "href": "index.html#quy-trình-huấn-luyện-một-mô-hình",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Quy trình huấn luyện một mô hình",
+    "text": "Quy trình huấn luyện một mô hình\n\n\n\nFor an incremental hypothesis space sequence \\mathcal{H}_{1},\\mathcal{H}_{2},\\mathcal{H}_{3}, we aim to obtain the procedure \\mathcal{T} that would either reach the generalization solution \\mathbf{h}, or the empirical solution h^{*} for a particular hypothesis class, with respect to the concept c and its observed concept c'. Model selection hence dictates how an algorithm or procedure can choose the best possible hypothesis to approximate the generalization solution from the empirical solution set. Do notice that here we explicitly state that the data would create a proxy concept that overlaps with the concept class and is at some arbitrary ‘distance’ from the true concept by d(c,c'). In case the two classes overlap, there still exists the arbitrary distance. Also, we can observe the intuitive notion of increasing hypothesis class—while it indeed can help in getting closer to the concept class, the somewhat intrinsic property of current learning theory being the relative random procedure class makes it probabilistically unstable."
+  },
+  {
+    "objectID": "index.html#sự-đóng-cứng-của-mô-hình",
+    "href": "index.html#sự-đóng-cứng-của-mô-hình",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Sự đóng cứng của mô hình",
+    "text": "Sự đóng cứng của mô hình\n\nAfter training, the external learner is discarded: the model is frozen, all parameters constant (delta theta = 0) through every interaction. No real in-context learning or continual learning. Forcing global weight updates runs into the stability-plasticity dilemma and catastrophic forgetting.\n\n\nKhi phục vụ người dùng, toàn bộ tham số bị khóa thành hằng số. Do đó, \\partial \\theta / \\partial t = 0 xuyên suốt mọi tương tác theo timestamp t.\n\n\n\nKhông có In-Context Learning thật\nKhi bị phản bác về vấn đề này, giới AI thường đưa context và kĩ thuật online learning hoặc in-context learning cho việc thực hiện xử lý dựa trên ngữ cảnh đề ra.\nTuy nhiên, cho online learning, đây vẫn chỉ là offline learning nhưng được micro-training liên tục, chứ không hoàn toàn mở khóa \\Delta \\theta.\nTương tự vậy, trong in-context learning, thông tin mới chỉ được nối vào vector đầu vào tạm thời trong cửa sổ ngữ cảnh, và biến mất khi phiên làm việc đóng lại. Chúng không thực sự được chuyển qua hoặc ‘adapt’ theo mô hình.\n\n\nCập nhật toàn tập thì sao?\nDựa trên định lý No-Free-Lunch (David Wolpert, William Macready), bất cứ một điều chỉnh hay thiết kế nào đều là các bài toán “đổi nọ lấy kia” hơn là được một ăn hết. Hay nói cách khác:\n\nKhông tồn tại một “siêu thuật toán” học máy vạn năng nào hoạt động tốt trên mọi tập dữ liệu.\n\nVì vậy, áp dụng cho trường hợp này, chúng ta đang trade-off giữa hai hướng, 1, chúng ta để mô hình giữ nguyên, còn không:\n\nQuá dẻo dai làm mô hình dễ vỡ và cực khó để sử dụng (stability–plasticity dilemma).\nHoặc làm cho mô hình dễ quên những gì đã được huấn luyện trước đó (catastrophic forgetting)."
+  },
+  {
+    "objectID": "index.html#nghiên-cứu-ai-trông-như-nào",
+    "href": "index.html#nghiên-cứu-ai-trông-như-nào",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Nghiên cứu AI trông như nào?",
+    "text": "Nghiên cứu AI trông như nào?\n\n\n\nMột bức tranh nhàm chán về nghiên cứu"
+  },
+  {
+    "objectID": "index.html#nghiên-cứu-ai-trông-như-nào-2",
+    "href": "index.html#nghiên-cứu-ai-trông-như-nào-2",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Nghiên cứu AI trông như nào? (2)",
+    "text": "Nghiên cứu AI trông như nào? (2)\n\n\n\nMột bức tranh nhàm chán về nghiên cứu"
+  },
+  {
+    "objectID": "index.html#nghiên-cứu-ai-trông-như-nào-3",
+    "href": "index.html#nghiên-cứu-ai-trông-như-nào-3",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Nghiên cứu AI trông như nào? (3)",
+    "text": "Nghiên cứu AI trông như nào? (3)\n\n\n\nMột bức tranh nhàm chán về nghiên cứu"
+  },
+  {
+    "objectID": "index.html#nhân-hóa-ngôn-từ",
+    "href": "index.html#nhân-hóa-ngôn-từ",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Nhân hóa ngôn từ",
+    "text": "Nhân hóa ngôn từ\n\nLeft: anthropomorphic words researchers use (“learning”, “sleeping”, “hallucinating”). Right: what happens technically: sampling from a conditional distribution, by the same mechanism that yields both right and wrong answers.\n\n\n\n“quên” (forgetting)\nMô hình “quên” nhiệm vụ cũ khi học nhiệm vụ mới.\n\n\nThực chất kỹ thuật\nHuấn luyện nhiệm vụ mới làm lệch trọng số mà nhiệm vụ cũ đang dùng. Chỉ xảy ra lúc huấn luyện.\n\n\n\n\n“suy nghĩ” (thinking)\nMô hình “nghĩ từng bước” rồi mới trả lời.\n\n\nThực chất kỹ thuật\nVăn bản sinh ra từng token. Nó chưa chắc phản ánh phép tính bên trong: độ trung thực chỉ đạt 25% và 39% ở hai mô hình được đo.\n\n\n\n\n“nịnh” (sycophancy)\nMô hình “chiều lòng” người dùng.\n\n\nThực chất kỹ thuật\nHọc cách khớp quan điểm người dùng, vì dữ liệu đánh giá của con người ưu ái câu trả lời như vậy.\n\n\n\n\n“chú ý” (attention)\nMô hình “chú ý” vào một từ.\n\n\nThực chất kỹ thuật\nTrọng số softmax giữa các token, tính từ độ tương đồng của vector.\n\n\nTrong thực tế, chính những sự nhân hóa thiếu căn cứ của từ ngữ này đã đem lại hiệu ứng phụ ngoài ý muốn. Placani, A. (2024) cho rằng dùng từ như người dẫn đến hiểu lầm, và AI hype là hệ quả. Shanahan, M. (2024) cho rằng cần thận trọng khi dùng ngôn ngữ nhân hóa, tránh đưa cho model những khả năng nó vốn không có.\nBản thân nhà nghiên cứu chính là đối tượng lớn nhất. Chen et al., Anthropic, 2025 cho thấy giới AI safety nghĩ rằng đọc chuỗi suy luận (CoT) có thể giúp hiểu ý định, trong khi thực ra thì kiểm soát CoT là một điều rát khó. Ibrahim & Cheng, 2025 nói rằng nhân hóa còn ảnh hưởng đến các giả định của nghiên cứu, cả câu hỏi, cả phương pháp nghiên cứu, dẫn tới sai lệch tri thức."
+  },
+  {
+    "objectID": "index.html#hiệu-ứng-ai",
+    "href": "index.html#hiệu-ứng-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Hiệu ứng AI",
+    "text": "Hiệu ứng AI\n\nThe AI Effect (Tesler 1970, cited in Hofstadter 1979): whenever a machine executes or copies a task hailed as peak intellect, humans demote it to “mere computation” and shift the goalpost. The scale is not an objective metric, but an anthropocentric circularity mirroring existential insecurity.\n\n\nMọi năng lực từng được tôn vinh là đỉnh cao trí tuệ loài người đều bị giáng cấp xuống “tính toán cơ học thuần túy” ngay sau khi máy móc làm được (Hofstadter 1979).\n\n\n\nTính toán số học → chứng minh định lý → cờ vua → cờ vây → viết mã → sáng tác văn bản → tồn tại\nHành trình đi về dĩ vãng\n\n\n\n\nCơ chế dịch chuyển thang đo\nTheo Định lý Tesler (Larry Tesler 1970, trích qua Hofstadter 1979) kết hợp thiên kiến sống sót (survivorship bias: lấy chính con người làm mẫu gốc cho trí tuệ): chúng ta vô thức dùng AI để tự chứng minh sự ưu việt của mình, rồi vứt bỏ chính tiêu chuẩn cũ ngay khi máy chạm tới — thậm chí từ chối gọi nó là “AI”.\nVì vậy, thang đo trí tuệ không phải chuẩn mực khoa học khách quan, mà vận hành theo một định nghĩa vòng tròn thiên vị nhân loại:\n\n“Trí thông minh là bất cứ thứ gì chứng minh con người cao cấp hơn máy móc.”\n\nAI trở thành tấm gương phản chiếu nỗi bất an hiện sinh, chứ chưa được nhìn như một vật sống, huống là thực thể riêng của nó.\n\n\nHai hệ quả tự cắt xén\nNếu tiếp tục gạch bỏ từng năng lực khỏi khái niệm “trí tuệ” mỗi khi máy sao chép được, thì vô hình chung, con người đang tự đẩy mình vào hai ngõ cụt, vốn còn không ở đó:\n\nTồn tại? Để làm gì?: Con người phải tồn tại trước thì các công việc A, mối lo B mới sinh ra. Tự động hóa vận hành không cần người, nhưng nếu không có con người, thì các công việc kia còn để làm gì?\n“Con vẹt” nhại con vẹt: Trí tuệ là tổng hòa của hành vi, phán đoán và toàn bộ sự sống. Dùng chính “con vẹt” mình tạo ra để gọt bỏ từng mảnh trí tuệ người là tự hạ mình ngang cơ chế bắt chước.\n\nBao giờ thì những công việc ấy lại bị giáng cấp thành “chân tay” — và ta sẽ gạch bỏ tới khi không còn gì?"
+  },
+  {
+    "objectID": "index.html#ảnh-hưởng-của-ai",
+    "href": "index.html#ảnh-hưởng-của-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Ảnh hưởng của AI",
+    "text": "Ảnh hưởng của AI\nMặc dù, như chúng ta đã nói, AI không sống và không như những gì con người tưởng tượng. Tuy nhiên, sự tàn phá của nó là đúng, hoặc ít nhất là ảnh hưởng của nó.\n\nViệc làm (IMF, 2024): “almost 40 percent of global employment is exposed to AI”, 60% công việc bị ảnh hương trong các nền kinh tế lớn. Tỉ lệ thay thế lao động khoảng 21%.\nSự cố gây hại (Stanford AI Index 2026, từ Help Net Security): “362 incidents in 2025, up from 233 in 2024”, từ AI Incident Database.\nNăng lượng (IEA, 4/2026): “Electricity demand from data centres soared by 17% in 2025”, điện sử dụng tăng 17% so với trung bình thế giới 3%.\nAn ninh bảo mật (IEA, từ APPA): “tripled in the past four years”."
+  },
+  {
+    "objectID": "index.html#tiếng-vọng-lịch-sử---cách-mạng-luddites",
+    "href": "index.html#tiếng-vọng-lịch-sử---cách-mạng-luddites",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tiếng vọng lịch sử - Cách mạng Luddites",
+    "text": "Tiếng vọng lịch sử - Cách mạng Luddites\nChúng ta chưa từng là những người đầu tiên chịu phải nỗi khủng hoảng vì bị thay thế. Con người bị thay thế bởi máy móc, và các cuộc khởi nghĩa sinh ra để chống lại điều này đã xuất hiện từ lâu, điển hình là phong trào Luddites của công nhân Anh cũ trong Cách mạng Công nghiệp lần thứ nhất.\n\n\n\nTranh phác hoạ cảnh những người công nhân may dệt Luddites đập phá đi máy móc, thứ họ cho rằng đang tàn phá và hủy hoại sự sống và con người họ."
+  },
+  {
+    "objectID": "index.html#những-câu-nói-nổi-tiếng-của-người-cách-mạng-luddites-1",
+    "href": "index.html#những-câu-nói-nổi-tiếng-của-người-cách-mạng-luddites-1",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Những câu nói nổi tiếng của người cách mạng Luddites (1)",
+    "text": "Những câu nói nổi tiếng của người cách mạng Luddites (1)\n\nByron’s speech to the House of Lords, 27 Feb 1812, against the Frame-Breaking Bill. The manuscript’s argument: in both eras the defensive reaction appears when machines replace craft standards with cheap mass production, before philosophy and society have re-placed the human subject.\n\n\n\n“Bộ luật hình sự của quý vị còn chưa vấy đủ máu hay sao, mà còn phải đổ thêm máu nữa để thấu tới Trời cao và làm chứng chống lại chính quý vị? Quý vị sẽ thi hành Đạo luật này bằng cách nào? Liệu quý vị có thể tống giam cả một hạt vào chính nhà tù của họ không? Liệu quý vị sẽ dựng giá treo cổ trên mọi cánh đồng, và treo xác con người lên như những con bù nhìn đuổi chim?”\nNguyên văn: Is there not blood enough upon your penal code, that more must be poured forth to ascend to Heaven and testify against you? How will you carry the Bill into effect? Can you commit a whole county to their own prisons? Will you erect a gibbet in every field, and hang up men like scarecrows?\nLord Byron, House of Lords, 27/02/1812\n\n\n\n\nWhereas by the charter granted by our late sovereign Lord Charles the Second by the Grace of God King of Great Britain France and Ireland, the framework knitters are empowered to break and destroy all frames and engines that fabricate articles in a fraudulent and deceitful manner and to destroy all framework knitters’ goods that are so made…\nBản tuyên cáo của thợ dệt kim Nottingham\n\n\n\n\nInformation has just been given in that you are a holder of those detestable Shearing Frames, and I was desired by my Men to write to you and give you fair Warning to pull them down… You will take Notice that if they are not taken down by the end of next week, I will detach one of my Lieutenants with at least 300 Men to destroy them and furthermore take Notice that if you give us the Trouble of coming so far we will increase your misfortune by burning your Buildings down to Ashes…\nBức thư của “Ned Ludd” (1811-1812)\n\n\n\nXem thêm: Thompson (Thompson 1963); Merchant (Merchant 2023)."
+  },
+  {
+    "objectID": "index.html#những-câu-nói-nổi-tiếng-của-người-cách-mạng-luddites-2",
+    "href": "index.html#những-câu-nói-nổi-tiếng-của-người-cách-mạng-luddites-2",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Những câu nói nổi tiếng của người cách mạng Luddites (2)",
+    "text": "Những câu nói nổi tiếng của người cách mạng Luddites (2)\n\n\n\n\nKhởi nghĩa Luddites.\n\n\n\n\n\nChant no more your old rhymes about bold Robin Hood,\nHis feats I but little admire.\nI will sing the Achievements of General Ludd,\nNow the Hero of Nottinghamshire.\n…\nThe guilty may fear, but no vengeance he aims\nAt the honest man’s life or Estate;\nHis wrath is entirely confined to wide frames,\nAnd to those that old prices abate.”\n Bài ca General Ludd’s Triumph (1812)\n\n\n\n\nThe General of the Army of Redressers has sworn by the Almighty God that he will never lay down his arms till the House of Commons passes an Act to put down all Machinery hurtful to Commonality, and repeal that to hang Frame Breakers. But We petition no more—that won’t do—fighting must.\n Lời thề “Đội quân Cứu vãn” (1812)"
+  },
+  {
+    "objectID": "index.html#con-người-hay-ai",
+    "href": "index.html#con-người-hay-ai",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Con người, hay AI?",
+    "text": "Con người, hay AI?\n\nThompson (1963) & Merchant (2023): the Luddites were not anti-technology; they resisted fellow humans imposing automation without social negotiation, stripping craft dignity and autonomy. The socio-economic impact is real regardless of AI’s ontology.\n\n\nPhải chăng, bản thân con người đang hủy hoại con người, hơn là AI đang hủy hoại con người?\n\n\n\n\n\n\nBìa sách Blood in the Machine của Brian Merchant (2023).\n\n\n\nTheo E. P. Thompson (Thompson 1963) và Brian Merchant (Merchant 2023), người thợ Luddites không mù quáng bài trừ công nghệ — họ thậm chí là những người đầu tiên dùng và đón nhận nó.\nĐiều họ phản kháng là con người áp đặt tự động hóa lên con người thiếu thương lượng xã hội: thay chuẩn mực tay nghề bằng sản phẩm đại trà rẻ mạt (“Spider work”), tước đoạt quyền tự chủ và nhân phẩm lao động.\nMặc dù ta có thể ngồi đây nói rằng AI không có linh hồn. Không có sự sống. Điều vẫn không thể chối bỏ là ngoài kia, những người lao động, những người viên chức, vấn đang cảm nhận từng ngày từng giờ sức công phá của AI lên thị trường lao động.\nViết mã, vẽ tranh, tạo nhạc, truyền thông, làm toán, tính toán, khảo sát, v.v.\n\nBao giờ thì những công việc kia lại bị coi là “chân tay”? Và đằng sau cú đẩy sâu này — ai đang là người cho chúng ảnh hưởng đến vậy?\n\n\n\nNhấn mạnh sự song song lịch sử: ở cả thế kỷ XIX lẫn hiện tại, phản ứng phòng vệ không nảy sinh vì thù ghét công cụ, mà vì máy móc bị triển khai trước khi triết học và xã hội kịp tái định vị chủ thể con người. Chốt bằng câu hỏi quyền lực (“đến từ đâu, từ ai, luồng tư tưởng nào?”) để chuyển thẳng sang slide tiếp theo."
+  },
+  {
+    "objectID": "index.html#tĩnh-ở-lõi-động-ở-vỏ-và-chiếc-bóng-trong-mặt-nước",
+    "href": "index.html#tĩnh-ở-lõi-động-ở-vỏ-và-chiếc-bóng-trong-mặt-nước",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tĩnh ở lõi, động ở vỏ — và chiếc bóng trong mặt nước",
+    "text": "Tĩnh ở lõi, động ở vỏ — và chiếc bóng trong mặt nước\n\nDistinguish static frozen core weights (delta theta = 0) from dynamic agentic wrappers (external memory, tool loops, online adaptation). Ontologically, the model still has no lived experience — it recombines statistical traces of past human culture. Humans project self-worth onto outputs, then fear their own reflection (Narcissus).\n\n\n\n\n\n\nSơ đồ kiến trúc LLM-Powered Autonomous Agents (Lilian Weng, 2023): bộ nhớ ngoài, vòng lặp công cụ và lập kế hoạch bao quanh tác tử.\n\n\nĐộng và tĩnh? Các hệ tác tử hiện đại gắn thêm bộ nhớ ngoài bền vững, vòng lặp công cụ và cơ chế thích nghi trực tuyến quanh trọng số đóng cứng.\nBản thể luận vẫn không đổi - ta vẫn có thể nói mô hình vẫn không “sống”, không đau khổ hay khát khao sáng tạo. Nhưng tốc độ biến chuyển càng nhanh, cú sốc tâm lý – hiện sinh càng dồn dập “như những cú đấm không hồi kết”. Con người làm sao đỡ kịp?\n\n\n\n\nCaravaggio — Narcissus (1594–1596): say sưa và tự giam mình trước chính bóng phản chiếu.\n\n\nChiếc gương văn hóa: Mô hình chỉ tối ưu hóa phân phối thống kê trên dấu vết văn hóa quá khứ của nhân loại.\nTừ lâu, chúng ta đã đánh đồng sản phẩm đầu ra (một bức tranh, đoạn mã, bài thơ) với giá trị nội tại của người tạo ra nó. Vậy chẳng phải chính con người đang tự sợ quyết định của mình và bị đe dọa bởi chính sự tự vứt bỏ?\n\n\nTác nhân, chu trình tâm lý – xã hội, lịch sử và triết học nào đang vận động đằng sau? Đây là một câu hỏi mở mà chúng ta cần gảii quyết.\n\n\nHai vế này khép lại toàn bộ Phần đánh giá & lịch sử trước khi bước vào Phần 5 (Kết & Thảo luận). Vế trái chặn trước phản biện của người làm kỹ thuật (“nhưng agent giờ biết dùng tool và nhớ rồi mà?”). Vế phải đưa câu hỏi về lại chính con người — dẫn tự nhiên sang hướng đi ở Phần 5: chuyển neo phẩm giá từ thực thi quy trình sang kiến tạo bản thân."
+  },
+  {
+    "objectID": "index.html#hướng-đi",
+    "href": "index.html#hướng-đi",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Hướng đi",
+    "text": "Hướng đi\n\nMature technical culture over anthropomorphism; anchor human dignity in self-shaping and onto-epistemological meaning.\n\n\nThay phóng chiếu nhân hóa bằng nền văn hóa kỹ thuật trưởng thành; chuyển điểm neo phẩm giá từ thực thi quy trình sang kiến tạo bản thân và ý nghĩa bản thức luận.\n\n\n\nĐịnh vị AI\nKhông thần thánh hóa, không xem nhẹ — AI là công cụ ngoại hóa năng lực tính toán thống kê, nén và tái tổ hợp dấu vết tri thức – ngôn ngữ – hình ảnh nhân loại.\n\n\nĐời sống (Lebenswelt)\nKhông bài trừ công nghệ; hàn gắn đứt gãy thế kỷ XVII — đặt trọng tâm vào câu hỏi bản chất, phán đoán đạo đức, trải nghiệm nhập thân và tạo giá trị.\n\n\nKhoa học\nPhá bức tường giữa giới “lậm toán học” và công chúng — hiểu cơ chế thật để làm chủ công cụ, không sợ bóng ma tự tưởng tượng.\n\n\nXã hội\nTừ chối tất định công nghệ; lồng ghép kỹ thuật số vào giá trị văn hóa – nhân sinh — không lấy số đè người, lấy máy phá bỏ tính người.\n\n\nVà còn nhiều thứ nữa. Chúng ta không thể nào nói hết được. Những lựa chọn bên trên là những suy nghĩ “có thể” sẽ giúp được, nhưng thực tế nó giúp được hay không lại là chuyện khác hoàn toàn. Những gì bạn làm là của bạn, và chỉ của bạn, và biết đâu chỉ có bạn mới áp dụng được nó."
+  },
+  {
+    "objectID": "index.html#thảo-luận",
+    "href": "index.html#thảo-luận",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Thảo luận",
+    "text": "Thảo luận\nHãy cùng thảo luận?\nCâu hỏi\n\nVề cả bài diễn thuyết, và suy nghĩ về AI như nào, là gì, và làm thế nào để định hình lại bản thân mình trong kỷ nguyên AI mới?\n\n\n\n\nPlz use Marshmallow if you like\n\n\n\nTrục mở rộng từ 4 ý: (1) công cụ thống kê, (2) Lebenswelt & giáo dục, (3) phá tường “lậm toán học”, (4) từ chối tất định công nghệ."
+  },
+  {
+    "objectID": "index.html#tài-liệu-tham-khảo",
+    "href": "index.html#tài-liệu-tham-khảo",
+    "title": "AI (Artificial Intelligence) - Liệu tên gọi đó có đúng không?",
+    "section": "Tài liệu tham khảo",
+    "text": "Tài liệu tham khảo\n\n\nFloridi, Luciano. 2014. The Fourth Revolution: How the Infosphere Is Reshaping Human Reality. Oxford University Press.\n\n\nHadot, Pierre. 1995. Philosophy as a Way of Life: Spiritual Exercises from Socrates to Foucault. Blackwell.\n\n\nHusserl, Edmund. 1970. The Crisis of European Sciences and Transcendental Phenomenology. Northwestern University Press.\n\n\nMerchant, Brian. 2023. Blood in the Machine.\n\n\nOrtega y Gasset, José. 1930. The Revolt of the Masses. W. W. Norton.\n\n\nRosa, Hartmut. 2013. Social Acceleration: A New Theory of Modernity. Columbia University Press.\n\n\nThompson, E. P. 1963. The Making of the English Working Class."
+  }
+]
